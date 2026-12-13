@@ -31,15 +31,18 @@ export const servicesItems = [
   { name: 'Financial Institutions', icon: React.createElement(Landmark, { className: "w-5 h-5" }), href: '/deepsfin360', desc: 'SME-in-a-Box SaaS solutions.' },
   { name: 'Energy & Logistics', icon: React.createElement(Truck, { className: "w-5 h-5" }), href: '/deepsfleet360', desc: 'Quantum-inspired pathfinding.' },
   { name: 'Agribusiness', icon: React.createElement(Sprout, { className: "w-5 h-5" }), href: '/agritrace', desc: 'Traceability-as-a-Service.' },
-  { name: 'DeepsGuard360', icon: React.createElement(Shield, { className: "w-5 h-5" }), href: '/deepsguard360', desc: 'Integrated security operations SaaS.' },
+  { name: 'Security Solutions', icon: React.createElement(Shield, { className: "w-5 h-5" }), href: '/deepsguard360', desc: 'Integrated security operations.' },
 ];
 
-export const iotItems = iotNavItems.map(({ name, href, desc, icon }) => ({
-  name,
-  href,
-  desc,
-  icon: React.createElement(icon, { className: 'w-5 h-5' }),
-}));
+// Only WasMan is exposed in the navigation; the wider IoT portfolio is intentionally kept off the menu.
+export const iotItems = iotNavItems
+  .filter(({ href }) => href === '/connected-solutions/wasman')
+  .map(({ name, href, desc, icon }) => ({
+    name,
+    href,
+    desc,
+    icon: React.createElement(icon, { className: 'w-5 h-5' }),
+  }));
 
 export const advantageItems = [
   { name: 'Infrastructure', icon: React.createElement(Cloud, { className: "w-5 h-5" }), href: '/advantage#adv-infra', desc: 'Zero legacy physical burden.' },

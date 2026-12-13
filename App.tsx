@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollUpButton from './components/ScrollUpButton';
@@ -35,6 +35,11 @@ import ContactPage from './pages/ContactPage';
 import NotFound from './pages/NotFound';
 import { HelmetProvider } from 'react-helmet-async';
 
+const LegacyIotServiceRedirect: React.FC = () => {
+  const { slug } = useParams<{ slug: string }>();
+  return <Navigate to={slug ? `/connected-solutions/${slug}` : '/connected-solutions'} replace />;
+};
+
 const App: React.FC = () => {
   React.useEffect(() => {
     document.querySelectorAll('[data-static-seo]').forEach((element) => element.remove());
@@ -52,9 +57,11 @@ const App: React.FC = () => {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/solutions" element={<SolutionsPage />} />
-              <Route path="/iot" element={<IotLandingPage />} />
-              <Route path="/iot/:slug" element={<IotServiceDetailPage />} />
-              <Route path="/iot/deepsconnect" element={<Navigate to="/iot/wasman" replace />} />
+              <Route path="/connected-solutions" element={<IotLandingPage />} />
+              <Route path="/connected-solutions/:slug" element={<IotServiceDetailPage />} />
+              <Route path="/iot" element={<Navigate to="/connected-solutions" replace />} />
+              <Route path="/iot/deepsconnect" element={<Navigate to="/connected-solutions/wasman" replace />} />
+              <Route path="/iot/:slug" element={<LegacyIotServiceRedirect />} />
               <Route path="/deepsguard360" element={<DeepsGuard360Page />} />
               <Route path="/deepsguard360/demo" element={<DeepsGuard360DemoPage />} />
               <Route path="/agritrace" element={<AgriTracePage />} />

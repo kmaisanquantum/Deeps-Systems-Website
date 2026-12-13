@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Truck, Sprout, Landmark, ChevronDown, BarChart3, ArrowUpRight, ArrowUp, Zap, Lock, Globe, Scale, ArrowRight, ShieldCheck, Cpu, Headset, FileSearch } from 'lucide-react';
+import { Truck, Sprout, Landmark, ChevronDown, BarChart3, ArrowUpRight, ArrowUp, Zap, Lock, Globe, Scale, ArrowRight, ShieldCheck, Shield, Cpu, Headset, FileSearch } from 'lucide-react';
 
 type Solution = {
   sector: string;
@@ -114,6 +114,21 @@ const Solutions: React.FC = () => {
       buttonText: "Learn More: Traceability",
       link: "/agritrace",
       details: "Bridging the gap between the highlands and global markets. Traceability-as-a-Service provides PNG producers with export-ready data, secured by BITC infrastructure that works anywhere."
+    },
+    {
+      sector: "Security Solutions",
+      id: "details-security",
+      icon: (className: string) => <Shield className={`${className} animate-icon-pulse`} />,
+      items: [
+        "Guard & Workforce Management",
+        "Patrol & GPS Tracking",
+        "CCTV & Incident Management",
+        "Client Portal & Reporting",
+        "Multi-tenant Security Operations"
+      ],
+      buttonText: "Learn More: Security",
+      link: "/deepsguard360",
+      details: "Integrated security operations for guard firms and security companies. Bring guards, patrols, incidents, CCTV and client reporting together in one operational platform."
     }
   ];
 
