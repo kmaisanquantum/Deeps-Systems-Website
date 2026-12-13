@@ -250,26 +250,19 @@ const Navbar: React.FC = () => {
               onKeyDown={(e) => handleKeyDown(e, 'iot')}
               className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium transition-all duration-300 rounded-lg ${activeDropdown === 'iot' ? 'text-emerald-600' : 'text-gray-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-white'}`}
             >
-              IoT &amp; Connected Systems <ChevronDown className={`w-4 h-4 transition-transform ${activeDropdown === 'iot' ? 'rotate-180' : ''}`} />
+              Connected Systems <ChevronDown className={`w-4 h-4 transition-transform ${activeDropdown === 'iot' ? 'rotate-180' : ''}`} />
             </button>
             {activeDropdown === 'iot' && (
               <div
                 id="iot-desktop-menu"
-                className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[680px] max-w-[calc(100vw-2rem)] z-50"
+                className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[360px] max-w-[calc(100vw-2rem)] z-50"
                 role="menu"
               >
                 <div className="bg-white dark:bg-[#0d0d0d] rounded-2xl border border-gray-100 dark:border-white/10 shadow-2xl p-5 animate-in fade-in slide-in-from-top-2 duration-200">
-                  <div className="mb-3 flex items-center justify-between px-1">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400 dark:text-slate-500">IoT &amp; Connected Systems</span>
-                    <Link
-                      to="/iot"
-                      onClick={(e) => handleLinkClick(e, '/iot')}
-                      className="text-xs font-bold text-emerald-600 dark:text-emerald-300 hover:underline"
-                    >
-                      View overview →
-                    </Link>
+                  <div className="mb-3 px-1">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400 dark:text-slate-500">Connected Systems</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 gap-2">
                     {iotItems.map((item) => (
                       <Link
                         key={item.name}
@@ -430,21 +423,13 @@ const Navbar: React.FC = () => {
               >
                 <div className="flex items-center gap-3">
                    <Radio className="w-5 h-5 text-emerald-600" />
-                   <span className="font-bold text-sm uppercase tracking-widest">IoT &amp; Connected Systems</span>
+                   <span className="font-bold text-sm uppercase tracking-widest">Connected Systems</span>
                 </div>
                 <ChevronDown className={`w-5 h-5 transition-transform ${mobileActiveSubmenu === 'iot' ? 'rotate-180' : ''}`} />
               </button>
 
               {mobileActiveSubmenu === 'iot' && (
                 <div id="iot-mobile-menu" className="grid grid-cols-1 gap-2 pt-2 px-1">
-                  <Link
-                    to="/iot"
-                    onClick={(e) => handleLinkClick(e, '/iot')}
-                    className="flex items-center justify-between gap-4 p-4 rounded-xl bg-emerald-600 text-white"
-                  >
-                    <span className="font-bold text-sm">IoT division overview</span>
-                    <span className="text-xs font-bold uppercase tracking-widest">Open</span>
-                  </Link>
                   {iotItems.map(item => (
                     <Link
                       key={item.name}
