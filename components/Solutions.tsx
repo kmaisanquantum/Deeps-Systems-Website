@@ -25,7 +25,7 @@ const Solutions: React.FC = () => {
         "Infrastructure Health Audits"
       ],
       buttonText: "Learn More: IT Support",
-      link: "/deepscare360",
+      link: "/deepscare",
       details: "Your reliable partnership for continuous operations. We emphasize proactive maintenance and rapid response to ensure maximum operational uptime, allowing you to focus on core business growth while we handle the digital backbone."
     },
     {
@@ -39,7 +39,7 @@ const Solutions: React.FC = () => {
         "Continuous Compliance Auditing"
       ],
       buttonText: "Learn More: Compliance",
-      link: "/deepscomply360",
+      link: "/deepscomply",
       details: "Securing your business information with integrity. Our focus on data protection and regulatory alignment ensures your digital assets remain secure and compliant with local and international standards."
     },
     {
@@ -67,7 +67,7 @@ const Solutions: React.FC = () => {
         "Architecture Modernization Consulting"
       ],
       buttonText: "Learn More: Advisory",
-      link: "/deepsadvisory360",
+      link: "/deepsadvisory",
       details: "Strategic planning for sustainable local growth. Our advisory services provide tailored technology roadmaps that align your digital strategy with long-term business objectives and regional opportunities."
     },
     {
@@ -82,7 +82,7 @@ const Solutions: React.FC = () => {
         "Automated Credit-Risk Simulations"
       ],
       buttonText: "Learn More: SME SaaS",
-      link: "/deepsfin360",
+      link: "/deepsfin",
       details: "Moving beyond legacy banking tech. We provide Papua New Guinean SMEs with world-class Software, AI, and Cyber outcomes through a flexible, Kina-based SaaS model designed to scale with local growth."
     },
     {
@@ -97,7 +97,7 @@ const Solutions: React.FC = () => {
         "Real-time Highland Corridor Tracking"
       ],
       buttonText: "Learn More: Logistics Tech",
-      link: "/deepsfleet360",
+      link: "/deepslogistics",
       details: "Maximum efficiency for PNG's toughest terrains. Our Born-in-the-Cloud (BITC) platform uses advanced algorithms to minimize fuel costs and maximize asset life through predictive analytics."
     },
     {

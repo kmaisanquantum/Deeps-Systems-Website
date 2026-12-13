@@ -23,11 +23,11 @@ const SolutionsPage: React.FC = () => {
             <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-emerald-600">
               <ShieldCheck className="h-4 w-4" /> Business platform
             </div>
-            <h2 className="mb-3 font-montserrat text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">DeepsGuard360</h2>
+            <h2 className="mb-3 font-montserrat text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">DeepsGuard</h2>
             <p className="text-gray-600 dark:text-slate-300">Integrated security management SaaS for security companies in PNG and the Pacific. Bring guards, patrols, incidents, and client access together in one platform.</p>
           </div>
-          <Link to="/deepsguard360" className="inline-flex shrink-0 items-center gap-2 rounded-full quantum-gradient px-6 py-3 font-bold text-white">
-            Explore DeepsGuard360 <ArrowRight className="h-4 w-4" />
+          <Link to="/deepsguard" className="inline-flex shrink-0 items-center gap-2 rounded-full quantum-gradient px-6 py-3 font-bold text-white">
+            Explore DeepsGuard <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>

@@ -38,20 +38,20 @@ const chainSteps = [
   { label: 'Report', detail: 'Regulator-ready records', icon: FileText },
 ];
 
-const DeepsFin360Page: React.FC = () => (
+const DeepsFinPage: React.FC = () => (
   <div className="bg-white pt-16 dark:bg-[#0a0a0a] sm:pt-24">
-    <Seo title="DeepsFin360 | Financial Services Operations Platform for PNG & the Pacific" description="DeepsFin360 is a financial services operations platform for PNG and the Pacific - manage customer accounts and KYC, process payments, detect fraud, and reach unbanked rural communities." canonicalUrl="https://dspng.tech/deepsfin360" />
+    <Seo title="DeepsFin | Financial Services Operations Platform for PNG & the Pacific" description="DeepsFin is a financial services operations platform for PNG and the Pacific - manage customer accounts and KYC, process payments, detect fraud, and reach unbanked rural communities." canonicalUrl="https://dspng.tech/deepsfin" />
     <section className="relative overflow-hidden px-5 py-16 md:px-6 md:py-24">
       <div className="absolute -top-24 right-0 h-96 w-96 rounded-full bg-amber-500/10 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
         <div>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-300"><Landmark className="h-4 w-4" /> Financial Services Operations</div>
-          <h1 className="mb-6 font-montserrat text-4xl font-extrabold leading-tight text-gray-900 dark:text-white md:text-6xl">DeepsFin360<span className="mt-3 block text-2xl font-bold leading-snug text-amber-600 dark:text-amber-300 md:text-3xl">Financial services operations for PNG and the Pacific — core banking to unbanked communities.</span></h1>
+          <h1 className="mb-6 font-montserrat text-4xl font-extrabold leading-tight text-gray-900 dark:text-white md:text-6xl">DeepsFin<span className="mt-3 block text-2xl font-bold leading-snug text-amber-600 dark:text-amber-300 md:text-3xl">Financial services operations for PNG and the Pacific — core banking to unbanked communities.</span></h1>
           <p className="mb-8 max-w-xl text-lg font-semibold text-gray-600 dark:text-slate-300 md:text-xl">Banking that reaches everyone.</p>
           <p className="mb-8 max-w-xl leading-relaxed text-gray-600 dark:text-slate-400">A connected platform for managing customer accounts, processing payments, detecting fraud, and reaching unbanked and rural communities—designed for banks, microfinance institutions, savings &amp; loan societies, and fintechs in Papua New Guinea and the Pacific.</p>
           <div className="flex flex-wrap gap-3">
-            <Link to="/start-trial?product=deepsfin360" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-7 py-3.5 font-bold text-white shadow-lg shadow-amber-500/20 transition hover:from-amber-400 hover:to-orange-500">Start free trial<ArrowRight className="h-4 w-4" /></Link>
-            <Link to="/deepsfin360/demo" className="inline-flex items-center gap-2 rounded-full border border-amber-600/30 px-6 py-3.5 font-bold text-amber-700 transition hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-white/5">Explore interactive demo <ArrowRight className="h-4 w-4 text-amber-500" /></Link>
+            <Link to="/start-trial?product=deepsfin" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 px-7 py-3.5 font-bold text-white shadow-lg shadow-amber-500/20 transition hover:from-amber-400 hover:to-orange-500">Start free trial<ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/deepsfin/demo" className="inline-flex items-center gap-2 rounded-full border border-amber-600/30 px-6 py-3.5 font-bold text-amber-700 transition hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-white/5">Explore interactive demo <ArrowRight className="h-4 w-4 text-amber-500" /></Link>
           </div>
         </div>
         <div className="rounded-3xl border border-gray-200 bg-gray-950 p-6 shadow-2xl shadow-amber-950/20 dark:border-white/10">
@@ -73,7 +73,7 @@ const DeepsFin360Page: React.FC = () => (
           </div>
           <div className="mt-5 flex items-center justify-between rounded-xl bg-amber-500/10 px-4 py-3">
             <span className="text-xs font-semibold text-amber-100">Every account, one governed record</span>
-            <Link to="/deepsfin360/demo" className="text-xs font-bold text-amber-300">Open interactive demo →</Link>
+            <Link to="/deepsfin/demo" className="text-xs font-bold text-amber-300">Open interactive demo →</Link>
           </div>
         </div>
       </div>
@@ -95,8 +95,8 @@ const DeepsFin360Page: React.FC = () => (
             ))}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-black/40 px-5 py-3">
-            <span className="text-xs text-slate-400">DeepsFin360 · Platform at a glance</span>
-            <Link to="/deepsfin360/demo" className="text-xs font-bold text-amber-300">Open interactive demo →</Link>
+            <span className="text-xs text-slate-400">DeepsFin · Platform at a glance</span>
+            <Link to="/deepsfin/demo" className="text-xs font-bold text-amber-300">Open interactive demo →</Link>
           </div>
         </div>
       </div>
@@ -172,11 +172,11 @@ const DeepsFin360Page: React.FC = () => (
         <p className="mb-8 text-sm font-medium tracking-wide text-slate-300">Developed and powered by Deeps Systems.</p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-amber-500 px-7 py-3.5 font-bold text-white transition hover:bg-amber-400">Request a Demo <ArrowRight className="h-4 w-4" /></Link>
-          <Link to="/deepsfin360/demo" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-bold text-white">Launch demo <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/deepsfin/demo" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-bold text-white">Launch demo <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </div>
     </section>
   </div>
 );
 
-export default DeepsFin360Page;
+export default DeepsFinPage;

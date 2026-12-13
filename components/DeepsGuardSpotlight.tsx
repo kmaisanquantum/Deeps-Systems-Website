@@ -4,11 +4,11 @@ import { ArrowRight, Headset, Landmark, Shield, ShieldCheck, Sprout, Truck, Work
 
 const platforms = [
   {
-    name: 'DeepsGuard360',
+    name: 'DeepsGuard',
     description: 'Security operations for guard firms.',
     icon: Shield,
-    href: '/deepsguard360',
-    demo: '/deepsguard360/demo',
+    href: '/deepsguard',
+    demo: '/deepsguard/demo',
     pills: ['Guard management', 'GPS patrol tracking', 'Client portal'],
   },
   {
@@ -28,40 +28,40 @@ const platforms = [
     pills: ['Workflow automation', 'Integrations', 'Approvals'],
   },
   {
-    name: 'DeepsCare360',
+    name: 'DeepsCare',
     description: 'Managed IT support and uptime.',
     icon: Headset,
-    href: '/deepscare360',
-    demo: '/deepscare360/demo',
+    href: '/deepscare',
+    demo: '/deepscare/demo',
     pills: ['24/7 monitoring', 'Incident response', 'Device management'],
   },
   {
-    name: 'DeepsFleet360',
+    name: 'DeepsLogistics',
     description: 'Fleet, fuel and logistics.',
     icon: Truck,
-    href: '/deepsfleet360',
-    demo: '/deepsfleet360/demo',
+    href: '/deepslogistics',
+    demo: '/deepslogistics/demo',
     pills: ['Fleet tracking', 'Fuel management', 'Route dispatch'],
   },
   {
-    name: 'DeepsComply360',
+    name: 'DeepsComply',
     description: 'Digital compliance and audit.',
     icon: ShieldCheck,
-    href: '/deepscomply360',
-    demo: '/deepscomply360/demo',
+    href: '/deepscomply',
+    demo: '/deepscomply/demo',
     pills: ['Obligations', 'Controls & policy', 'Audit trail'],
   },
   {
-    name: 'DeepsFin360',
+    name: 'DeepsFin',
     description: 'Financial services and microfinance.',
     icon: Landmark,
-    href: '/deepsfin360',
-    demo: '/deepsfin360/demo',
+    href: '/deepsfin',
+    demo: '/deepsfin/demo',
     pills: ['Accounts & KYC', 'Transactions', 'Fraud alerts'],
   },
 ];
 
-const DeepsGuard360Spotlight: React.FC = () => (
+const DeepsGuardSpotlight: React.FC = () => (
   <section className="relative isolate overflow-hidden border-y border-sky-500/20 bg-gray-950 px-5 py-16 text-white md:px-6 md:py-24">
     <div className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl" />
     <div className="pointer-events-none absolute -left-24 bottom-0 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" />
@@ -89,4 +89,4 @@ const DeepsGuard360Spotlight: React.FC = () => (
   </section>
 );
 
-export default DeepsGuard360Spotlight;
+export default DeepsGuardSpotlight;
