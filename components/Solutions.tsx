@@ -1,6 +1,5 @@
 import React, { useCallback } from 'react';
-import { Link } from 'react-router-dom';
-import { Truck, Sprout, Landmark, ChevronDown, BarChart3, ArrowUpRight, ArrowUp, Zap, Lock, Globe, Scale, ArrowRight, ShieldCheck, Cpu, Headset, FileSearch } from 'lucide-react';
+import { Truck, Sprout, Landmark, ChevronDown, BarChart3, ArrowUpRight, ArrowUp, Zap, Lock, Globe, Scale, ArrowRight, ShieldCheck, Shield, Cpu, Headset, FileSearch } from 'lucide-react';
 
 type Solution = {
   sector: string;
@@ -8,7 +7,6 @@ type Solution = {
   icon: (className: string) => React.ReactNode;
   items: string[];
   buttonText: string;
-  link?: string;
   details: string;
 };
 
@@ -25,7 +23,6 @@ const Solutions: React.FC = () => {
         "Infrastructure Health Audits"
       ],
       buttonText: "Learn More: IT Support",
-      link: "/deepscare",
       details: "Your reliable partnership for continuous operations. We emphasize proactive maintenance and rapid response to ensure maximum operational uptime, allowing you to focus on core business growth while we handle the digital backbone."
     },
     {
@@ -39,7 +36,6 @@ const Solutions: React.FC = () => {
         "Continuous Compliance Auditing"
       ],
       buttonText: "Learn More: Compliance",
-      link: "/deepscomply",
       details: "Securing your business information with integrity. Our focus on data protection and regulatory alignment ensures your digital assets remain secure and compliant with local and international standards."
     },
     {
@@ -53,7 +49,6 @@ const Solutions: React.FC = () => {
         "Intelligent Process Integration"
       ],
       buttonText: "Learn More: Automation",
-      link: "/deepsflow",
       details: "Driving business efficiency through digital transformation. We focus on streamlining workflows and optimizing operational costs by leveraging advanced cloud-native automation technologies tailored for PNG's unique market."
     },
     {
@@ -67,11 +62,10 @@ const Solutions: React.FC = () => {
         "Architecture Modernization Consulting"
       ],
       buttonText: "Learn More: Advisory",
-      link: "/deepsadvisory",
       details: "Strategic planning for sustainable local growth. Our advisory services provide tailored technology roadmaps that align your digital strategy with long-term business objectives and regional opportunities."
     },
     {
-      sector: "SME & Finance",
+      sector: "Financial Institutions",
       id: "details-financial",
       icon: (className: string) => <Landmark className={`${className} animate-icon-pulse`} />,
       items: [
@@ -81,12 +75,11 @@ const Solutions: React.FC = () => {
         "Multi-node Fraud Detection Logic",
         "Automated Credit-Risk Simulations"
       ],
-      buttonText: "Learn More: SME SaaS",
-      link: "/deepsfin",
+      buttonText: "Learn More: Financial",
       details: "Moving beyond legacy banking tech. We provide Papua New Guinean SMEs with world-class Software, AI, and Cyber outcomes through a flexible, Kina-based SaaS model designed to scale with local growth."
     },
     {
-      sector: "Industrial Logistics",
+      sector: "Energy & Logistics",
       id: "details-logistics",
       icon: (className: string) => <Truck className={`${className} animate-icon-float`} />,
       items: [
@@ -96,12 +89,11 @@ const Solutions: React.FC = () => {
         "Terrain-Adaptive Fuel Efficiency",
         "Real-time Highland Corridor Tracking"
       ],
-      buttonText: "Learn More: Logistics Tech",
-      link: "/deepslogistics",
+      buttonText: "Learn More: Logistics",
       details: "Maximum efficiency for PNG's toughest terrains. Our Born-in-the-Cloud (BITC) platform uses advanced algorithms to minimize fuel costs and maximize asset life through predictive analytics."
     },
     {
-      sector: "Agriculture & Supply",
+      sector: "Agribusiness",
       id: "details-agribusiness",
       icon: (className: string) => <Sprout className={`${className} animate-icon-sway`} />,
       items: [
@@ -111,9 +103,22 @@ const Solutions: React.FC = () => {
         "Multi-variate Yield Forecasting",
         "Last-mile Cold Storage Telemetry"
       ],
-      buttonText: "Learn More: Traceability",
-      link: "/agritrace",
+      buttonText: "Learn More: Agribusiness",
       details: "Bridging the gap between the highlands and global markets. Traceability-as-a-Service provides PNG producers with export-ready data, secured by BITC infrastructure that works anywhere."
+    },
+    {
+      sector: "Security Solutions",
+      id: "details-security",
+      icon: (className: string) => <Shield className={`${className} animate-icon-pulse`} />,
+      items: [
+        "Guard & Workforce Management",
+        "Patrol & GPS Tracking",
+        "CCTV & Incident Management",
+        "Client Portal & Reporting",
+        "Multi-tenant Security Operations"
+      ],
+      buttonText: "Learn More: Security",
+      details: "Integrated security operations for guard firms and security companies. Bring guards, patrols, incidents, CCTV and client reporting together in one operational model."
     }
   ];
 
@@ -182,28 +187,16 @@ const Solutions: React.FC = () => {
                 </ul>
                 
                 <div className="p-4 md:p-5 bg-gray-50 dark:bg-white/2 border-t border-gray-100 dark:border-white/5">
-                  {sol.link ? (
-                    <Link
-                      to={sol.link}
-                      className="w-full py-3 rounded-xl bg-white dark:bg-transparent border border-gray-200 dark:border-white/10 text-emerald-600 font-bold text-[10px] md:text-xs flex items-center justify-center gap-3 btn-secondary-cta active-click group/btn overflow-hidden shadow-sm"
-                    >
-                      <span>{sol.buttonText}</span>
-                      <div className="flex flex-col h-4 overflow-hidden relative">
-                         <ArrowRight className="w-3.5 h-3.5 text-emerald-600 transition-transform group-hover/btn:translate-x-1" />
-                      </div>
-                    </Link>
-                  ) : (
-                    <a 
-                      href={`#${sol.id}`}
-                      onClick={(e) => handleSmoothScroll(e, sol.id)}
-                      className="w-full py-3 rounded-xl bg-white dark:bg-transparent border border-gray-200 dark:border-white/10 text-emerald-600 font-bold text-[10px] md:text-xs flex items-center justify-center gap-3 btn-secondary-cta active-click group/btn overflow-hidden shadow-sm"
-                    >
-                      <span>{sol.buttonText}</span>
-                      <div className="flex flex-col h-4 overflow-hidden relative">
-                         <ChevronDown className="w-3.5 h-3.5 text-emerald-600 animate-arrow-down" />
-                      </div>
-                    </a>
-                  )}
+                  <a
+                    href={`#${sol.id}`}
+                    onClick={(e) => handleSmoothScroll(e, sol.id)}
+                    className="w-full py-3 rounded-xl bg-white dark:bg-transparent border border-gray-200 dark:border-white/10 text-emerald-600 font-bold text-[10px] md:text-xs flex items-center justify-center gap-3 btn-secondary-cta active-click group/btn overflow-hidden shadow-sm"
+                  >
+                    <span>{sol.buttonText}</span>
+                    <div className="flex flex-col h-4 overflow-hidden relative">
+                      <ChevronDown className="w-3.5 h-3.5 text-emerald-600 animate-arrow-down" />
+                    </div>
+                  </a>
                 </div>
               </div>
             </div>
