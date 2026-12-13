@@ -257,14 +257,14 @@ export const iotServices: IotService[] = [
     },
   },
   {
-    slug: 'deepsconnect',
+    slug: 'wasman',
     number: '02',
-    name: 'DeepsConnect',
+    name: 'WasMan',
     category: 'IoT Connectivity & Gateway Solutions',
     tagline: 'From field device to cloud, without the connectivity gaps.',
     summary: 'Gateways, wireless protocols and resilient backhaul that keep remote devices talking.',
     intro: [
-      'DeepsConnect is the connectivity foundation of the Deeps Systems IoT portfolio. We design and deploy the gateways, wireless networks and backhaul links that move operational data from sensors and equipment in the field to the platforms where decisions are made.',
+      'WasMan is the connectivity foundation of the Deeps Systems IoT portfolio. We design and deploy the gateways, wireless networks and backhaul links that move operational data from sensors and equipment in the field to the platforms where decisions are made.',
       'It is built for sites where fibre is absent, power is inconsistent and a single network path is rarely enough. Our team surveys the site, selects the right mix of protocols and backhaul, then commissions and supports the link so your data keeps moving.',
     ],
     problems: [
@@ -321,8 +321,8 @@ export const iotServices: IotService[] = [
       { value: 'Resilient', label: 'Redundant paths for critical data' },
       { value: 'Managed', label: 'Deployment and support options' },
     ],
-    seoTitle: 'DeepsConnect | IoT Connectivity & LoRaWAN Gateways in PNG',
-    seoDescription: 'DeepsConnect designs and deploys LoRaWAN gateways, BLE, Wi-Fi, Zigbee and industrial connectivity with cellular and satellite backhaul for remote Papua New Guinea operations.',
+    seoTitle: 'WasMan | IoT Connectivity & LoRaWAN Gateways in PNG',
+    seoDescription: 'WasMan designs and deploys LoRaWAN gateways, BLE, Wi-Fi, Zigbee and industrial connectivity with cellular and satellite backhaul for remote Papua New Guinea operations.',
   },
   {
     slug: 'deepsfleet',
@@ -512,7 +512,7 @@ export const iotServices: IotService[] = [
     ],
     related: [
       { name: 'DeepsSense', href: '/iot/deepssense', description: 'Environmental and water quality sensors that extend utility monitoring.' },
-      { name: 'DeepsConnect', href: '/iot/deepsconnect', description: 'The gateways and backhaul that reach dispersed utility assets.' },
+      { name: 'WasMan', href: '/iot/wasman', description: 'The gateways and backhaul that reach dispersed utility assets.' },
       { name: 'DeepsManage IoT', href: '/iot/deepsmanage-iot', description: 'Managed monitoring and maintenance for utility IoT networks.' },
     ],
     icon: Droplets,
@@ -581,7 +581,7 @@ export const iotServices: IotService[] = [
     related: [
       { name: 'AgriTrace', href: '/agritrace', description: 'Traceability-as-a-Service for export-ready produce records.' },
       { name: 'DeepsSense', href: '/iot/deepssense', description: 'The sensor and telemetry layer behind agricultural monitoring.' },
-      { name: 'DeepsConnect', href: '/iot/deepsconnect', description: 'Connectivity for sensors spread across large estates.' },
+      { name: 'WasMan', href: '/iot/wasman', description: 'Connectivity for sensors spread across large estates.' },
     ],
     icon: Sprout,
     accent: 'teal',
@@ -647,7 +647,7 @@ export const iotServices: IotService[] = [
       { title: 'Scalable deployments', description: 'A consistent sensor and telemetry approach makes it easier to add sites over time.' },
     ],
     related: [
-      { name: 'DeepsConnect', href: '/iot/deepsconnect', description: 'Gateways and backhaul that carry sensor data from the field.' },
+      { name: 'WasMan', href: '/iot/wasman', description: 'Gateways and backhaul that carry sensor data from the field.' },
       { name: 'DeepsIoT Cloud', href: '/iot/deepsiot-cloud', description: 'Platform services for telemetry, dashboards and alerts.' },
       { name: 'DeepsAgri', href: '/iot/deepsagri', description: 'Agricultural monitoring built on soil and weather sensing.' },
     ],
@@ -855,7 +855,7 @@ export const iotServices: IotService[] = [
     related: [
       { name: 'DeepsCare360', href: '/deepscare360', description: 'Managed IT support for the broader technology environment.' },
       { name: 'DeepsAdvisory360', href: '/deepsadvisory360', description: 'Strategic technology planning and roadmap development.' },
-      { name: 'DeepsConnect', href: '/iot/deepsconnect', description: 'The connectivity foundation for managed IoT deployments.' },
+      { name: 'WasMan', href: '/iot/wasman', description: 'The connectivity foundation for managed IoT deployments.' },
     ],
     icon: Wrench,
     accent: 'indigo',
