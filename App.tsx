@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollUpButton from './components/ScrollUpButton';
@@ -54,6 +54,7 @@ const App: React.FC = () => {
               <Route path="/solutions" element={<SolutionsPage />} />
               <Route path="/iot" element={<IotLandingPage />} />
               <Route path="/iot/:slug" element={<IotServiceDetailPage />} />
+              <Route path="/iot/deepsconnect" element={<Navigate to="/iot/wasman" replace />} />
               <Route path="/deepsguard360" element={<DeepsGuard360Page />} />
               <Route path="/deepsguard360/demo" element={<DeepsGuard360DemoPage />} />
               <Route path="/agritrace" element={<AgriTracePage />} />

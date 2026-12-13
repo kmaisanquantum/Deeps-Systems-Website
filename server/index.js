@@ -49,7 +49,7 @@ const INDEXABLE_PATHS = new Set([
   '/', '/solutions', '/iot', '/advantage', '/contact', '/start-trial',
   '/deepsguard360', '/agritrace', '/deepsflow', '/deepscare360',
   '/deepsfleet360', '/deepscomply360', '/deepsfin360', '/deepsadvisory360',
-  '/iot/deepsconnect', '/iot/deepsfleet', '/iot/deepsindustrial',
+  '/iot/deepscommand', '/iot/wasman', '/iot/deepsfleet', '/iot/deepsindustrial',
   '/iot/deepsutilities', '/iot/deepsagri', '/iot/deepssense',
   '/iot/deepsiot-cloud', '/iot/deepssecure-iot', '/iot/deepsmanage-iot',
 ]);
@@ -104,9 +104,13 @@ const PAGE_SEO = {
     title: 'DeepsAdvisory360 | Strategic ICT Advisory & Digital Roadmap Platform for PNG',
     description: 'DeepsAdvisory360 is a strategic ICT advisory and digital roadmap platform for PNG and the Pacific - assess maturity, build tailored digital roadmaps, align local growth, and modernise architecture.',
   },
-  '/iot/deepsconnect': {
-    title: 'DeepsConnect | IoT Connectivity & LoRaWAN Gateways in PNG',
-    description: 'DeepsConnect designs and deploys LoRaWAN gateways, BLE, Wi-Fi, Zigbee and industrial connectivity with cellular and satellite backhaul for remote Papua New Guinea operations.',
+  '/iot/deepscommand': {
+    title: 'DeepsCommand | Unified Security & Surveillance Platform PNG',
+    description: 'DeepsCommand is a unified security and surveillance platform for Papua New Guinea, integrating GPS fleet tracking, maritime and coastal monitoring, CCTV, sensors, drones and incident response in one centralised dashboard.',
+  },
+  '/iot/wasman': {
+    title: 'WasMan | IoT Connectivity & LoRaWAN Gateways in PNG',
+    description: 'WasMan designs and deploys LoRaWAN gateways, BLE, Wi-Fi, Zigbee and industrial connectivity with cellular and satellite backhaul for remote Papua New Guinea operations.',
   },
   '/iot/deepsfleet': {
     title: 'DeepsFleet | GPS Fleet Tracking & Asset Intelligence in PNG',
@@ -949,6 +953,9 @@ app.use((req, res, next) => {
   }
   next();
 });
+
+// Preserve inbound links to the former DeepsConnect product URL
+app.get('/iot/deepsconnect', (req, res) => res.redirect(301, '/iot/wasman'));
 
 // Serve static assets from Vite dist/ folder
 app.get('/index.html', (req, res) => res.redirect(301, '/'));
