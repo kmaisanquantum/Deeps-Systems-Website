@@ -41,21 +41,21 @@ const capabilities = [
 const IotLandingPage: React.FC = () => (
   <div className="bg-white dark:bg-[#0a0a0a]">
     <Seo
-      title="IoT & Connected Systems | Deeps Systems PNG"
-      description="Deeps Systems IoT & Connected Systems connects physical assets to operational intelligence through IoT connectivity, fleet and asset tracking, industrial monitoring, smart utilities, agricultural IoT, sensors, device management, security and managed services."
-      canonicalUrl="https://dspng.tech/iot"
+      title="Connected Solutions | Deeps Systems PNG"
+      description="Deeps Systems Connected Solutions connects physical assets to operational intelligence through connectivity, fleet and asset tracking, industrial monitoring, smart utilities, agricultural technology, sensors, device management, security and managed services."
+      canonicalUrl="https://dspng.tech/connected-solutions"
       schema={{
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: 'IoT & Connected Systems',
-        description: 'IoT connectivity, connected infrastructure, industrial monitoring, device management and smart technology solutions from Deeps Systems.',
-        url: 'https://dspng.tech/iot',
+        name: 'Connected Solutions',
+        description: 'Connectivity, connected infrastructure, industrial monitoring, device management and smart technology solutions from Deeps Systems.',
+        url: 'https://dspng.tech/connected-solutions',
         provider: { '@type': 'Organization', name: 'Deeps Systems', url: 'https://dspng.tech' },
         hasPart: iotServices.map((service) => ({
           '@type': 'Service',
           name: service.name,
           serviceType: service.category,
-          url: `https://dspng.tech/iot/${service.slug}`,
+          url: `https://dspng.tech/connected-solutions/${service.slug}`,
         })),
       }}
     />
@@ -68,7 +68,7 @@ const IotLandingPage: React.FC = () => (
         <div>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
             <CircleDot className="h-4 w-4" />
-            IoT &amp; Connected Systems
+            Connected Solutions
           </div>
           <h1 className="mb-6 font-montserrat text-4xl font-extrabold leading-tight text-gray-900 dark:text-white md:text-6xl">
             Connecting Physical Assets.
@@ -84,7 +84,7 @@ const IotLandingPage: React.FC = () => (
               to="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-blue-600 px-7 py-3.5 font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:opacity-90"
             >
-              Talk to our IoT team <ArrowRight className="h-4 w-4" />
+              Talk to our Connected Solutions team <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href="#iot-services"
@@ -144,7 +144,7 @@ const IotLandingPage: React.FC = () => (
           ))}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-black/40 px-5 py-3">
-          <span className="text-xs text-slate-400">Deeps Systems · IoT &amp; Connected Systems</span>
+          <span className="text-xs text-slate-400">Deeps Systems · Connected Solutions</span>
           <a href="#iot-services" className="text-xs font-bold text-emerald-300">View the service portfolio →</a>
         </div>
       </div>
@@ -198,7 +198,7 @@ const IotLandingPage: React.FC = () => (
             return (
               <Link
                 key={service.slug}
-                to={`/iot/${service.slug}`}
+                to={`/connected-solutions/${service.slug}`}
                 className={`group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-950/5 dark:border-white/10 dark:bg-[#0a0a0a] ${style.border}`}
               >
                 <div className="mb-5 flex items-start justify-between">
@@ -228,7 +228,7 @@ const IotLandingPage: React.FC = () => (
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-emerald-600 dark:text-emerald-300">Technology ecosystem</p>
             <h2 className="mb-4 font-montserrat text-3xl font-bold text-gray-900 dark:text-white md:text-5xl">How the pieces fit together</h2>
             <p className="leading-relaxed text-gray-600 dark:text-slate-400">
-              A Deeps Systems IoT solution is assembled in five layers. Each layer has a clear job, and each one can be scoped independently before being connected to the others.
+              A Deeps Systems connected solution is assembled in five layers. Each layer has a clear job, and each one can be scoped independently before being connected to the others.
             </p>
           </div>
           <IotLayerLegend />
@@ -261,7 +261,7 @@ const IotLandingPage: React.FC = () => (
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-emerald-600 dark:text-emerald-300">Industries served</p>
           <h2 className="mb-4 font-montserrat text-3xl font-bold text-gray-900 dark:text-white md:text-5xl">Built around the realities of the region</h2>
           <p className="leading-relaxed text-gray-600 dark:text-slate-400">
-            Long supply lines, dispersed assets and inconsistent networks shape what a practical IoT deployment looks like in Papua New Guinea and the Pacific.
+            Long supply lines, dispersed assets and inconsistent networks shape what a practical connected deployment looks like in Papua New Guinea and the Pacific.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -312,8 +312,8 @@ const IotLandingPage: React.FC = () => (
           <p className="flex-1 text-sm leading-relaxed text-gray-700 dark:text-slate-300">
             Not sure where to start? The DeepsManage IoT service can assess your sites and recommend a first deployment with a clear scope.
           </p>
-          <Link to="/iot/deepsmanage-iot" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
-            Explore managed IoT <ArrowRight className="h-4 w-4" />
+          <Link to="/connected-solutions/deepsmanage-iot" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
+            Explore managed connected solutions <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

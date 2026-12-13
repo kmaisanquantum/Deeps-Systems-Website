@@ -46,12 +46,12 @@ const DEFAULT_SEO_TITLE = 'Deeps Systems | Digital Transformation & Optimization
 const DEFAULT_SEO_DESCRIPTION = 'Deeps Systems: Born-in-the-Cloud (BITC) optimization for PNG SMEs, finance, and logistics. High-performance digital outcomes.';
 // Public routes that should be indexed; everything else is private or unknown.
 const INDEXABLE_PATHS = new Set([
-  '/', '/solutions', '/iot', '/advantage', '/contact', '/start-trial',
+  '/', '/solutions', '/connected-solutions', '/advantage', '/contact', '/start-trial',
   '/deepsguard360', '/agritrace', '/deepsflow', '/deepscare360',
   '/deepsfleet360', '/deepscomply360', '/deepsfin360', '/deepsadvisory360',
-  '/iot/deepscommand', '/iot/wasman', '/iot/deepsfleet', '/iot/deepsindustrial',
-  '/iot/deepsutilities', '/iot/deepsagri', '/iot/deepssense',
-  '/iot/deepsiot-cloud', '/iot/deepssecure-iot', '/iot/deepsmanage-iot',
+  '/connected-solutions/deepscommand', '/connected-solutions/wasman', '/connected-solutions/deepsfleet', '/connected-solutions/deepsindustrial',
+  '/connected-solutions/deepsutilities', '/connected-solutions/deepsagri', '/connected-solutions/deepssense',
+  '/connected-solutions/deepsiot-cloud', '/connected-solutions/deepssecure-iot', '/connected-solutions/deepsmanage-iot',
 ]);
 
 // Mirrors each page's <Seo> metadata so no-JS crawlers see the same title and description.
@@ -60,9 +60,9 @@ const PAGE_SEO = {
     title: 'High-Performance Outcome Solutions | Deeps Systems',
     description: 'Deeps Systems delivers high-performance digital transformation, data analytics, and cloud optimization outcomes for PNG SMEs, finance, and logistics.',
   },
-  '/iot': {
-    title: 'IoT & Connected Systems | Deeps Systems PNG',
-    description: 'Deeps Systems IoT & Connected Systems connects physical assets to operational intelligence through IoT connectivity, fleet and asset tracking, industrial monitoring, smart utilities, agricultural IoT, sensors, device management, security and managed services.',
+  '/connected-solutions': {
+    title: 'Connected Solutions | Deeps Systems PNG',
+    description: 'Deeps Systems Connected Solutions connects physical assets to operational intelligence through connectivity, fleet and asset tracking, industrial monitoring, smart utilities, agricultural technology, sensors, device management, security and managed services.',
   },
   '/advantage': {
     title: 'Born-in-the-Cloud (BITC) Advantages | Deeps Systems',
@@ -104,43 +104,43 @@ const PAGE_SEO = {
     title: 'DeepsAdvisory360 | Strategic ICT Advisory & Digital Roadmap Platform for PNG',
     description: 'DeepsAdvisory360 is a strategic ICT advisory and digital roadmap platform for PNG and the Pacific - assess maturity, build tailored digital roadmaps, align local growth, and modernise architecture.',
   },
-  '/iot/deepscommand': {
+  '/connected-solutions/deepscommand': {
     title: 'DeepsCommand | Unified Security & Surveillance Platform PNG',
     description: 'DeepsCommand is a unified security and surveillance platform for Papua New Guinea, integrating GPS fleet tracking, maritime and coastal monitoring, CCTV, sensors, drones and incident response in one centralised dashboard.',
   },
-  '/iot/wasman': {
-    title: 'WasMan | IoT Connectivity & LoRaWAN Gateways in PNG',
-    description: 'WasMan designs and deploys LoRaWAN gateways, BLE, Wi-Fi, Zigbee and industrial connectivity with cellular and satellite backhaul for remote Papua New Guinea operations.',
+  '/connected-solutions/wasman': {
+    title: 'WasMan | Connectivity & Gateway Solutions in PNG',
+    description: 'WasMan designs and deploys gateways, wireless links and resilient backhaul that connect remote devices and field operations across Papua New Guinea.',
   },
-  '/iot/deepsfleet': {
+  '/connected-solutions/deepsfleet': {
     title: 'DeepsFleet | GPS Fleet Tracking & Asset Intelligence in PNG',
     description: 'DeepsFleet delivers GPS vehicle tracking, real-time fleet monitoring, geofencing, fuel anomaly detection, driver behaviour insight and asset utilisation reporting for Papua New Guinea operators.',
   },
-  '/iot/deepsindustrial': {
+  '/connected-solutions/deepsindustrial': {
     title: 'DeepsIndustrial | Industrial IoT & Condition Monitoring in PNG',
     description: 'DeepsIndustrial connects industrial equipment for condition monitoring, vibration and temperature insight, predictive maintenance planning and operational analytics across Papua New Guinea sites.',
   },
-  '/iot/deepsutilities': {
+  '/connected-solutions/deepsutilities': {
     title: 'DeepsUtilities | Smart Water & Utility Monitoring in PNG',
     description: 'DeepsUtilities delivers smart water monitoring, tank level and leak detection, pump automation, electricity and generator monitoring, and remote utility management for PNG infrastructure.',
   },
-  '/iot/deepsagri': {
+  '/connected-solutions/deepsagri': {
     title: 'DeepsAgri | Agricultural IoT & Smart Farming in PNG',
     description: 'DeepsAgri provides soil moisture and weather monitoring, smart irrigation, plantation and livestock visibility, and agricultural analytics for farms and estates across Papua New Guinea.',
   },
-  '/iot/deepssense': {
+  '/connected-solutions/deepssense': {
     title: 'DeepsSense | Sensors, Telemetry & Environmental Monitoring PNG',
     description: 'DeepsSense delivers environmental, air, water, soil, temperature, humidity, motion and proximity sensing with remote telemetry and automated alerts for PNG operations.',
   },
-  '/iot/deepsiot-cloud': {
+  '/connected-solutions/deepsiot-cloud': {
     title: 'DeepsIoT Cloud | IoT Device Management Platform in PNG',
     description: 'DeepsIoT Cloud centralises IoT device management, provisioning, telemetry processing, dashboards, historical reporting, APIs and workflow automation for PNG organisations.',
   },
-  '/iot/deepssecure-iot': {
+  '/connected-solutions/deepssecure-iot': {
     title: 'DeepsSecure IoT | IoT Cybersecurity & Device Protection PNG',
     description: 'DeepsSecure IoT provides device authentication, identity management, encryption, access control, network segmentation, vulnerability management and security monitoring for IoT deployments in PNG.',
   },
-  '/iot/deepsmanage-iot': {
+  '/connected-solutions/deepsmanage-iot': {
     title: 'DeepsManage IoT | Managed IoT Services in PNG',
     description: 'DeepsManage IoT provides managed IoT services including consultation, architecture, installation, gateway and sensor deployment, remote monitoring, maintenance, support and upgrades across PNG.',
   },
@@ -954,8 +954,10 @@ app.use((req, res, next) => {
   next();
 });
 
-// Preserve inbound links to the former DeepsConnect product URL
-app.get('/iot/deepsconnect', (req, res) => res.redirect(301, '/iot/wasman'));
+// Preserve inbound links to the former IoT URLs
+app.get('/iot/deepsconnect', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
+app.get('/iot/:slug', (req, res) => res.redirect(301, `/connected-solutions/${req.params.slug}`));
+app.get('/iot', (req, res) => res.redirect(301, '/connected-solutions'));
 
 // Serve static assets from Vite dist/ folder
 app.get('/index.html', (req, res) => res.redirect(301, '/'));
