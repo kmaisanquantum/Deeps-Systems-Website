@@ -38,20 +38,20 @@ const lifecycleSteps = [
   { label: 'Resolve', detail: 'Fixed and reported', icon: CheckCircle2 },
 ];
 
-const DeepsCare360Page: React.FC = () => (
+const DeepsCarePage: React.FC = () => (
   <div className="bg-white pt-16 dark:bg-[#0a0a0a] sm:pt-24">
-    <Seo title="DeepsCare360 | Managed IT Support Platform for PNG & the Pacific" description="DeepsCare360 is a managed IT support platform for PNG and the Pacific - monitor devices, manage incidents, track SLAs, and report to clients from one connected workspace." canonicalUrl="https://dspng.tech/deepscare360" />
+    <Seo title="DeepsCare | Managed IT Support Platform for PNG & the Pacific" description="DeepsCare is a managed IT support platform for PNG and the Pacific - monitor devices, manage incidents, track SLAs, and report to clients from one connected workspace." canonicalUrl="https://dspng.tech/deepscare" />
     <section className="relative overflow-hidden px-5 py-16 md:px-6 md:py-24">
       <div className="absolute -top-24 right-0 h-96 w-96 rounded-full bg-teal-500/10 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
         <div>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-500/20 bg-teal-500/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-teal-600 dark:text-teal-300"><Headset className="h-4 w-4" /> Managed IT Support</div>
-          <h1 className="mb-6 font-montserrat text-4xl font-extrabold leading-tight text-gray-900 dark:text-white md:text-6xl">DeepsCare360<span className="mt-3 block text-2xl font-bold leading-snug text-teal-600 dark:text-teal-300 md:text-3xl">Managed IT Support Platform for PNG and the Pacific.</span></h1>
+          <h1 className="mb-6 font-montserrat text-4xl font-extrabold leading-tight text-gray-900 dark:text-white md:text-6xl">DeepsCare<span className="mt-3 block text-2xl font-bold leading-snug text-teal-600 dark:text-teal-300 md:text-3xl">Managed IT Support Platform for PNG and the Pacific.</span></h1>
           <p className="mb-8 max-w-xl text-lg font-semibold text-gray-600 dark:text-slate-300 md:text-xl">Your digital backbone, managed.</p>
           <p className="mb-8 max-w-xl leading-relaxed text-gray-600 dark:text-slate-400">A connected platform for monitoring devices, managing incidents, tracking service levels, and reporting to clients—designed for businesses in Papua New Guinea and across the Pacific.</p>
           <div className="flex flex-wrap gap-3">
-            <Link to="/start-trial?product=deepscare360" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-teal-600 to-cyan-700 px-7 py-3.5 font-bold text-white shadow-lg shadow-teal-500/20 transition hover:from-teal-500 hover:to-cyan-600">Start free trial<ArrowRight className="h-4 w-4" /></Link>
-            <Link to="/deepscare360/demo" className="inline-flex items-center gap-2 rounded-full border border-teal-600/30 px-6 py-3.5 font-bold text-teal-700 transition hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-white/5">Explore interactive demo <ArrowRight className="h-4 w-4 text-teal-500" /></Link>
+            <Link to="/start-trial?product=deepscare" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-teal-600 to-cyan-700 px-7 py-3.5 font-bold text-white shadow-lg shadow-teal-500/20 transition hover:from-teal-500 hover:to-cyan-600">Start free trial<ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/deepscare/demo" className="inline-flex items-center gap-2 rounded-full border border-teal-600/30 px-6 py-3.5 font-bold text-teal-700 transition hover:bg-teal-50 dark:text-teal-300 dark:hover:bg-white/5">Explore interactive demo <ArrowRight className="h-4 w-4 text-teal-500" /></Link>
           </div>
         </div>
         <div className="rounded-3xl border border-gray-200 bg-gray-950 p-6 shadow-2xl shadow-teal-950/20 dark:border-white/10">
@@ -73,7 +73,7 @@ const DeepsCare360Page: React.FC = () => (
           </div>
           <div className="mt-5 flex items-center justify-between rounded-xl bg-teal-500/10 px-4 py-3">
             <span className="text-xs font-semibold text-teal-100">Every device, one support record</span>
-            <Link to="/deepscare360/demo" className="text-xs font-bold text-teal-300">Open interactive demo →</Link>
+            <Link to="/deepscare/demo" className="text-xs font-bold text-teal-300">Open interactive demo →</Link>
           </div>
         </div>
       </div>
@@ -95,8 +95,8 @@ const DeepsCare360Page: React.FC = () => (
             ))}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-black/40 px-5 py-3">
-            <span className="text-xs text-slate-400">DeepsCare360 · Platform at a glance</span>
-            <Link to="/deepscare360/demo" className="text-xs font-bold text-teal-300">Open interactive demo →</Link>
+            <span className="text-xs text-slate-400">DeepsCare · Platform at a glance</span>
+            <Link to="/deepscare/demo" className="text-xs font-bold text-teal-300">Open interactive demo →</Link>
           </div>
         </div>
       </div>
@@ -172,11 +172,11 @@ const DeepsCare360Page: React.FC = () => (
         <p className="mb-8 text-sm font-medium tracking-wide text-slate-300">Developed and powered by Deeps Systems.</p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-teal-600 px-7 py-3.5 font-bold text-white transition hover:bg-teal-500">Request a Demo <ArrowRight className="h-4 w-4" /></Link>
-          <Link to="/deepscare360/demo" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-bold text-white">Launch demo <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/deepscare/demo" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-bold text-white">Launch demo <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </div>
     </section>
   </div>
 );
 
-export default DeepsCare360Page;
+export default DeepsCarePage;

@@ -35,20 +35,20 @@ const corridorSteps = [
   { label: 'Report', detail: 'Client-ready records', icon: FileText },
 ];
 
-const DeepsFleet360Page: React.FC = () => (
+const DeepsLogisticsPage: React.FC = () => (
   <div className="bg-white pt-16 dark:bg-[#0a0a0a] sm:pt-24">
-    <Seo title="DeepsFleet360 | Fleet & Logistics Management for PNG & the Pacific" description="DeepsFleet360 is a fleet and logistics management platform for PNG and the Pacific - optimise routes, plan predictive maintenance, track fuel, and follow vehicles along the Highlands Highway corridor." canonicalUrl="https://dspng.tech/deepsfleet360" />
+    <Seo title="DeepsLogistics | Fleet & Logistics Management for PNG & the Pacific" description="DeepsLogistics is a fleet and logistics management platform for PNG and the Pacific - optimise routes, plan predictive maintenance, track fuel, and follow vehicles along the Highlands Highway corridor." canonicalUrl="https://dspng.tech/deepslogistics" />
     <section className="relative overflow-hidden px-5 py-16 md:px-6 md:py-24">
       <div className="absolute -top-24 right-0 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
         <div>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-300"><Truck className="h-4 w-4" /> Fleet & Logistics</div>
-          <h1 className="mb-6 font-montserrat text-4xl font-extrabold leading-tight text-gray-900 dark:text-white md:text-6xl">DeepsFleet360<span className="mt-3 block text-2xl font-bold leading-snug text-emerald-600 dark:text-emerald-300 md:text-3xl">Fleet & Logistics Management for PNG&apos;s toughest terrains.</span></h1>
+          <h1 className="mb-6 font-montserrat text-4xl font-extrabold leading-tight text-gray-900 dark:text-white md:text-6xl">DeepsLogistics<span className="mt-3 block text-2xl font-bold leading-snug text-emerald-600 dark:text-emerald-300 md:text-3xl">Fleet & Logistics Management for PNG&apos;s toughest terrains.</span></h1>
           <p className="mb-8 max-w-xl text-lg font-semibold text-gray-600 dark:text-slate-300 md:text-xl">Every vehicle, every route, one control tower.</p>
           <p className="mb-8 max-w-xl leading-relaxed text-gray-600 dark:text-slate-400">A connected platform for planning routes, tracking vehicles along the corridor, managing drivers, logging fuel and maintenance, and reporting to clients—designed for logistics operators in Papua New Guinea and across the Pacific.</p>
           <div className="flex flex-wrap gap-3">
-            <Link to="/start-trial?product=deepsfleet360" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-green-700 px-7 py-3.5 font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:from-emerald-500 hover:to-green-600">Start free trial<ArrowRight className="h-4 w-4" /></Link>
-            <Link to="/deepsfleet360/demo" className="inline-flex items-center gap-2 rounded-full border border-emerald-600/30 px-6 py-3.5 font-bold text-emerald-700 transition hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-white/5">Explore interactive demo <ArrowRight className="h-4 w-4 text-emerald-500" /></Link>
+            <Link to="/start-trial?product=deepslogistics" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-green-700 px-7 py-3.5 font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:from-emerald-500 hover:to-green-600">Start free trial<ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/deepslogistics/demo" className="inline-flex items-center gap-2 rounded-full border border-emerald-600/30 px-6 py-3.5 font-bold text-emerald-700 transition hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-white/5">Explore interactive demo <ArrowRight className="h-4 w-4 text-emerald-500" /></Link>
           </div>
         </div>
         <div className="rounded-3xl border border-gray-200 bg-gray-950 p-6 shadow-2xl shadow-emerald-950/20 dark:border-white/10">
@@ -70,7 +70,7 @@ const DeepsFleet360Page: React.FC = () => (
           </div>
           <div className="mt-5 flex items-center justify-between rounded-xl bg-emerald-500/10 px-4 py-3">
             <span className="text-xs font-semibold text-emerald-100">Every trip, one live record</span>
-            <Link to="/deepsfleet360/demo" className="text-xs font-bold text-emerald-300">Open interactive demo →</Link>
+            <Link to="/deepslogistics/demo" className="text-xs font-bold text-emerald-300">Open interactive demo →</Link>
           </div>
         </div>
       </div>
@@ -92,8 +92,8 @@ const DeepsFleet360Page: React.FC = () => (
             ))}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-black/40 px-5 py-3">
-            <span className="text-xs text-slate-400">DeepsFleet360 · Platform at a glance</span>
-            <Link to="/deepsfleet360/demo" className="text-xs font-bold text-emerald-300">Open interactive demo →</Link>
+            <span className="text-xs text-slate-400">DeepsLogistics · Platform at a glance</span>
+            <Link to="/deepslogistics/demo" className="text-xs font-bold text-emerald-300">Open interactive demo →</Link>
           </div>
         </div>
       </div>
@@ -169,11 +169,11 @@ const DeepsFleet360Page: React.FC = () => (
         <p className="mb-8 text-sm font-medium tracking-wide text-slate-300">Developed and powered by Deeps Systems.</p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-7 py-3.5 font-bold text-white transition hover:bg-emerald-500">Request a Demo <ArrowRight className="h-4 w-4" /></Link>
-          <Link to="/deepsfleet360/demo" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-bold text-white">Launch demo <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/deepslogistics/demo" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-bold text-white">Launch demo <ArrowRight className="h-4 w-4" /></Link>
         </div>
       </div>
     </section>
   </div>
 );
 
-export default DeepsFleet360Page;
+export default DeepsLogisticsPage;

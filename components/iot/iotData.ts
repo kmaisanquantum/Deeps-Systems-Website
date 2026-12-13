@@ -236,7 +236,7 @@ export const iotServices: IotService[] = [
       { title: 'Scalable architecture', description: 'The platform grows from one site or fleet to a national security operation.' },
     ],
     related: [
-      { name: 'DeepsGuard360', href: '/deepsguard360', description: 'Integrated security operations for guards, patrols, incidents and clients.' },
+      { name: 'DeepsGuard', href: '/deepsguard', description: 'Integrated security operations for guards, patrols, incidents and clients.' },
       { name: 'DeepsFleet', href: '/connected-solutions/deepsfleet', description: 'GPS vehicle and asset tracking for the land fleet.' },
       { name: 'DeepsSecure IoT', href: '/connected-solutions/deepssecure-iot', description: 'Device identity, encryption and monitoring for connected security equipment.' },
     ],
@@ -333,7 +333,7 @@ export const iotServices: IotService[] = [
     summary: 'GPS tracking, geofencing and utilisation analytics for vehicles, equipment and field assets.',
     intro: [
       'DeepsFleet adds an intelligence layer to the vehicles and equipment your operation depends on. GPS trackers and asset tags feed live location, movement and usage data into dashboards that show where assets are, how they are being driven and where cost is escaping.',
-      'It can run alongside DeepsFleet360, our logistics management platform, or as a standalone fleet visibility service for operators who need evidence before they invest in a full transport system.',
+      'It can run alongside DeepsLogistics, our logistics management platform, or as a standalone fleet visibility service for operators who need evidence before they invest in a full transport system.',
     ],
     problems: [
       { title: 'Assets that cannot be found', description: 'Vehicles, trailers and equipment move between sites with no reliable record of their location.' },
@@ -376,7 +376,7 @@ export const iotServices: IotService[] = [
       { title: 'Strengthen client confidence', description: 'Trip and delivery records provide evidence when clients question timelines or location.' },
     ],
     related: [
-      { name: 'DeepsFleet360', href: '/deepsfleet360', description: 'The logistics management platform for routing, drivers, maintenance and client records.' },
+      { name: 'DeepsLogistics', href: '/deepslogistics', description: 'The logistics management platform for routing, drivers, maintenance and client records.' },
       { name: 'DeepsIoT Cloud', href: '/connected-solutions/deepsiot-cloud', description: 'The device and telemetry platform behind fleet dashboards and alerts.' },
       { name: 'DeepsManage IoT', href: '/connected-solutions/deepsmanage-iot', description: 'Managed installation, monitoring and maintenance for your tracking estate.' },
     ],
@@ -740,7 +740,7 @@ export const iotServices: IotService[] = [
     summary: 'Identity, encryption and monitoring that protect IoT devices and the networks around them.',
     intro: [
       'DeepsSecure IoT protects the devices, gateways and networks that make up a connected operation. It starts with knowing what is connected, then applies identity, access control, encryption and monitoring so that convenience does not come at the cost of security.',
-      'The service is designed to work with the security and compliance functions you already have, and can draw on DeepsGuard360 and DeepsComply360 where broader security operations or governance programmes are in place.',
+      'The service is designed to work with the security and compliance functions you already have, and can draw on DeepsGuard and DeepsComply where broader security operations or governance programmes are in place.',
     ],
     problems: [
       { title: 'Default and shared credentials', description: 'Devices shipped with default passwords or shared logins become an easy entry point.' },
@@ -768,7 +768,7 @@ export const iotServices: IotService[] = [
       { name: 'Log and SIEM integration', description: 'Security events forwarded to monitoring and investigation tools.', status: 'scoped' },
       { name: 'Vulnerability assessment', description: 'Identification and prioritisation of device and network weaknesses.', status: 'scoped' },
       { name: 'Device posture monitoring', description: 'Ongoing checks on device state and policy compliance.', status: 'planned' },
-      { name: 'Managed security operations', description: 'Escalation and response through DeepsGuard360 where engaged.', status: 'scoped' },
+      { name: 'Managed security operations', description: 'Escalation and response through DeepsGuard where engaged.', status: 'scoped' },
     ],
     industries: ['Critical infrastructure', 'Utilities', 'Healthcare', 'Financial services', 'Government', 'Industrial operators'],
     howItWorks: [
@@ -784,8 +784,8 @@ export const iotServices: IotService[] = [
       { title: 'Faster incident response', description: 'Device-level visibility shortens investigation and containment.' },
     ],
     related: [
-      { name: 'DeepsGuard360', href: '/deepsguard360', description: 'Integrated security operations for guards, patrols, incidents and clients.' },
-      { name: 'DeepsComply360', href: '/deepscomply360', description: 'Data protection and regulatory compliance frameworks.' },
+      { name: 'DeepsGuard', href: '/deepsguard', description: 'Integrated security operations for guards, patrols, incidents and clients.' },
+      { name: 'DeepsComply', href: '/deepscomply', description: 'Data protection and regulatory compliance frameworks.' },
       { name: 'DeepsIoT Cloud', href: '/connected-solutions/deepsiot-cloud', description: 'Device lifecycle and telemetry management with access control.' },
     ],
     icon: ShieldCheck,
@@ -853,8 +853,8 @@ export const iotServices: IotService[] = [
       { title: 'One accountable partner', description: 'Devices, connectivity, platform and support are coordinated rather than fragmented.' },
     ],
     related: [
-      { name: 'DeepsCare360', href: '/deepscare360', description: 'Managed IT support for the broader technology environment.' },
-      { name: 'DeepsAdvisory360', href: '/deepsadvisory360', description: 'Strategic technology planning and roadmap development.' },
+      { name: 'DeepsCare', href: '/deepscare', description: 'Managed IT support for the broader technology environment.' },
+      { name: 'DeepsAdvisory', href: '/deepsadvisory', description: 'Strategic technology planning and roadmap development.' },
       { name: 'WasMan', href: '/connected-solutions/wasman', description: 'The connectivity foundation for managed IoT deployments.' },
     ],
     icon: Wrench,

@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Compass, X } from 'lucide-react';
 type TourStep = { target: string; title: string; description: string };
 
 const steps: TourStep[] = [
-  { target: 'discovery', title: 'Discover DeepsGuard360', description: 'Start with the product overview and the connected security operations workspace.' },
+  { target: 'discovery', title: 'Discover DeepsGuard', description: 'Start with the product overview and the connected security operations workspace.' },
   { target: 'registration', title: 'Register a company', description: 'Walk through simulated business registration, admin setup, verification, and workspace creation.' },
   { target: 'subscription', title: 'Choose a subscription', description: 'Review the four plan tiers, usage limits, billing, and plan changes.' },
   { target: 'overview', title: 'Run daily operations', description: 'See the company dashboard with workforce, site, patrol, incident, and performance indicators.' },
@@ -21,7 +21,7 @@ const steps: TourStep[] = [
   { target: 'master', title: 'Manage multiple isolated companies', description: 'Finish in the platform owner view to compare the three fictional tenants and their separate workspaces.' },
 ];
 
-const DeepsGuard360Tour: React.FC = () => {
+const DeepsGuardTour: React.FC = () => {
   const location = useLocation();
   const [stepIndex, setStepIndex] = useState<number | null>(null);
 
@@ -33,7 +33,7 @@ const DeepsGuard360Tour: React.FC = () => {
   };
 
   useEffect(() => {
-    if (!location.pathname.startsWith('/deepsguard360/demo')) {
+    if (!location.pathname.startsWith('/deepsguard/demo')) {
       setStepIndex(null);
       return;
     }
@@ -62,11 +62,11 @@ const DeepsGuard360Tour: React.FC = () => {
     };
   }, [location.pathname, stepIndex]);
 
-  if (!location.pathname.startsWith('/deepsguard360/demo')) return null;
+  if (!location.pathname.startsWith('/deepsguard/demo')) return null;
 
   return <>
     {stepIndex === null ? (
-      <button onClick={() => goTo(0)} className="fixed bottom-5 right-5 z-[60] inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-950/25 transition hover:bg-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-300" aria-label="Start the DeepsGuard360 guided tour">
+      <button onClick={() => goTo(0)} className="fixed bottom-5 right-5 z-[60] inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-950/25 transition hover:bg-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-300" aria-label="Start the DeepsGuard guided tour">
         <Compass className="h-4 w-4" /> Take the guided tour
       </button>
     ) : <>
@@ -83,4 +83,4 @@ const DeepsGuard360Tour: React.FC = () => {
   </>;
 };
 
-export default DeepsGuard360Tour;
+export default DeepsGuardTour;

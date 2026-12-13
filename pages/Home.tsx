@@ -1,7 +1,7 @@
 import React from 'react';
 import Hero from '../components/Hero';
 import BriefIntroduction from '../components/BriefIntroduction';
-import DeepsGuard360Spotlight from '../components/DeepsGuard360Spotlight';
+import OutcomeSolutionsSpotlight from '../components/OutcomeSolutionsSpotlight';
 import VisitorsLog from '../components/VisitorsLog';
 import Seo from '../components/Seo';
 
@@ -13,7 +13,7 @@ const Home: React.FC = () => {
         <Hero />
       </div>
       <BriefIntroduction />
-      <DeepsGuard360Spotlight />
+      <OutcomeSolutionsSpotlight />
       <VisitorsLog />
     </>
   );

@@ -47,8 +47,8 @@ const DEFAULT_SEO_DESCRIPTION = 'Deeps Systems: Born-in-the-Cloud (BITC) optimiz
 // Public routes that should be indexed; everything else is private or unknown.
 const INDEXABLE_PATHS = new Set([
   '/', '/solutions', '/connected-solutions', '/advantage', '/contact', '/start-trial',
-  '/deepsguard360', '/agritrace', '/deepsflow', '/deepscare360',
-  '/deepsfleet360', '/deepscomply360', '/deepsfin360', '/deepsadvisory360',
+  '/deepsguard', '/agritrace', '/deepsflow', '/deepscare',
+  '/deepslogistics', '/deepscomply', '/deepsfin', '/deepsadvisory',
   '/connected-solutions/deepscommand', '/connected-solutions/wasman', '/connected-solutions/deepsfleet', '/connected-solutions/deepsindustrial',
   '/connected-solutions/deepsutilities', '/connected-solutions/deepsagri', '/connected-solutions/deepssense',
   '/connected-solutions/deepsiot-cloud', '/connected-solutions/deepssecure-iot', '/connected-solutions/deepsmanage-iot',
@@ -72,9 +72,9 @@ const PAGE_SEO = {
     title: 'Contact Deeps Systems | PNG Digital Transformation',
     description: 'Get in touch with Deeps Systems. Contact our digital transformation and Born-in-the-Cloud (BITC) optimization experts in Papua New Guinea.',
   },
-  '/deepsguard360': {
-    title: 'DeepsGuard360 | Security Management SaaS for PNG & the Pacific',
-    description: 'Manage guards, patrols, incidents, and client access with DeepsGuard360, an integrated security operations platform for security companies in PNG and the Pacific.',
+  '/deepsguard': {
+    title: 'DeepsGuard | Security Management SaaS for PNG & the Pacific',
+    description: 'Manage guards, patrols, incidents, and client access with DeepsGuard, an integrated security operations platform for security companies in PNG and the Pacific.',
   },
   '/agritrace': {
     title: 'AgriTrace | Agriculture Traceability-as-a-Service for PNG',
@@ -84,25 +84,25 @@ const PAGE_SEO = {
     title: 'DeepsFlow | Cloud & Automation Platform for PNG & the Pacific',
     description: 'DeepsFlow is a cloud and automation platform for PNG and the Pacific - design workflows, connect the systems you use, and track the hours and costs you save.',
   },
-  '/deepscare360': {
-    title: 'DeepsCare360 | Managed IT Support Platform for PNG & the Pacific',
-    description: 'DeepsCare360 is a managed IT support platform for PNG and the Pacific - monitor devices, manage incidents, track SLAs, and report to clients from one connected workspace.',
+  '/deepscare': {
+    title: 'DeepsCare | Managed IT Support Platform for PNG & the Pacific',
+    description: 'DeepsCare is a managed IT support platform for PNG and the Pacific - monitor devices, manage incidents, track SLAs, and report to clients from one connected workspace.',
   },
-  '/deepsfleet360': {
-    title: 'DeepsFleet360 | Fleet & Logistics Management for PNG & the Pacific',
-    description: 'DeepsFleet360 is a fleet and logistics management platform for PNG and the Pacific - optimise routes, plan predictive maintenance, track fuel, and follow vehicles along the Highlands Highway corridor.',
+  '/deepslogistics': {
+    title: 'DeepsLogistics | Fleet & Logistics Management for PNG & the Pacific',
+    description: 'DeepsLogistics is a fleet and logistics management platform for PNG and the Pacific - optimise routes, plan predictive maintenance, track fuel, and follow vehicles along the Highlands Highway corridor.',
   },
-  '/deepscomply360': {
-    title: 'DeepsComply360 | Digital Compliance & Governance Platform for PNG & the Pacific',
-    description: 'DeepsComply360 is a digital compliance and governance platform for PNG and the Pacific - automate regulatory obligations, map controls and policies, monitor risk, and stay audit-ready for financial reporting, data protection, and industry standards.',
+  '/deepscomply': {
+    title: 'DeepsComply | Digital Compliance & Governance Platform for PNG & the Pacific',
+    description: 'DeepsComply is a digital compliance and governance platform for PNG and the Pacific - automate regulatory obligations, map controls and policies, monitor risk, and stay audit-ready for financial reporting, data protection, and industry standards.',
   },
-  '/deepsfin360': {
-    title: 'DeepsFin360 | Financial Services Operations Platform for PNG & the Pacific',
-    description: 'DeepsFin360 is a financial services operations platform for PNG and the Pacific - manage customer accounts and KYC, process payments, detect fraud, and reach unbanked rural communities.',
+  '/deepsfin': {
+    title: 'DeepsFin | Financial Services Operations Platform for PNG & the Pacific',
+    description: 'DeepsFin is a financial services operations platform for PNG and the Pacific - manage customer accounts and KYC, process payments, detect fraud, and reach unbanked rural communities.',
   },
-  '/deepsadvisory360': {
-    title: 'DeepsAdvisory360 | Strategic ICT Advisory & Digital Roadmap Platform for PNG',
-    description: 'DeepsAdvisory360 is a strategic ICT advisory and digital roadmap platform for PNG and the Pacific - assess maturity, build tailored digital roadmaps, align local growth, and modernise architecture.',
+  '/deepsadvisory': {
+    title: 'DeepsAdvisory | Strategic ICT Advisory & Digital Roadmap Platform for PNG',
+    description: 'DeepsAdvisory is a strategic ICT advisory and digital roadmap platform for PNG and the Pacific - assess maturity, build tailored digital roadmaps, align local growth, and modernise architecture.',
   },
   '/connected-solutions/deepscommand': {
     title: 'DeepsCommand | Unified Security & Surveillance Platform PNG',
@@ -219,14 +219,14 @@ function injectPageSeo(html, req) {
 }
 const TRIAL_COOKIE = 'deeps_trial';
 const TRIAL_PRODUCTS = {
-  deepscare360: 'DeepsCare360',
-  deepscomply360: 'DeepsComply360',
+  deepscare: 'DeepsCare',
+  deepscomply: 'DeepsComply',
   deepsflow: 'DeepsFlow',
-  deepsadvisory360: 'DeepsAdvisory360',
-  deepsfin360: 'DeepsFin360',
-  deepsfleet360: 'DeepsFleet360',
+  deepsadvisory: 'DeepsAdvisory',
+  deepsfin: 'DeepsFin',
+  deepslogistics: 'DeepsLogistics',
   agritrace: 'AgriTrace',
-  deepsguard360: 'DeepsGuard360',
+  deepsguard: 'DeepsGuard',
 };
 const TRIAL_TEAM_SIZES = ['1-10', '11-50', '51-200', '201-500', '500+'];
 
@@ -958,6 +958,25 @@ app.use((req, res, next) => {
 app.get('/iot/deepsconnect', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
 app.get('/iot/:slug', (req, res) => res.redirect(301, `/connected-solutions/${req.params.slug}`));
 app.get('/iot', (req, res) => res.redirect(301, '/connected-solutions'));
+
+// Preserve inbound links to the former 360 product URLs
+const legacy360Redirects = {
+  '/deepsguard360': '/deepsguard',
+  '/deepsguard360/demo': '/deepsguard/demo',
+  '/deepscare360': '/deepscare',
+  '/deepscare360/demo': '/deepscare/demo',
+  '/deepsfleet360': '/deepslogistics',
+  '/deepsfleet360/demo': '/deepslogistics/demo',
+  '/deepscomply360': '/deepscomply',
+  '/deepscomply360/demo': '/deepscomply/demo',
+  '/deepsfin360': '/deepsfin',
+  '/deepsfin360/demo': '/deepsfin/demo',
+  '/deepsadvisory360': '/deepsadvisory',
+  '/deepsadvisory360/demo': '/deepsadvisory/demo',
+};
+for (const [from, to] of Object.entries(legacy360Redirects)) {
+  app.get(from, (req, res) => res.redirect(301, to));
+}
 
 // Serve static assets from Vite dist/ folder
 app.get('/index.html', (req, res) => res.redirect(301, '/'));

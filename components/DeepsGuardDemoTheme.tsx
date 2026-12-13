@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const DEEPSGUARD_ROUTE = '/deepsguard360';
+const DEEPSGUARD_ROUTE = '/deepsguard';
 
 /**
  * The demo is intentionally isolated from the Deeps Systems site palette.
@@ -39,7 +39,7 @@ const applyMapPalette = () => {
   }
 };
 
-const DeepsGuard360DemoTheme: React.FC = () => {
+const DeepsGuardDemoTheme: React.FC = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -71,4 +71,4 @@ const DeepsGuard360DemoTheme: React.FC = () => {
   return null;
 };
 
-export default DeepsGuard360DemoTheme;
+export default DeepsGuardDemoTheme;

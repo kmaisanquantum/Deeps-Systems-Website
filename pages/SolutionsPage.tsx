@@ -2,7 +2,7 @@ import React from 'react';
 import Solutions from '../components/Solutions';
 import AdvancedSolutions from '../components/AdvancedSolutions';
 import Comparison from '../components/Comparison';
-import TrialCallout from '../components/trial/TrialCallout';
+import OutcomeConsultation from '../components/trial/OutcomeConsultation';
 import Seo from '../components/Seo';
 
 const SolutionsPage: React.FC = () => {
@@ -14,7 +14,7 @@ const SolutionsPage: React.FC = () => {
         canonicalUrl="https://dspng.tech/solutions"
       />
       <Solutions />
-      <TrialCallout />
+      <OutcomeConsultation />
       <AdvancedSolutions />
       <Comparison />
     </div>
