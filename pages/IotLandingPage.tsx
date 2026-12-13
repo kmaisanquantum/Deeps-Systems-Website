@@ -90,7 +90,7 @@ const IotLandingPage: React.FC = () => (
               href="#iot-services"
               className="inline-flex items-center gap-2 rounded-full border border-gray-200 px-6 py-3.5 font-bold text-gray-700 transition hover:border-emerald-500/40 hover:bg-emerald-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/5"
             >
-              Explore the nine services <Layers className="h-4 w-4" />
+              Explore all ten services <Layers className="h-4 w-4" />
             </a>
           </div>
           <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-slate-500">
@@ -132,7 +132,7 @@ const IotLandingPage: React.FC = () => (
       <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-gray-200 bg-gray-950 shadow-2xl shadow-emerald-950/20 dark:border-white/10">
         <div className="grid gap-px bg-white/5 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { value: '09', label: 'Service categories' },
+            { value: String(iotServices.length).padStart(2, '0'), label: 'Service categories' },
             { value: '05', label: 'Architecture layers' },
             { value: '06', label: 'Industry applications' },
             { value: 'PNG', label: 'and the Pacific' },
@@ -181,11 +181,11 @@ const IotLandingPage: React.FC = () => (
       </div>
     </section>
 
-    {/* Nine service categories */}
+    {/* Service categories */}
     <section id="iot-services" className="scroll-mt-24 bg-gray-50 px-5 py-16 dark:bg-white/[0.02] md:px-6 md:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-emerald-600 dark:text-emerald-300">Nine service categories</p>
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-emerald-600 dark:text-emerald-300">Ten service categories</p>
           <h2 className="mb-4 font-montserrat text-3xl font-bold text-gray-900 dark:text-white md:text-5xl">A portfolio that scales from one site to a national estate</h2>
           <p className="leading-relaxed text-gray-600 dark:text-slate-400">
             Each category has its own scope, delivery approach and business outcomes. Start with the problem closest to your operation, then connect the rest as the estate grows.
