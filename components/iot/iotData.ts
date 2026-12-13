@@ -333,7 +333,7 @@ export const iotServices: IotService[] = [
     summary: 'GPS tracking, geofencing and utilisation analytics for vehicles, equipment and field assets.',
     intro: [
       'DeepsFleet adds an intelligence layer to the vehicles and equipment your operation depends on. GPS trackers and asset tags feed live location, movement and usage data into dashboards that show where assets are, how they are being driven and where cost is escaping.',
-      'It can run alongside DeepsLogistics, our logistics management platform, or as a standalone fleet visibility service for operators who need evidence before they invest in a full transport system.',
+      'It can run alongside our Energy & Logistics solutions, or as a standalone fleet visibility service for operators who need evidence before they invest in a full transport system.',
     ],
     problems: [
       { title: 'Assets that cannot be found', description: 'Vehicles, trailers and equipment move between sites with no reliable record of their location.' },
@@ -376,7 +376,7 @@ export const iotServices: IotService[] = [
       { title: 'Strengthen client confidence', description: 'Trip and delivery records provide evidence when clients question timelines or location.' },
     ],
     related: [
-      { name: 'DeepsLogistics', href: '/deepslogistics', description: 'The logistics management platform for routing, drivers, maintenance and client records.' },
+      { name: 'Energy & Logistics', href: '/energy-logistics', description: 'Routing, driver, maintenance and client record capabilities for logistics operations.' },
       { name: 'DeepsIoT Cloud', href: '/connected-solutions/deepsiot-cloud', description: 'The device and telemetry platform behind fleet dashboards and alerts.' },
       { name: 'DeepsManage IoT', href: '/connected-solutions/deepsmanage-iot', description: 'Managed installation, monitoring and maintenance for your tracking estate.' },
     ],
@@ -444,7 +444,7 @@ export const iotServices: IotService[] = [
       { title: 'Consistent operational records', description: 'Condition and performance history is captured automatically for audits and planning.' },
     ],
     related: [
-      { name: 'DeepsFlow', href: '/deepsflow', description: 'Cloud and workflow automation to act on industrial events across teams.' },
+      { name: 'Cloud & Automation', href: '/cloud-automation', description: 'Cloud and workflow automation to act on industrial events across teams.' },
       { name: 'DeepsIoT Cloud', href: '/connected-solutions/deepsiot-cloud', description: 'Device management, telemetry and dashboards for industrial data.' },
       { name: 'DeepsManage IoT', href: '/connected-solutions/deepsmanage-iot', description: 'Ongoing monitoring, maintenance and support for industrial IoT.' },
     ],
@@ -535,7 +535,7 @@ export const iotServices: IotService[] = [
     summary: 'Soil, weather and irrigation monitoring that connects plantations and farms to actionable insight.',
     intro: [
       'DeepsAgri puts measurement into the field. Soil moisture, weather, temperature and humidity sensors show what is happening across blocks, zones and seasons, so irrigation and inputs can be scheduled from evidence rather than assumption.',
-      'It is built for plantations, cooperatives and commercial farms that manage large areas with limited field visibility, and it can connect to AgriTrace where produce traceability and export records are required.',
+      'It is built for plantations, cooperatives and commercial farms that manage large areas with limited field visibility, and it can connect to our Agribusiness solutions where produce traceability and export records are required.',
     ],
     problems: [
       { title: 'Irrigation by guesswork', description: 'Water is applied on a fixed schedule that ignores rainfall, soil condition and crop demand.' },
@@ -579,7 +579,7 @@ export const iotServices: IotService[] = [
       { title: 'Lower input waste', description: 'Target water, energy and field labour using measured conditions.' },
     ],
     related: [
-      { name: 'AgriTrace', href: '/agritrace', description: 'Traceability-as-a-Service for export-ready produce records.' },
+      { name: 'Agribusiness', href: '/agribusiness', description: 'Traceability and export-ready records for produce.' },
       { name: 'DeepsSense', href: '/connected-solutions/deepssense', description: 'The sensor and telemetry layer behind agricultural monitoring.' },
       { name: 'WasMan', href: '/connected-solutions/wasman', description: 'Connectivity for sensors spread across large estates.' },
     ],
@@ -716,7 +716,7 @@ export const iotServices: IotService[] = [
       { title: 'Integration-ready', description: 'APIs and events let IoT data support existing business processes.' },
     ],
     related: [
-      { name: 'DeepsFlow', href: '/deepsflow', description: 'Cloud and automation services that extend IoT workflows into business operations.' },
+      { name: 'Cloud & Automation', href: '/cloud-automation', description: 'Cloud and automation services that extend IoT workflows into business operations.' },
       { name: 'DeepsSecure IoT', href: '/connected-solutions/deepssecure-iot', description: 'Identity and protection for the devices connected to the platform.' },
       { name: 'DeepsManage IoT', href: '/connected-solutions/deepsmanage-iot', description: 'Managed operation of the platform and the devices behind it.' },
     ],
@@ -740,7 +740,7 @@ export const iotServices: IotService[] = [
     summary: 'Identity, encryption and monitoring that protect IoT devices and the networks around them.',
     intro: [
       'DeepsSecure IoT protects the devices, gateways and networks that make up a connected operation. It starts with knowing what is connected, then applies identity, access control, encryption and monitoring so that convenience does not come at the cost of security.',
-      'The service is designed to work with the security and compliance functions you already have, and can draw on our Security Solutions and DeepsComply where broader security operations or governance programmes are in place.',
+      'The service is designed to work with the security and compliance functions you already have, and can draw on our Security Solutions and Digital Compliance where broader security operations or governance programmes are in place.',
     ],
     problems: [
       { title: 'Default and shared credentials', description: 'Devices shipped with default passwords or shared logins become an easy entry point.' },
@@ -785,7 +785,7 @@ export const iotServices: IotService[] = [
     ],
     related: [
       { name: 'Security Solutions', href: '/security-solutions', description: 'Integrated security operations for guards, patrols, incidents and clients.' },
-      { name: 'DeepsComply', href: '/deepscomply', description: 'Data protection and regulatory compliance frameworks.' },
+      { name: 'Digital Compliance', href: '/digital-compliance', description: 'Data protection and regulatory compliance frameworks.' },
       { name: 'DeepsIoT Cloud', href: '/connected-solutions/deepsiot-cloud', description: 'Device lifecycle and telemetry management with access control.' },
     ],
     icon: ShieldCheck,
@@ -853,8 +853,8 @@ export const iotServices: IotService[] = [
       { title: 'One accountable partner', description: 'Devices, connectivity, platform and support are coordinated rather than fragmented.' },
     ],
     related: [
-      { name: 'DeepsCare', href: '/deepscare', description: 'Managed IT support for the broader technology environment.' },
-      { name: 'DeepsAdvisory', href: '/deepsadvisory', description: 'Strategic technology planning and roadmap development.' },
+      { name: 'Managed IT Support', href: '/managed-it-support', description: 'Managed IT support for the broader technology environment.' },
+      { name: 'ICT Advisory', href: '/ict-advisory', description: 'Strategic technology planning and roadmap development.' },
       { name: 'WasMan', href: '/connected-solutions/wasman', description: 'The connectivity foundation for managed IoT deployments.' },
     ],
     icon: Wrench,

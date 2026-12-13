@@ -46,9 +46,9 @@ const DEFAULT_SEO_TITLE = 'Deeps Systems | Digital Transformation & Optimization
 const DEFAULT_SEO_DESCRIPTION = 'Deeps Systems: Born-in-the-Cloud (BITC) optimization for PNG SMEs, finance, and logistics. High-performance digital outcomes.';
 // Public routes that should be indexed; everything else is private or unknown.
 const INDEXABLE_PATHS = new Set([
-  '/', '/solutions', '/connected-solutions', '/advantage', '/contact', '/start-trial',
-  '/security-solutions', '/agritrace', '/deepsflow', '/deepscare',
-  '/deepslogistics', '/deepscomply', '/deepsfin', '/deepsadvisory',
+  '/', '/solutions', '/connected-solutions', '/advantage', '/contact',
+  '/security-solutions', '/managed-it-support', '/digital-compliance', '/cloud-automation',
+  '/ict-advisory', '/financial-institutions', '/energy-logistics', '/agribusiness',
   '/connected-solutions/deepscommand', '/connected-solutions/wasman', '/connected-solutions/deepsfleet', '/connected-solutions/deepsindustrial',
   '/connected-solutions/deepsutilities', '/connected-solutions/deepsagri', '/connected-solutions/deepssense',
   '/connected-solutions/deepsiot-cloud', '/connected-solutions/deepssecure-iot', '/connected-solutions/deepsmanage-iot',
@@ -76,33 +76,33 @@ const PAGE_SEO = {
     title: 'Security Solutions | Security Operations for PNG Companies | Deeps Systems',
     description: 'Deeps Systems provides integrated security solutions for security companies and organisations in Papua New Guinea - guard management, patrols, CCTV, incident reporting and client visibility.',
   },
-  '/agritrace': {
-    title: 'AgriTrace | Agriculture Traceability-as-a-Service for PNG',
-    description: 'AgriTrace is a traceability-as-a-service platform for PNG agriculture - track farmers, plots, batches, cold chain, and export records from farm gate to export market.',
+  '/managed-it-support': {
+    title: 'Managed IT Support | Deeps Systems',
+    description: 'Proactive monitoring, incident response and operational uptime for growing organisations in Papua New Guinea.',
   },
-  '/deepsflow': {
-    title: 'DeepsFlow | Cloud & Automation Platform for PNG & the Pacific',
-    description: 'DeepsFlow is a cloud and automation platform for PNG and the Pacific - design workflows, connect the systems you use, and track the hours and costs you save.',
+  '/digital-compliance': {
+    title: 'Digital Compliance | Deeps Systems',
+    description: 'Secure data protection, regulatory alignment and audit readiness for PNG organisations.',
   },
-  '/deepscare': {
-    title: 'DeepsCare | Managed IT Support Platform for PNG & the Pacific',
-    description: 'DeepsCare is a managed IT support platform for PNG and the Pacific - monitor devices, manage incidents, track SLAs, and report to clients from one connected workspace.',
+  '/cloud-automation': {
+    title: 'Cloud & Automation | Deeps Systems',
+    description: 'Workflow automation, cloud operations and cost optimisation for PNG teams.',
   },
-  '/deepslogistics': {
-    title: 'DeepsLogistics | Fleet & Logistics Management for PNG & the Pacific',
-    description: 'DeepsLogistics is a fleet and logistics management platform for PNG and the Pacific - optimise routes, plan predictive maintenance, track fuel, and follow vehicles along the Highlands Highway corridor.',
+  '/ict-advisory': {
+    title: 'ICT Advisory | Deeps Systems',
+    description: 'Strategic technology planning, digital roadmaps and architecture modernisation.',
   },
-  '/deepscomply': {
-    title: 'DeepsComply | Digital Compliance & Governance Platform for PNG & the Pacific',
-    description: 'DeepsComply is a digital compliance and governance platform for PNG and the Pacific - automate regulatory obligations, map controls and policies, monitor risk, and stay audit-ready for financial reporting, data protection, and industry standards.',
+  '/financial-institutions': {
+    title: 'Financial Institutions | Deeps Systems',
+    description: 'Practical digital operations, reporting and controls for financial institutions in PNG.',
   },
-  '/deepsfin': {
-    title: 'DeepsFin | Financial Services Operations Platform for PNG & the Pacific',
-    description: 'DeepsFin is a financial services operations platform for PNG and the Pacific - manage customer accounts and KYC, process payments, detect fraud, and reach unbanked rural communities.',
+  '/energy-logistics': {
+    title: 'Energy & Logistics | Deeps Systems',
+    description: 'Fleet visibility, route planning, fuel management and predictive maintenance.',
   },
-  '/deepsadvisory': {
-    title: 'DeepsAdvisory | Strategic ICT Advisory & Digital Roadmap Platform for PNG',
-    description: 'DeepsAdvisory is a strategic ICT advisory and digital roadmap platform for PNG and the Pacific - assess maturity, build tailored digital roadmaps, align local growth, and modernise architecture.',
+  '/agribusiness': {
+    title: 'Agribusiness | Deeps Systems',
+    description: 'Traceability, cold-chain visibility and export readiness for PNG producers.',
   },
   '/connected-solutions/deepscommand': {
     title: 'DeepsCommand | Unified Security & Surveillance Platform PNG',
@@ -149,7 +149,6 @@ const PAGE_SEO = {
 function resolvePageSeo(req) {
   const pathname = req.path.replace(/\/+$/, '') || '/';
   const isDemo = pathname.endsWith('/demo');
-  const isLogin = pathname === '/start-trial' && req.query.mode === 'login';
 
   let title = DEFAULT_SEO_TITLE;
   let description = DEFAULT_SEO_DESCRIPTION;
@@ -164,23 +163,6 @@ function resolvePageSeo(req) {
   if (isDemo) {
     title = 'Interactive product demo | Deeps Systems';
     description = 'Explore the Deeps Systems interactive product demo.';
-    robots = 'noindex, nofollow';
-  } else if (isLogin) {
-    title = 'Sign in to your Deeps Systems trial';
-    description = 'Enter your work email to receive a secure sign-in link for your Deeps Systems SaaS trial.';
-    robots = 'noindex, nofollow';
-    canonicalPath = '/start-trial?mode=login';
-  } else if (pathname === '/start-trial') {
-    title = 'Start a 14-day free SaaS trial | Deeps Systems';
-    description = 'Start a 14-day free trial of Deeps Systems SaaS products. Verify your work email, open your workspace and explore at your own pace.';
-    robots = 'index, follow';
-  } else if (pathname === '/trial') {
-    title = 'Your trial workspace | Deeps Systems';
-    description = 'Your Deeps Systems trial workspace.';
-    robots = 'noindex, nofollow';
-  } else if (pathname === '/trial/verify') {
-    title = 'Activating your trial | Deeps Systems';
-    description = 'Activating your Deeps Systems trial.';
     robots = 'noindex, nofollow';
   } else if (pathname === '/') {
     robots = 'index, follow';
@@ -219,13 +201,14 @@ function injectPageSeo(html, req) {
 }
 const TRIAL_COOKIE = 'deeps_trial';
 const TRIAL_PRODUCTS = {
-  deepscare: 'DeepsCare',
-  deepscomply: 'DeepsComply',
-  deepsflow: 'DeepsFlow',
-  deepsadvisory: 'DeepsAdvisory',
-  deepsfin: 'DeepsFin',
-  deepslogistics: 'DeepsLogistics',
-  agritrace: 'AgriTrace',
+  'managed-it-support': 'Managed IT Support',
+  'digital-compliance': 'Digital Compliance',
+  'cloud-automation': 'Cloud & Automation',
+  'ict-advisory': 'ICT Advisory',
+  'financial-institutions': 'Financial Institutions',
+  'energy-logistics': 'Energy & Logistics',
+  'agribusiness': 'Agribusiness',
+  'security-solutions': 'Security Solutions',
 };
 const TRIAL_TEAM_SIZES = ['1-10', '11-50', '51-200', '201-500', '500+'];
 
@@ -959,23 +942,40 @@ app.get('/iot/:slug', (req, res) => res.redirect(301, `/connected-solutions/${re
 app.get('/iot', (req, res) => res.redirect(301, '/connected-solutions'));
 
 // Preserve inbound links to the former 360 product URLs
-const legacy360Redirects = {
+const legacySolutionRedirects = {
   '/deepsguard': '/security-solutions',
   '/deepsguard/demo': '/security-solutions',
   '/deepsguard360': '/security-solutions',
   '/deepsguard360/demo': '/security-solutions',
-  '/deepscare360': '/deepscare',
-  '/deepscare360/demo': '/deepscare/demo',
-  '/deepsfleet360': '/deepslogistics',
-  '/deepsfleet360/demo': '/deepslogistics/demo',
-  '/deepscomply360': '/deepscomply',
-  '/deepscomply360/demo': '/deepscomply/demo',
-  '/deepsfin360': '/deepsfin',
-  '/deepsfin360/demo': '/deepsfin/demo',
-  '/deepsadvisory360': '/deepsadvisory',
-  '/deepsadvisory360/demo': '/deepsadvisory/demo',
+  '/deepscare': '/managed-it-support',
+  '/deepscare/demo': '/managed-it-support',
+  '/deepscare360': '/managed-it-support',
+  '/deepscare360/demo': '/managed-it-support',
+  '/deepscomply': '/digital-compliance',
+  '/deepscomply/demo': '/digital-compliance',
+  '/deepscomply360': '/digital-compliance',
+  '/deepscomply360/demo': '/digital-compliance',
+  '/deepsflow': '/cloud-automation',
+  '/deepsflow/demo': '/cloud-automation',
+  '/deepsadvisory': '/ict-advisory',
+  '/deepsadvisory/demo': '/ict-advisory',
+  '/deepsadvisory360': '/ict-advisory',
+  '/deepsadvisory360/demo': '/ict-advisory',
+  '/deepsfin': '/financial-institutions',
+  '/deepsfin/demo': '/financial-institutions',
+  '/deepsfin360': '/financial-institutions',
+  '/deepsfin360/demo': '/financial-institutions',
+  '/deepslogistics': '/energy-logistics',
+  '/deepslogistics/demo': '/energy-logistics',
+  '/deepsfleet360': '/energy-logistics',
+  '/deepsfleet360/demo': '/energy-logistics',
+  '/agritrace': '/agribusiness',
+  '/agritrace/demo': '/agribusiness',
+  '/start-trial': '/contact',
+  '/trial': '/contact',
+  '/trial/verify': '/contact',
 };
-for (const [from, to] of Object.entries(legacy360Redirects)) {
+for (const [from, to] of Object.entries(legacySolutionRedirects)) {
   app.get(from, (req, res) => res.redirect(301, to));
 }
 
