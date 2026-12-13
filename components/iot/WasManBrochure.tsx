@@ -17,6 +17,18 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
+const DeepsSystemsLogo: React.FC = () => (
+  <div className="flex items-center gap-3">
+    <img src="/assets/logo.jpg" alt="" className="h-11 w-11 rounded-xl object-contain" />
+    <div>
+      <p className="font-montserrat text-xl font-extrabold tracking-tight text-gray-900">
+        Deeps <span className="text-emerald-600">Systems</span>
+      </p>
+      <p className="text-[10px] font-semibold text-slate-500">Innovative Solutions. A Smarter PNG.</p>
+    </div>
+  </div>
+);
+
 const WasManMark: React.FC<{ className?: string }> = ({ className = '' }) => (
   <svg viewBox="0 0 64 74" className={className} role="img" aria-label="WasMan shield">
     <path d="M32 2 60 12v22c0 18-12 30-28 36C16 64 4 52 4 34V12L32 2Z" fill="#0b3a6f" />
@@ -43,14 +55,8 @@ const WasManBrochure: React.FC = () => (
     <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-blue-100 bg-white shadow-2xl shadow-blue-950/10">
       <div className="bg-gradient-to-r from-[#0b3a6f] to-[#1e6bb8] px-6 py-5 text-white md:px-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-white p-1.5">
-              <img src="/assets/logo.jpg" alt="Deeps Systems" className="h-10 w-10 rounded-lg object-contain" />
-            </div>
-            <div>
-              <p className="font-montserrat text-lg font-extrabold leading-tight">Deeps Systems</p>
-              <p className="text-[11px] font-semibold text-blue-100">Innovative Solutions. A Smarter PNG.</p>
-            </div>
+          <div className="rounded-2xl bg-white px-4 py-3 shadow-lg shadow-blue-950/20">
+            <DeepsSystemsLogo />
           </div>
           <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.25em] text-blue-100">
             WasMan platform brochure
@@ -144,7 +150,7 @@ const WasManBrochure: React.FC = () => (
         <div className="flex items-center gap-2">
           <img src="/assets/logo.jpg" alt="" className="h-8 w-8 rounded-lg object-contain" />
           <span className="font-semibold text-slate-500">
-            Powered by <strong className="text-[#0b3a6f]">Deeps Systems</strong>
+            Powered by <strong className="text-gray-900">Deeps <span className="text-emerald-600">Systems</span></strong>
           </span>
         </div>
       </div>
