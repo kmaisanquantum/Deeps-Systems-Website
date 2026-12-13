@@ -1,126 +1,18 @@
 import React, { useCallback } from 'react';
-import { Truck, Sprout, Landmark, ChevronDown, BarChart3, ArrowUpRight, ArrowUp, Zap, Lock, Globe, Scale, ArrowRight, ShieldCheck, Shield, Cpu, Headset, FileSearch } from 'lucide-react';
-
-type Solution = {
-  sector: string;
-  id: string;
-  icon: (className: string) => React.ReactNode;
-  items: string[];
-  buttonText: string;
-  details: string;
-};
+import { BarChart3, ArrowUpRight, ArrowUp, Zap, Lock, Scale, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { sectors } from './solutions/sectorData';
 
 const Solutions: React.FC = () => {
-  const solutions: Solution[] = [
-    {
-      sector: "Managed IT Support",
-      id: "details-managed-it",
-      icon: (className: string) => <Headset className={`${className} animate-icon-float`} />,
-      items: [
-        "Proactive 24/7 Monitoring",
-        "Rapid Response Incident Management",
-        "Operational Uptime Optimization",
-        "Infrastructure Health Audits"
-      ],
-      buttonText: "Learn More: IT Support",
-      details: "Your reliable partnership for continuous operations. We emphasize proactive maintenance and rapid response to ensure maximum operational uptime, allowing you to focus on core business growth while we handle the digital backbone."
-    },
-    {
-      sector: "Digital Compliance",
-      id: "details-compliance",
-      icon: (className: string) => <ShieldCheck className={`${className} animate-icon-pulse`} />,
-      items: [
-        "Data Protection Frameworks",
-        "Regulatory Alignment Strategy",
-        "Secure Information Governance",
-        "Continuous Compliance Auditing"
-      ],
-      buttonText: "Learn More: Compliance",
-      details: "Securing your business information with integrity. Our focus on data protection and regulatory alignment ensures your digital assets remain secure and compliant with local and international standards."
-    },
-    {
-      sector: "Cloud & Automation",
-      id: "details-automation",
-      icon: (className: string) => <Cpu className={`${className} animate-icon-spin-slow`} />,
-      items: [
-        "Streamlined Workflow Automation",
-        "Operational Cost Optimization",
-        "Cloud-Native Transformation",
-        "Intelligent Process Integration"
-      ],
-      buttonText: "Learn More: Automation",
-      details: "Driving business efficiency through digital transformation. We focus on streamlining workflows and optimizing operational costs by leveraging advanced cloud-native automation technologies tailored for PNG's unique market."
-    },
-    {
-      sector: "ICT Advisory",
-      id: "details-advisory",
-      icon: (className: string) => <FileSearch className={`${className} animate-icon-sway`} />,
-      items: [
-        "Strategic Technology Planning",
-        "Tailored Digital Roadmaps",
-        "Local Growth Alignment",
-        "Architecture Modernization Consulting"
-      ],
-      buttonText: "Learn More: Advisory",
-      details: "Strategic planning for sustainable local growth. Our advisory services provide tailored technology roadmaps that align your digital strategy with long-term business objectives and regional opportunities."
-    },
-    {
-      sector: "Financial Institutions",
-      id: "details-financial",
-      icon: (className: string) => <Landmark className={`${className} animate-icon-pulse`} />,
-      items: [
-        "Flexible 'SME-in-a-Box' SaaS",
-        "Kina-based Subscription Model",
-        "AI & Security Outcomes",
-        "Multi-node Fraud Detection Logic",
-        "Automated Credit-Risk Simulations"
-      ],
-      buttonText: "Learn More: Financial",
-      details: "Moving beyond legacy banking tech. We provide Papua New Guinean SMEs with world-class Software, AI and security outcomes through a flexible, Kina-based SaaS model designed to scale with local growth."
-    },
-    {
-      sector: "Energy & Logistics",
-      id: "details-logistics",
-      icon: (className: string) => <Truck className={`${className} animate-icon-float`} />,
-      items: [
-        "High-Performance Route Optimization",
-        "Predictive Maintenance SaaS",
-        "BITC Fleet Management",
-        "Terrain-Adaptive Fuel Efficiency",
-        "Real-time Highland Corridor Tracking"
-      ],
-      buttonText: "Learn More: Logistics",
-      details: "Maximum efficiency for PNG's toughest terrains. Our Born-in-the-Cloud (BITC) platform uses advanced algorithms to minimize fuel costs and maximize asset life through predictive analytics."
-    },
-    {
-      sector: "Agribusiness",
-      id: "details-agribusiness",
-      icon: (className: string) => <Sprout className={`${className} animate-icon-sway`} />,
-      items: [
-        "Traceability-as-a-Service",
-        "Born-in-the-Cloud (BITC) Sync",
-        "Specialized Industrial Dashboards",
-        "Multi-variate Yield Forecasting",
-        "Last-mile Cold Storage Telemetry"
-      ],
-      buttonText: "Learn More: Agribusiness",
-      details: "Bridging the gap between the highlands and global markets. Traceability-as-a-Service provides PNG producers with export-ready data, secured by BITC infrastructure that works anywhere."
-    },
-    {
-      sector: "Security Solutions",
-      id: "details-security",
-      icon: (className: string) => <Shield className={`${className} animate-icon-pulse`} />,
-      items: [
-        "Guard & Workforce Management",
-        "Patrol & GPS Tracking",
-        "CCTV & Incident Management",
-        "Client Portal & Reporting",
-        "Multi-tenant Security Operations"
-      ],
-      buttonText: "Learn More: Security",
-      details: "Integrated security operations for guard firms and security companies. Bring guards, patrols, incidents, CCTV and client reporting together in one operational model."
-    }
-  ];
+  const solutions = sectors.map((sector) => {
+    const Icon = sector.icon;
+    return {
+      ...sector,
+      sector: sector.name,
+      buttonText: 'Learn More',
+      icon: (className: string) => <Icon className={`${className} animate-icon-float`} />,
+    };
+  });
 
   const handleSmoothScroll = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, targetId: string) => {
     e.preventDefault();
@@ -187,16 +79,15 @@ const Solutions: React.FC = () => {
                 </ul>
                 
                 <div className="p-4 md:p-5 bg-gray-50 dark:bg-white/2 border-t border-gray-100 dark:border-white/5">
-                  <a
-                    href={`#${sol.id}`}
-                    onClick={(e) => handleSmoothScroll(e, sol.id)}
+                  <Link
+                    to={`/${sol.slug}`}
                     className="w-full py-3 rounded-xl bg-white dark:bg-transparent border border-gray-200 dark:border-white/10 text-emerald-600 font-bold text-[10px] md:text-xs flex items-center justify-center gap-3 btn-secondary-cta active-click group/btn overflow-hidden shadow-sm"
                   >
                     <span>{sol.buttonText}</span>
                     <div className="flex flex-col h-4 overflow-hidden relative">
-                      <ChevronDown className="w-3.5 h-3.5 text-emerald-600 animate-arrow-down" />
+                      <ArrowRight className="w-3.5 h-3.5 text-emerald-600 transition-transform group-hover/btn:translate-x-1" />
                     </div>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

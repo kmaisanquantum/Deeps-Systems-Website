@@ -1,65 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, FileSearch, Headset, Landmark, Shield, ShieldCheck, Sprout, Truck, Workflow } from 'lucide-react';
+import { ArrowRight, Shield } from 'lucide-react';
+import { sectors } from './solutions/sectorData';
 
-const outcomes = [
-  {
-    name: 'Managed IT Support',
-    description: 'Proactive monitoring, incident response and operational uptime.',
-    icon: Headset,
-    href: '/solutions#details-managed-it',
-    pills: ['24/7 monitoring', 'Incident response', 'Device management'],
-  },
-  {
-    name: 'Digital Compliance',
-    description: 'Data protection, regulatory alignment and audit readiness.',
-    icon: ShieldCheck,
-    href: '/solutions#details-compliance',
-    pills: ['Obligations', 'Controls & policy', 'Audit trail'],
-  },
-  {
-    name: 'Cloud & Automation',
-    description: 'Workflow automation, cost optimisation and cloud-native transformation.',
-    icon: Workflow,
-    href: '/solutions#details-automation',
-    pills: ['Workflow automation', 'Integrations', 'Approvals'],
-  },
-  {
-    name: 'ICT Advisory',
-    description: 'Strategic technology planning, digital roadmaps and architecture modernisation.',
-    icon: FileSearch,
-    href: '/solutions#details-advisory',
-    pills: ['Maturity assessment', 'Digital roadmap', 'Architecture review'],
-  },
-  {
-    name: 'Financial Institutions',
-    description: 'SME-in-a-box SaaS, Kina-based subscriptions and fraud detection.',
-    icon: Landmark,
-    href: '/solutions#details-financial',
-    pills: ['Accounts & KYC', 'Transactions', 'Fraud alerts'],
-  },
-  {
-    name: 'Energy & Logistics',
-    description: 'Route optimisation, predictive maintenance and fleet visibility.',
-    icon: Truck,
-    href: '/solutions#details-logistics',
-    pills: ['Fleet tracking', 'Fuel management', 'Route dispatch'],
-  },
-  {
-    name: 'Agribusiness',
-    description: 'Traceability, export readiness and cold-chain telemetry.',
-    icon: Sprout,
-    href: '/solutions#details-agribusiness',
-    pills: ['Farm & plot registry', 'Batch traceability', 'Buyer portal'],
-  },
-  {
-    name: 'Security Solutions',
-    description: 'Guard management, patrols, incidents and client reporting.',
-    icon: Shield,
-    href: '/security-solutions',
-    pills: ['Guard management', 'Patrol tracking', 'Client portal'],
-  },
-];
+const outcomes = sectors.map((sector) => ({
+  name: sector.name,
+  description: sector.tagline,
+  icon: sector.icon,
+  href: `/${sector.slug}`,
+  pills: sector.items.slice(0, 3),
+}));
 
 const OutcomeSolutionsSpotlight: React.FC = () => (
   <section className="relative isolate overflow-hidden border-y border-sky-500/20 bg-gray-950 px-5 py-16 text-white md:px-6 md:py-24">

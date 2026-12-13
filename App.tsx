@@ -9,25 +9,9 @@ import Home from './pages/Home';
 import SolutionsPage from './pages/SolutionsPage';
 import IotLandingPage from './pages/IotLandingPage';
 import IotServiceDetailPage from './pages/IotServiceDetailPage';
-import SecuritySolutionsPage from './pages/SecuritySolutionsPage';
-import AgriTracePage from './pages/AgriTracePage';
-import AgriTraceDemoPage from './pages/AgriTraceDemoPage';
-import DeepsFlowPage from './pages/DeepsFlowPage';
-import DeepsFlowDemoPage from './pages/DeepsFlowDemoPage';
-import DeepsCarePage from './pages/DeepsCarePage';
-import DeepsCareDemoPage from './pages/DeepsCareDemoPage';
-import DeepsLogisticsPage from './pages/DeepsLogisticsPage';
-import DeepsLogisticsDemoPage from './pages/DeepsLogisticsDemoPage';
-import DeepsComplyPage from './pages/DeepsComplyPage';
-import DeepsComplyDemoPage from './pages/DeepsComplyDemoPage';
-import DeepsFinPage from './pages/DeepsFinPage';
-import DeepsFinDemoPage from './pages/DeepsFinDemoPage';
-import DeepsAdvisoryPage from './pages/DeepsAdvisoryPage';
-import DeepsAdvisoryDemoPage from './pages/DeepsAdvisoryDemoPage';
+import SolutionSectorPage from './pages/SolutionSectorPage';
+import { sectorBySlug } from './components/solutions/sectorData';
 import AdvantagePage from './pages/AdvantagePage';
-import StartTrialPage from './pages/StartTrialPage';
-import TrialVerifyPage from './pages/TrialVerifyPage';
-import TrialHubPage from './pages/TrialHubPage';
 import ContactPage from './pages/ContactPage';
 import NotFound from './pages/NotFound';
 import { HelmetProvider } from 'react-helmet-async';
@@ -59,39 +43,46 @@ const App: React.FC = () => {
               <Route path="/iot" element={<Navigate to="/connected-solutions" replace />} />
               <Route path="/iot/deepsconnect" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot/:slug" element={<LegacyIotServiceRedirect />} />
-              <Route path="/security-solutions" element={<SecuritySolutionsPage />} />
-              <Route path="/agritrace" element={<AgriTracePage />} />
-              <Route path="/agritrace/demo" element={<AgriTraceDemoPage />} />
-              <Route path="/deepsflow" element={<DeepsFlowPage />} />
-              <Route path="/deepsflow/demo" element={<DeepsFlowDemoPage />} />
-              <Route path="/deepscare" element={<DeepsCarePage />} />
-              <Route path="/deepscare/demo" element={<DeepsCareDemoPage />} />
-              <Route path="/deepslogistics" element={<DeepsLogisticsPage />} />
-              <Route path="/deepslogistics/demo" element={<DeepsLogisticsDemoPage />} />
-              <Route path="/deepscomply" element={<DeepsComplyPage />} />
-              <Route path="/deepscomply/demo" element={<DeepsComplyDemoPage />} />
-              <Route path="/deepsfin" element={<DeepsFinPage />} />
-              <Route path="/deepsfin/demo" element={<DeepsFinDemoPage />} />
-              <Route path="/deepsadvisory" element={<DeepsAdvisoryPage />} />
-              <Route path="/deepsadvisory/demo" element={<DeepsAdvisoryDemoPage />} />
+              <Route path="/managed-it-support" element={<SolutionSectorPage sector={sectorBySlug('managed-it-support')!} />} />
+              <Route path="/digital-compliance" element={<SolutionSectorPage sector={sectorBySlug('digital-compliance')!} />} />
+              <Route path="/cloud-automation" element={<SolutionSectorPage sector={sectorBySlug('cloud-automation')!} />} />
+              <Route path="/ict-advisory" element={<SolutionSectorPage sector={sectorBySlug('ict-advisory')!} />} />
+              <Route path="/financial-institutions" element={<SolutionSectorPage sector={sectorBySlug('financial-institutions')!} />} />
+              <Route path="/energy-logistics" element={<SolutionSectorPage sector={sectorBySlug('energy-logistics')!} />} />
+              <Route path="/agribusiness" element={<SolutionSectorPage sector={sectorBySlug('agribusiness')!} />} />
+              <Route path="/security-solutions" element={<SolutionSectorPage sector={sectorBySlug('security-solutions')!} />} />
               <Route path="/deepsguard" element={<Navigate to="/security-solutions" replace />} />
               <Route path="/deepsguard/demo" element={<Navigate to="/security-solutions" replace />} />
               <Route path="/deepsguard360" element={<Navigate to="/security-solutions" replace />} />
               <Route path="/deepsguard360/demo" element={<Navigate to="/security-solutions" replace />} />
-              <Route path="/deepscare360" element={<Navigate to="/deepscare" replace />} />
-              <Route path="/deepscare360/demo" element={<Navigate to="/deepscare/demo" replace />} />
-              <Route path="/deepsfleet360" element={<Navigate to="/deepslogistics" replace />} />
-              <Route path="/deepsfleet360/demo" element={<Navigate to="/deepslogistics/demo" replace />} />
-              <Route path="/deepscomply360" element={<Navigate to="/deepscomply" replace />} />
-              <Route path="/deepscomply360/demo" element={<Navigate to="/deepscomply/demo" replace />} />
-              <Route path="/deepsfin360" element={<Navigate to="/deepsfin" replace />} />
-              <Route path="/deepsfin360/demo" element={<Navigate to="/deepsfin/demo" replace />} />
-              <Route path="/deepsadvisory360" element={<Navigate to="/deepsadvisory" replace />} />
-              <Route path="/deepsadvisory360/demo" element={<Navigate to="/deepsadvisory/demo" replace />} />
+              <Route path="/deepscare" element={<Navigate to="/managed-it-support" replace />} />
+              <Route path="/deepscare/demo" element={<Navigate to="/managed-it-support" replace />} />
+              <Route path="/deepscare360" element={<Navigate to="/managed-it-support" replace />} />
+              <Route path="/deepscare360/demo" element={<Navigate to="/managed-it-support" replace />} />
+              <Route path="/deepscomply" element={<Navigate to="/digital-compliance" replace />} />
+              <Route path="/deepscomply/demo" element={<Navigate to="/digital-compliance" replace />} />
+              <Route path="/deepscomply360" element={<Navigate to="/digital-compliance" replace />} />
+              <Route path="/deepscomply360/demo" element={<Navigate to="/digital-compliance" replace />} />
+              <Route path="/deepsflow" element={<Navigate to="/cloud-automation" replace />} />
+              <Route path="/deepsflow/demo" element={<Navigate to="/cloud-automation" replace />} />
+              <Route path="/deepsadvisory" element={<Navigate to="/ict-advisory" replace />} />
+              <Route path="/deepsadvisory/demo" element={<Navigate to="/ict-advisory" replace />} />
+              <Route path="/deepsadvisory360" element={<Navigate to="/ict-advisory" replace />} />
+              <Route path="/deepsadvisory360/demo" element={<Navigate to="/ict-advisory" replace />} />
+              <Route path="/deepsfin" element={<Navigate to="/financial-institutions" replace />} />
+              <Route path="/deepsfin/demo" element={<Navigate to="/financial-institutions" replace />} />
+              <Route path="/deepsfin360" element={<Navigate to="/financial-institutions" replace />} />
+              <Route path="/deepsfin360/demo" element={<Navigate to="/financial-institutions" replace />} />
+              <Route path="/deepslogistics" element={<Navigate to="/energy-logistics" replace />} />
+              <Route path="/deepslogistics/demo" element={<Navigate to="/energy-logistics" replace />} />
+              <Route path="/deepsfleet360" element={<Navigate to="/energy-logistics" replace />} />
+              <Route path="/deepsfleet360/demo" element={<Navigate to="/energy-logistics" replace />} />
+              <Route path="/agritrace" element={<Navigate to="/agribusiness" replace />} />
+              <Route path="/agritrace/demo" element={<Navigate to="/agribusiness" replace />} />
               <Route path="/advantage" element={<AdvantagePage />} />
-              <Route path="/start-trial" element={<StartTrialPage />} />
-              <Route path="/trial/verify" element={<TrialVerifyPage />} />
-              <Route path="/trial" element={<TrialHubPage />} />
+              <Route path="/start-trial" element={<Navigate to="/contact" replace />} />
+              <Route path="/trial/verify" element={<Navigate to="/contact" replace />} />
+              <Route path="/trial" element={<Navigate to="/contact" replace />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

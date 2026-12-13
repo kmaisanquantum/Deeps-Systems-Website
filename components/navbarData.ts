@@ -1,38 +1,27 @@
 import React from 'react';
 import {
-  Landmark,
   Truck,
-  Sprout,
   Cloud,
   Zap,
   Smartphone,
   ShoppingBag,
   ShieldCheck,
-  Cpu,
-  Headset,
-  FileSearch,
-  Shield,
-  Lightbulb,
   Building2,
   Store,
   CreditCard,
   Activity,
   Wallet,
-  Monitor,
-  LifeBuoy
+  Monitor
 } from 'lucide-react';
 import { iotNavItems } from './iot/iotData';
+import { sectors } from './solutions/sectorData';
 
-export const servicesItems = [
-  { name: 'Managed IT Support', icon: React.createElement(Headset, { className: "w-5 h-5" }), href: '/solutions#details-managed-it', desc: 'Proactive operational uptime.' },
-  { name: 'Digital Compliance', icon: React.createElement(ShieldCheck, { className: "w-5 h-5" }), href: '/solutions#details-compliance', desc: 'Secure data protection.' },
-  { name: 'Cloud & Automation', icon: React.createElement(Cpu, { className: "w-5 h-5" }), href: '/solutions#details-automation', desc: 'Streamlined digital workflows.' },
-  { name: 'ICT Advisory', icon: React.createElement(FileSearch, { className: "w-5 h-5" }), href: '/solutions#details-advisory', desc: 'Strategic technology roadmaps.' },
-  { name: 'Financial Institutions', icon: React.createElement(Landmark, { className: "w-5 h-5" }), href: '/solutions#details-financial', desc: 'SME-in-a-Box SaaS solutions.' },
-  { name: 'Energy & Logistics', icon: React.createElement(Truck, { className: "w-5 h-5" }), href: '/solutions#details-logistics', desc: 'Quantum-inspired pathfinding.' },
-  { name: 'Agribusiness', icon: React.createElement(Sprout, { className: "w-5 h-5" }), href: '/solutions#details-agribusiness', desc: 'Traceability-as-a-Service.' },
-  { name: 'Security Solutions', icon: React.createElement(Shield, { className: "w-5 h-5" }), href: '/security-solutions', desc: 'Integrated security operations.' },
-];
+export const servicesItems = sectors.map((sector) => ({
+  name: sector.name,
+  icon: React.createElement(sector.icon, { className: 'w-5 h-5' }),
+  href: `/${sector.slug}`,
+  desc: sector.tagline,
+}));
 
 // Only WasMan is exposed in the navigation; the wider IoT portfolio is intentionally kept off the menu.
 export const iotItems = iotNavItems

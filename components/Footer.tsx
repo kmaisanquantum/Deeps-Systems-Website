@@ -17,7 +17,7 @@ const Footer: React.FC = () => {
   };
 
   const quickLinks = [
-    { name: 'Start Free Trial', href: '/start-trial' },
+    { name: 'Talk to us', href: '/contact' },
     { name: 'Advantages', href: '/advantage' },
     { name: 'Solutions', href: '/solutions' },
     { name: 'Connected Solutions', href: '/connected-solutions' },
