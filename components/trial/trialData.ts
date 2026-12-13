@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Cpu, FileSearch, Headset, Landmark, Shield, ShieldCheck, Sprout, Truck } from 'lucide-react';
+import { Cpu, FileSearch, Headset, Landmark, ShieldCheck, Sprout, Truck } from 'lucide-react';
 
 export type TrialAccent = 'sky' | 'teal' | 'blue' | 'indigo' | 'emerald' | 'amber' | 'green';
 
@@ -72,15 +72,6 @@ export const trialAccentStyles: Record<TrialAccent, {
 };
 
 export const trialProducts: TrialProduct[] = [
-  {
-    slug: 'deepsguard',
-    name: 'DeepsGuard',
-    category: 'Security Operations',
-    description: 'Guards, patrols, incidents, client visibility and service reporting in one workspace.',
-    demoPath: '/deepsguard/demo',
-    icon: Shield,
-    accent: 'sky',
-  },
   {
     slug: 'deepscare',
     name: 'DeepsCare',

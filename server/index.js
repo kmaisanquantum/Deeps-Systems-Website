@@ -47,7 +47,7 @@ const DEFAULT_SEO_DESCRIPTION = 'Deeps Systems: Born-in-the-Cloud (BITC) optimiz
 // Public routes that should be indexed; everything else is private or unknown.
 const INDEXABLE_PATHS = new Set([
   '/', '/solutions', '/connected-solutions', '/advantage', '/contact', '/start-trial',
-  '/deepsguard', '/agritrace', '/deepsflow', '/deepscare',
+  '/security-solutions', '/agritrace', '/deepsflow', '/deepscare',
   '/deepslogistics', '/deepscomply', '/deepsfin', '/deepsadvisory',
   '/connected-solutions/deepscommand', '/connected-solutions/wasman', '/connected-solutions/deepsfleet', '/connected-solutions/deepsindustrial',
   '/connected-solutions/deepsutilities', '/connected-solutions/deepsagri', '/connected-solutions/deepssense',
@@ -72,9 +72,9 @@ const PAGE_SEO = {
     title: 'Contact Deeps Systems | PNG Digital Transformation',
     description: 'Get in touch with Deeps Systems. Contact our digital transformation and Born-in-the-Cloud (BITC) optimization experts in Papua New Guinea.',
   },
-  '/deepsguard': {
-    title: 'DeepsGuard | Security Management SaaS for PNG & the Pacific',
-    description: 'Manage guards, patrols, incidents, and client access with DeepsGuard, an integrated security operations platform for security companies in PNG and the Pacific.',
+  '/security-solutions': {
+    title: 'Security Solutions | Security Operations for PNG Companies | Deeps Systems',
+    description: 'Deeps Systems provides integrated security solutions for security companies and organisations in Papua New Guinea - guard management, patrols, CCTV, incident reporting and client visibility.',
   },
   '/agritrace': {
     title: 'AgriTrace | Agriculture Traceability-as-a-Service for PNG',
@@ -226,7 +226,6 @@ const TRIAL_PRODUCTS = {
   deepsfin: 'DeepsFin',
   deepslogistics: 'DeepsLogistics',
   agritrace: 'AgriTrace',
-  deepsguard: 'DeepsGuard',
 };
 const TRIAL_TEAM_SIZES = ['1-10', '11-50', '51-200', '201-500', '500+'];
 
@@ -961,8 +960,10 @@ app.get('/iot', (req, res) => res.redirect(301, '/connected-solutions'));
 
 // Preserve inbound links to the former 360 product URLs
 const legacy360Redirects = {
-  '/deepsguard360': '/deepsguard',
-  '/deepsguard360/demo': '/deepsguard/demo',
+  '/deepsguard': '/security-solutions',
+  '/deepsguard/demo': '/security-solutions',
+  '/deepsguard360': '/security-solutions',
+  '/deepsguard360/demo': '/security-solutions',
   '/deepscare360': '/deepscare',
   '/deepscare360/demo': '/deepscare/demo',
   '/deepsfleet360': '/deepslogistics',

@@ -236,7 +236,7 @@ export const iotServices: IotService[] = [
       { title: 'Scalable architecture', description: 'The platform grows from one site or fleet to a national security operation.' },
     ],
     related: [
-      { name: 'DeepsGuard', href: '/deepsguard', description: 'Integrated security operations for guards, patrols, incidents and clients.' },
+      { name: 'Security Solutions', href: '/security-solutions', description: 'Integrated security operations for guards, patrols, incidents and clients.' },
       { name: 'DeepsFleet', href: '/connected-solutions/deepsfleet', description: 'GPS vehicle and asset tracking for the land fleet.' },
       { name: 'DeepsSecure IoT', href: '/connected-solutions/deepssecure-iot', description: 'Device identity, encryption and monitoring for connected security equipment.' },
     ],
@@ -740,7 +740,7 @@ export const iotServices: IotService[] = [
     summary: 'Identity, encryption and monitoring that protect IoT devices and the networks around them.',
     intro: [
       'DeepsSecure IoT protects the devices, gateways and networks that make up a connected operation. It starts with knowing what is connected, then applies identity, access control, encryption and monitoring so that convenience does not come at the cost of security.',
-      'The service is designed to work with the security and compliance functions you already have, and can draw on DeepsGuard and DeepsComply where broader security operations or governance programmes are in place.',
+      'The service is designed to work with the security and compliance functions you already have, and can draw on our Security Solutions and DeepsComply where broader security operations or governance programmes are in place.',
     ],
     problems: [
       { title: 'Default and shared credentials', description: 'Devices shipped with default passwords or shared logins become an easy entry point.' },
@@ -768,7 +768,7 @@ export const iotServices: IotService[] = [
       { name: 'Log and SIEM integration', description: 'Security events forwarded to monitoring and investigation tools.', status: 'scoped' },
       { name: 'Vulnerability assessment', description: 'Identification and prioritisation of device and network weaknesses.', status: 'scoped' },
       { name: 'Device posture monitoring', description: 'Ongoing checks on device state and policy compliance.', status: 'planned' },
-      { name: 'Managed security operations', description: 'Escalation and response through DeepsGuard where engaged.', status: 'scoped' },
+      { name: 'Managed security operations', description: 'Escalation and response through our Security Solutions where engaged.', status: 'scoped' },
     ],
     industries: ['Critical infrastructure', 'Utilities', 'Healthcare', 'Financial services', 'Government', 'Industrial operators'],
     howItWorks: [
@@ -784,7 +784,7 @@ export const iotServices: IotService[] = [
       { title: 'Faster incident response', description: 'Device-level visibility shortens investigation and containment.' },
     ],
     related: [
-      { name: 'DeepsGuard', href: '/deepsguard', description: 'Integrated security operations for guards, patrols, incidents and clients.' },
+      { name: 'Security Solutions', href: '/security-solutions', description: 'Integrated security operations for guards, patrols, incidents and clients.' },
       { name: 'DeepsComply', href: '/deepscomply', description: 'Data protection and regulatory compliance frameworks.' },
       { name: 'DeepsIoT Cloud', href: '/connected-solutions/deepsiot-cloud', description: 'Device lifecycle and telemetry management with access control.' },
     ],

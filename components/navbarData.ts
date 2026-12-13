@@ -31,7 +31,7 @@ export const servicesItems = [
   { name: 'Financial Institutions', icon: React.createElement(Landmark, { className: "w-5 h-5" }), href: '/solutions#details-financial', desc: 'SME-in-a-Box SaaS solutions.' },
   { name: 'Energy & Logistics', icon: React.createElement(Truck, { className: "w-5 h-5" }), href: '/solutions#details-logistics', desc: 'Quantum-inspired pathfinding.' },
   { name: 'Agribusiness', icon: React.createElement(Sprout, { className: "w-5 h-5" }), href: '/solutions#details-agribusiness', desc: 'Traceability-as-a-Service.' },
-  { name: 'Security Solutions', icon: React.createElement(Shield, { className: "w-5 h-5" }), href: '/solutions#details-security', desc: 'Integrated security operations.' },
+  { name: 'Security Solutions', icon: React.createElement(Shield, { className: "w-5 h-5" }), href: '/security-solutions', desc: 'Integrated security operations.' },
 ];
 
 // Only WasMan is exposed in the navigation; the wider IoT portfolio is intentionally kept off the menu.

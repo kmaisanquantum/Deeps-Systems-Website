@@ -69,7 +69,9 @@ export default defineConfig(({ mode }) => {
           },
           workbox: {
             globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-            navigateFallback: '/index.html'
+            navigateFallback: '/index.html',
+            clientsClaim: true,
+            skipWaiting: true
           }
         })
       ],
