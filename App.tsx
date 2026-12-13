@@ -39,11 +39,11 @@ const App: React.FC = () => {
               <Route path="/" element={<Home />} />
               <Route path="/solutions" element={<SolutionsPage />} />
               <Route path="/connected-solutions" element={<IotLandingPage />} />
-              <Route path="/connected-solutions/deepscommand" element={<Navigate to="/connected-solutions" replace />} />
+              <Route path="/connected-solutions/deepscommand" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/connected-solutions/:slug" element={<IotServiceDetailPage />} />
               <Route path="/iot" element={<Navigate to="/connected-solutions" replace />} />
               <Route path="/iot/deepsconnect" element={<Navigate to="/connected-solutions/wasman" replace />} />
-              <Route path="/iot/deepscommand" element={<Navigate to="/connected-solutions" replace />} />
+              <Route path="/iot/deepscommand" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot/:slug" element={<LegacyIotServiceRedirect />} />
               <Route path="/managed-it-support" element={<SolutionSectorPage sector={sectorBySlug('managed-it-support')!} />} />
               <Route path="/digital-compliance" element={<SolutionSectorPage sector={sectorBySlug('digital-compliance')!} />} />

@@ -105,8 +105,8 @@ const PAGE_SEO = {
     description: 'Traceability, cold-chain visibility and export readiness for PNG producers.',
   },
   '/connected-solutions/wasman': {
-    title: 'WasMan | Connectivity & Gateway Solutions in PNG',
-    description: 'WasMan designs and deploys gateways, wireless links and resilient backhaul that connect remote devices and field operations across Papua New Guinea.',
+    title: 'WasMan | Unified Security & Surveillance Platform PNG',
+    description: 'WasMan is a unified security and surveillance platform for Papua New Guinea, integrating GPS fleet tracking, maritime and coastal monitoring, CCTV, sensors, drones and incident response in one centralised dashboard.',
   },
   '/connected-solutions/deepsfleet': {
     title: 'DeepsFleet | GPS Fleet Tracking & Asset Intelligence in PNG',
@@ -934,13 +934,13 @@ app.use((req, res, next) => {
 
 // Preserve inbound links to the former IoT URLs
 app.get('/iot/deepsconnect', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
-app.get('/iot/deepscommand', (req, res) => res.redirect(301, '/connected-solutions'));
+app.get('/iot/deepscommand', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
 app.get('/iot/:slug', (req, res) => res.redirect(301, `/connected-solutions/${req.params.slug}`));
 app.get('/iot', (req, res) => res.redirect(301, '/connected-solutions'));
 
 // Preserve inbound links to the former 360 product URLs
 const legacySolutionRedirects = {
-  '/connected-solutions/deepscommand': '/connected-solutions',
+  '/connected-solutions/deepscommand': '/connected-solutions/wasman',
   '/deepsguard': '/security-solutions',
   '/deepsguard/demo': '/security-solutions',
   '/deepsguard360': '/security-solutions',
