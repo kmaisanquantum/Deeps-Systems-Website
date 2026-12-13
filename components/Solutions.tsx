@@ -71,12 +71,12 @@ const Solutions: React.FC = () => {
       items: [
         "Flexible 'SME-in-a-Box' SaaS",
         "Kina-based Subscription Model",
-        "AI & Cyber Security Outcomes",
+        "AI & Security Outcomes",
         "Multi-node Fraud Detection Logic",
         "Automated Credit-Risk Simulations"
       ],
       buttonText: "Learn More: Financial",
-      details: "Moving beyond legacy banking tech. We provide Papua New Guinean SMEs with world-class Software, AI, and Cyber outcomes through a flexible, Kina-based SaaS model designed to scale with local growth."
+      details: "Moving beyond legacy banking tech. We provide Papua New Guinean SMEs with world-class Software, AI and security outcomes through a flexible, Kina-based SaaS model designed to scale with local growth."
     },
     {
       sector: "Energy & Logistics",
@@ -242,8 +242,8 @@ const Solutions: React.FC = () => {
                     </div>
                     <div className="p-5 md:p-6 rounded-2xl bg-gray-50 dark:bg-white/3 border border-gray-100 dark:border-white/5 hover:border-emerald-500/20 transition-all group/card shadow-sm">
                       <Lock className="w-6 h-6 md:w-8 md:h-8 text-emerald-600 mb-3 md:mb-4 group-hover/card:scale-110 transition-transform" />
-                      <h4 className="font-bold text-gray-900 dark:text-white mb-1 md:mb-2 text-sm md:text-base">Cyber Resilience</h4>
-                      <p className="text-xs md:text-sm text-gray-600 dark:text-slate-400 font-medium">Outcomes secured by advanced cloud-native protection.</p>
+                      <h4 className="font-bold text-gray-900 dark:text-white mb-1 md:mb-2 text-sm md:text-base">Operational Resilience</h4>
+                      <p className="text-xs md:text-sm text-gray-600 dark:text-slate-400 font-medium">Outcomes secured by resilient, cloud-native operations.</p>
                     </div>
                   </div>
 

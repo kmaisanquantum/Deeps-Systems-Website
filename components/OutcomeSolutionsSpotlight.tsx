@@ -56,7 +56,7 @@ const outcomes = [
     name: 'Security Solutions',
     description: 'Guard management, patrols, incidents and client reporting.',
     icon: Shield,
-    href: '/solutions#details-security',
+    href: '/security-solutions',
     pills: ['Guard management', 'Patrol tracking', 'Client portal'],
   },
 ];

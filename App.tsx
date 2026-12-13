@@ -5,14 +5,11 @@ import Footer from './components/Footer';
 import ScrollUpButton from './components/ScrollUpButton';
 import ScrollToTop from './components/ScrollToTop';
 import DemoSeo from './components/DemoSeo';
-import DeepsGuardTour from './components/DeepsGuardTour';
-import DeepsGuardDemoTheme from './components/DeepsGuardDemoTheme';
 import Home from './pages/Home';
 import SolutionsPage from './pages/SolutionsPage';
 import IotLandingPage from './pages/IotLandingPage';
 import IotServiceDetailPage from './pages/IotServiceDetailPage';
-import DeepsGuardPage from './pages/DeepsGuardPage';
-import DeepsGuardDemoPage from './pages/DeepsGuardDemoPage';
+import SecuritySolutionsPage from './pages/SecuritySolutionsPage';
 import AgriTracePage from './pages/AgriTracePage';
 import AgriTraceDemoPage from './pages/AgriTraceDemoPage';
 import DeepsFlowPage from './pages/DeepsFlowPage';
@@ -62,8 +59,7 @@ const App: React.FC = () => {
               <Route path="/iot" element={<Navigate to="/connected-solutions" replace />} />
               <Route path="/iot/deepsconnect" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot/:slug" element={<LegacyIotServiceRedirect />} />
-              <Route path="/deepsguard" element={<DeepsGuardPage />} />
-              <Route path="/deepsguard/demo" element={<DeepsGuardDemoPage />} />
+              <Route path="/security-solutions" element={<SecuritySolutionsPage />} />
               <Route path="/agritrace" element={<AgriTracePage />} />
               <Route path="/agritrace/demo" element={<AgriTraceDemoPage />} />
               <Route path="/deepsflow" element={<DeepsFlowPage />} />
@@ -78,8 +74,10 @@ const App: React.FC = () => {
               <Route path="/deepsfin/demo" element={<DeepsFinDemoPage />} />
               <Route path="/deepsadvisory" element={<DeepsAdvisoryPage />} />
               <Route path="/deepsadvisory/demo" element={<DeepsAdvisoryDemoPage />} />
-              <Route path="/deepsguard360" element={<Navigate to="/deepsguard" replace />} />
-              <Route path="/deepsguard360/demo" element={<Navigate to="/deepsguard/demo" replace />} />
+              <Route path="/deepsguard" element={<Navigate to="/security-solutions" replace />} />
+              <Route path="/deepsguard/demo" element={<Navigate to="/security-solutions" replace />} />
+              <Route path="/deepsguard360" element={<Navigate to="/security-solutions" replace />} />
+              <Route path="/deepsguard360/demo" element={<Navigate to="/security-solutions" replace />} />
               <Route path="/deepscare360" element={<Navigate to="/deepscare" replace />} />
               <Route path="/deepscare360/demo" element={<Navigate to="/deepscare/demo" replace />} />
               <Route path="/deepsfleet360" element={<Navigate to="/deepslogistics" replace />} />
@@ -98,8 +96,6 @@ const App: React.FC = () => {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
-          <DeepsGuardTour />
-          <DeepsGuardDemoTheme />
           <Footer />
           <ScrollUpButton />
         </div>
