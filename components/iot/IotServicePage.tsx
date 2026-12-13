@@ -10,7 +10,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import Seo from '../Seo';
-import { iotAccentStyles, type IotService, type IotTechnologyStatus } from './iotData';
+import { iotAccentStyles, iotServices, type IotService, type IotTechnologyStatus } from './iotData';
 
 const techStatusStyles: Record<IotTechnologyStatus, { label: string; className: string; dot: string }> = {
   scoped: {
@@ -43,6 +43,12 @@ const SectionHeading: React.FC<SectionHeadingProps> = ({ eyebrow, title, descrip
 const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
   const style = iotAccentStyles[service.accent];
   const Icon = service.icon;
+  const totalServices = String(iotServices.length).padStart(2, '0');
+  const cta = service.cta ?? {
+    heading: `Let's scope ${service.name} for your operation.`,
+    description: 'Tell us about the sites, assets and decisions you need to improve. We will confirm what is practical, what is planned and what the next step should be.',
+    primaryLabel: 'Request a consultation',
+  };
 
   return (
     <div className="bg-white pt-16 dark:bg-[#0a0a0a] sm:pt-24">
@@ -123,7 +129,7 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
           <div className="rounded-3xl border border-white/10 bg-gray-950 p-6 shadow-2xl shadow-emerald-950/20 md:p-8">
             <div className="mb-6 flex items-center justify-between">
               <span className="text-sm font-bold text-white">Solution snapshot</span>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">{service.number} / 09</span>
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">{service.number} / {totalServices}</span>
             </div>
             <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${style.iconSolid}`}>
               <Icon className="h-7 w-7" />
@@ -370,17 +376,17 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
               <Icon className="h-7 w-7" />
             </div>
             <h2 className="mx-auto mb-4 max-w-3xl font-montserrat text-3xl font-bold leading-tight md:text-5xl">
-              Let&apos;s scope {service.name} for your operation.
+              {cta.heading}
             </h2>
             <p className="mx-auto mb-8 max-w-2xl text-sm leading-relaxed text-slate-300 md:text-base">
-              Tell us about the sites, assets and decisions you need to improve. We will confirm what is practical, what is planned and what the next step should be.
+              {cta.description}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link
                 to="/contact"
                 className={`inline-flex items-center gap-2 rounded-full bg-gradient-to-r px-7 py-3.5 font-bold text-white transition hover:opacity-90 ${style.gradient}`}
               >
-                Request a consultation <ArrowRight className="h-4 w-4" />
+                {cta.primaryLabel} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/iot"
