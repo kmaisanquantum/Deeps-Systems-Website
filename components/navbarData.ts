@@ -23,9 +23,9 @@ export const servicesItems = sectors.map((sector) => ({
   desc: sector.tagline,
 }));
 
-// Only WasMan is exposed in the navigation; the wider IoT portfolio is intentionally kept off the menu.
+// Only DeepsCommand is exposed in the navigation; the wider IoT portfolio is intentionally kept off the menu.
 export const iotItems = iotNavItems
-  .filter(({ href }) => href === '/connected-solutions/wasman')
+  .filter(({ href }) => href === '/connected-solutions/deepscommand')
   .map(({ name, href, desc, icon }) => ({
     name,
     href,

@@ -49,7 +49,7 @@ const INDEXABLE_PATHS = new Set([
   '/', '/solutions', '/connected-solutions', '/advantage', '/contact',
   '/security-solutions', '/managed-it-support', '/digital-compliance', '/cloud-automation',
   '/ict-advisory', '/financial-institutions', '/energy-logistics', '/agribusiness',
-  '/connected-solutions/deepscommand', '/connected-solutions/wasman', '/connected-solutions/deepsfleet', '/connected-solutions/deepsindustrial',
+  '/connected-solutions/deepscommand', '/connected-solutions/deepsfleet', '/connected-solutions/deepsindustrial',
   '/connected-solutions/deepsutilities', '/connected-solutions/deepsagri', '/connected-solutions/deepssense',
   '/connected-solutions/deepsiot-cloud', '/connected-solutions/deepssecure-iot', '/connected-solutions/deepsmanage-iot',
 ]);
@@ -107,10 +107,6 @@ const PAGE_SEO = {
   '/connected-solutions/deepscommand': {
     title: 'DeepsCommand | Unified Security & Surveillance Platform PNG',
     description: 'DeepsCommand is a unified security and surveillance platform for Papua New Guinea, integrating GPS fleet tracking, maritime and coastal monitoring, CCTV, sensors, drones and incident response in one centralised dashboard.',
-  },
-  '/connected-solutions/wasman': {
-    title: 'WasMan | Connectivity & Gateway Solutions in PNG',
-    description: 'WasMan designs and deploys gateways, wireless links and resilient backhaul that connect remote devices and field operations across Papua New Guinea.',
   },
   '/connected-solutions/deepsfleet': {
     title: 'DeepsFleet | GPS Fleet Tracking & Asset Intelligence in PNG',
@@ -937,7 +933,9 @@ app.use((req, res, next) => {
 });
 
 // Preserve inbound links to the former IoT URLs
-app.get('/iot/deepsconnect', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
+app.get('/iot/deepsconnect', (req, res) => res.redirect(301, '/connected-solutions/deepscommand'));
+app.get('/iot/wasman', (req, res) => res.redirect(301, '/connected-solutions/deepscommand'));
+app.get('/connected-solutions/wasman', (req, res) => res.redirect(301, '/connected-solutions/deepscommand'));
 app.get('/iot/:slug', (req, res) => res.redirect(301, `/connected-solutions/${req.params.slug}`));
 app.get('/iot', (req, res) => res.redirect(301, '/connected-solutions'));
 
