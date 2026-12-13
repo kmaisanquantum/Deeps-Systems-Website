@@ -49,7 +49,7 @@ const INDEXABLE_PATHS = new Set([
   '/', '/solutions', '/connected-solutions', '/advantage', '/contact',
   '/security-solutions', '/managed-it-support', '/digital-compliance', '/cloud-automation',
   '/ict-advisory', '/financial-institutions', '/energy-logistics', '/agribusiness',
-  '/connected-solutions/deepscommand', '/connected-solutions/wasman', '/connected-solutions/deepsfleet', '/connected-solutions/deepsindustrial',
+  '/connected-solutions/wasman', '/connected-solutions/deepsfleet', '/connected-solutions/deepsindustrial',
   '/connected-solutions/deepsutilities', '/connected-solutions/deepsagri', '/connected-solutions/deepssense',
   '/connected-solutions/deepsiot-cloud', '/connected-solutions/deepssecure-iot', '/connected-solutions/deepsmanage-iot',
 ]);
@@ -103,10 +103,6 @@ const PAGE_SEO = {
   '/agribusiness': {
     title: 'Agribusiness | Deeps Systems',
     description: 'Traceability, cold-chain visibility and export readiness for PNG producers.',
-  },
-  '/connected-solutions/deepscommand': {
-    title: 'DeepsCommand | Unified Security & Surveillance Platform PNG',
-    description: 'DeepsCommand is a unified security and surveillance platform for Papua New Guinea, integrating GPS fleet tracking, maritime and coastal monitoring, CCTV, sensors, drones and incident response in one centralised dashboard.',
   },
   '/connected-solutions/wasman': {
     title: 'WasMan | Connectivity & Gateway Solutions in PNG',
@@ -938,11 +934,13 @@ app.use((req, res, next) => {
 
 // Preserve inbound links to the former IoT URLs
 app.get('/iot/deepsconnect', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
+app.get('/iot/deepscommand', (req, res) => res.redirect(301, '/connected-solutions'));
 app.get('/iot/:slug', (req, res) => res.redirect(301, `/connected-solutions/${req.params.slug}`));
 app.get('/iot', (req, res) => res.redirect(301, '/connected-solutions'));
 
 // Preserve inbound links to the former 360 product URLs
 const legacySolutionRedirects = {
+  '/connected-solutions/deepscommand': '/connected-solutions',
   '/deepsguard': '/security-solutions',
   '/deepsguard/demo': '/security-solutions',
   '/deepsguard360': '/security-solutions',
