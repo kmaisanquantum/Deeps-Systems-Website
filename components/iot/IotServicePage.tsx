@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import Seo from '../Seo';
 import { iotAccentStyles, iotServices, type IotService, type IotTechnologyStatus } from './iotData';
+import WasManBrochure from './WasManBrochure';
 
 const techStatusStyles: Record<IotTechnologyStatus, { label: string; className: string; dot: string }> = {
   scoped: {
@@ -149,6 +150,8 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
           </div>
         </div>
       </section>
+
+      {service.slug === 'wasman' && <WasManBrochure />}
 
       {/* 3. Introduction */}
       <section className="px-5 py-16 md:px-6 md:py-24">
