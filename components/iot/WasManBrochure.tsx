@@ -6,6 +6,7 @@ import {
   Camera,
   Check,
   ClipboardList,
+  Download,
   Globe,
   Mail,
   MapPin,
@@ -58,9 +59,19 @@ const WasManBrochure: React.FC = () => (
           <div className="rounded-2xl bg-white px-4 py-3 shadow-lg shadow-blue-950/20">
             <DeepsSystemsLogo />
           </div>
-          <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.25em] text-blue-100">
-            WasMan platform brochure
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="/assets/wasman-brochure.pdf"
+              download
+              data-brochure-download
+              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#0b3a6f] transition hover:bg-blue-50"
+            >
+              <Download className="h-4 w-4" /> Download brochure
+            </a>
+            <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.25em] text-blue-100">
+              WasMan platform brochure
+            </span>
+          </div>
         </div>
       </div>
 
@@ -121,12 +132,22 @@ const WasManBrochure: React.FC = () => (
 
       <div className="bg-[#0b3a6f] px-6 py-5 text-white md:px-10">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <Link
-            to="/contact"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-extrabold text-[#0b3a6f] transition hover:bg-blue-50"
-          >
-            Contact Us Today <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-extrabold text-[#0b3a6f] transition hover:bg-blue-50"
+            >
+              Contact Us Today <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href="/assets/wasman-brochure.pdf"
+              download
+              data-brochure-download
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"
+            >
+              <Download className="h-4 w-4" /> Download brochure
+            </a>
+          </div>
           <div className="flex flex-wrap items-center gap-4 text-sm font-semibold text-blue-50">
             <a href="mailto:wokman@dspng.tech" className="inline-flex items-center gap-2 transition hover:text-white">
               <Mail className="h-4 w-4" /> wokman@dspng.tech

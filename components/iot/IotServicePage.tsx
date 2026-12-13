@@ -93,7 +93,7 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
       {/* 1 & 2. Hero, category and tagline */}
       <section className="relative overflow-hidden px-5 py-12 md:px-6 md:py-20">
         <div className={`absolute -top-24 right-0 h-96 w-96 rounded-full bg-gradient-to-br ${style.gradient} opacity-10 blur-3xl`} />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className={`relative mx-auto grid max-w-7xl items-center gap-12 ${service.slug === 'wasman' ? 'lg:grid-cols-1' : 'lg:grid-cols-[1.15fr_0.85fr]'}`}>
           <div>
             <div className={`mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-widest ${style.badge}`}>
               <Icon className="h-4 w-4" />
@@ -127,27 +127,30 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
             </p>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-gray-950 p-6 shadow-2xl shadow-emerald-950/20 md:p-8">
-            <div className="mb-6 flex items-center justify-between">
-              <span className="text-sm font-bold text-white">Solution snapshot</span>
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">{service.number} / {totalServices}</span>
+          {service.slug !== 'wasman' && (
+            <div className="rounded-3xl border border-white/10 bg-gray-950 p-6 shadow-2xl shadow-emerald-950/20 md:p-8">
+              <div className="mb-6 flex items-center justify-between">
+                <span className="text-sm font-bold text-white">Solution snapshot</span>
+                <span className="text-xs font-bold uppercase tracking-[0.25em] text-slate-500">{service.number} / {totalServices}</span>
+              </div>
+              <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${style.iconSolid}`}>
+                <Icon className="h-7 w-7" />
+              </div>
+              <div className="grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2">
+                {service.heroStats.map((stat) => (
+                  <div key={stat.label} className="bg-gray-950 p-4">
+                    <p className="font-montserrat text-lg font-extrabold text-emerald-300">{stat.value}</p>
+                    <p className="mt-1 text-[11px] font-semibold uppercase tracking-widest text-slate-400">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-5 flex items-center gap-2 rounded-xl bg-emerald-500/10 px-4 py-3">
+                <CircleDot className="h-4 w-4 shrink-0 text-emerald-300" />
+                <p className="text-xs font-semibold text-emerald-100">Scope and availability confirmed during solution design.</p>
+              </div>
             </div>
-            <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${style.iconSolid}`}>
-              <Icon className="h-7 w-7" />
-            </div>
-            <div className="grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2">
-              {service.heroStats.map((stat) => (
-                <div key={stat.label} className="bg-gray-950 p-4">
-                  <p className="font-montserrat text-lg font-extrabold text-emerald-300">{stat.value}</p>
-                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-widest text-slate-400">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-5 flex items-center gap-2 rounded-xl bg-emerald-500/10 px-4 py-3">
-              <CircleDot className="h-4 w-4 shrink-0 text-emerald-300" />
-              <p className="text-xs font-semibold text-emerald-100">Scope and availability confirmed during solution design.</p>
-            </div>
-          </div>
+          )}
+
         </div>
       </section>
 
