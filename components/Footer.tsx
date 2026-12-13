@@ -20,7 +20,7 @@ const Footer: React.FC = () => {
     { name: 'Start Free Trial', href: '/start-trial' },
     { name: 'Advantages', href: '/advantage' },
     { name: 'Solutions', href: '/solutions' },
-    { name: 'IoT & Connected Systems', href: '/iot' },
+    { name: 'Connected Solutions', href: '/connected-solutions' },
   ];
 
   const contactInfo = [

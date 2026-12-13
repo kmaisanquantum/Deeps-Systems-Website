@@ -250,7 +250,7 @@ const Navbar: React.FC = () => {
               onKeyDown={(e) => handleKeyDown(e, 'iot')}
               className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium transition-all duration-300 rounded-lg ${activeDropdown === 'iot' ? 'text-emerald-600' : 'text-gray-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-white'}`}
             >
-              Connected Systems <ChevronDown className={`w-4 h-4 transition-transform ${activeDropdown === 'iot' ? 'rotate-180' : ''}`} />
+              Connected Solutions <ChevronDown className={`w-4 h-4 transition-transform ${activeDropdown === 'iot' ? 'rotate-180' : ''}`} />
             </button>
             {activeDropdown === 'iot' && (
               <div
@@ -260,7 +260,7 @@ const Navbar: React.FC = () => {
               >
                 <div className="bg-white dark:bg-[#0d0d0d] rounded-2xl border border-gray-100 dark:border-white/10 shadow-2xl p-5 animate-in fade-in slide-in-from-top-2 duration-200">
                   <div className="mb-3 px-1">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400 dark:text-slate-500">Connected Systems</span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400 dark:text-slate-500">Connected Solutions</span>
                   </div>
                   <div className="grid grid-cols-1 gap-2">
                     {iotItems.map((item) => (
@@ -423,7 +423,7 @@ const Navbar: React.FC = () => {
               >
                 <div className="flex items-center gap-3">
                    <Radio className="w-5 h-5 text-emerald-600" />
-                   <span className="font-bold text-sm uppercase tracking-widest">Connected Systems</span>
+                   <span className="font-bold text-sm uppercase tracking-widest">Connected Solutions</span>
                 </div>
                 <ChevronDown className={`w-5 h-5 transition-transform ${mobileActiveSubmenu === 'iot' ? 'rotate-180' : ''}`} />
               </button>

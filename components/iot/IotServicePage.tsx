@@ -55,14 +55,14 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
       <Seo
         title={service.seoTitle}
         description={service.seoDescription}
-        canonicalUrl={`https://dspng.tech/iot/${service.slug}`}
+        canonicalUrl={`https://dspng.tech/connected-solutions/${service.slug}`}
         schema={{
           '@context': 'https://schema.org',
           '@type': 'Service',
           name: service.name,
           serviceType: service.category,
           description: service.seoDescription,
-          url: `https://dspng.tech/iot/${service.slug}`,
+          url: `https://dspng.tech/connected-solutions/${service.slug}`,
           provider: {
             '@type': 'Organization',
             name: 'Deeps Systems',
@@ -82,7 +82,7 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
           </li>
           <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
           <li>
-            <Link to="/iot" className="transition hover:text-emerald-600 dark:hover:text-emerald-300">IoT &amp; Connected Systems</Link>
+            <Link to="/connected-solutions" className="transition hover:text-emerald-600 dark:hover:text-emerald-300">Connected Solutions</Link>
           </li>
           <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
           <li aria-current="page" className="text-gray-900 dark:text-white">{service.name}</li>
@@ -115,14 +115,14 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
                 Discuss your requirements <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/iot"
+                to="/connected-solutions"
                 className="inline-flex items-center gap-2 rounded-full border border-gray-200 px-6 py-3.5 font-bold text-gray-700 transition hover:border-emerald-500/40 hover:bg-emerald-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/5"
               >
-                All IoT services <Layers className="h-4 w-4" />
+                Connected Solutions overview <Layers className="h-4 w-4" />
               </Link>
             </div>
             <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-slate-500">
-              Part of the Deeps Systems IoT &amp; Connected Systems division
+              Part of the Deeps Systems Connected Solutions division
             </p>
           </div>
 
@@ -389,10 +389,10 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
                 {cta.primaryLabel} <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/iot"
+                to="/connected-solutions"
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-bold text-white transition hover:bg-white/10"
               >
-                Explore the IoT division <Layers className="h-4 w-4" />
+                Explore Connected Solutions <Layers className="h-4 w-4" />
               </Link>
             </div>
           </div>
