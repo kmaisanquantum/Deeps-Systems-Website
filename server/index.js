@@ -49,9 +49,9 @@ const INDEXABLE_PATHS = new Set([
   '/', '/solutions', '/connected-solutions', '/advantage', '/contact',
   '/security-solutions', '/managed-it-support', '/digital-compliance', '/cloud-automation',
   '/ict-advisory', '/financial-institutions', '/energy-logistics', '/agribusiness',
-  '/connected-solutions/wasman', '/connected-solutions/deepsfleet', '/connected-solutions/deepsindustrial',
-  '/connected-solutions/deepsutilities', '/connected-solutions/deepsagri', '/connected-solutions/deepssense',
-  '/connected-solutions/deepsiot-cloud', '/connected-solutions/deepssecure-iot', '/connected-solutions/deepsmanage-iot',
+  '/connected-solutions/wasman', '/connected-solutions/fleet-asset-intelligence', '/connected-solutions/industrial-iot-automation',
+  '/connected-solutions/smart-utilities-infrastructure', '/connected-solutions/agricultural-iot-smart-farming', '/connected-solutions/sensors-telemetry-monitoring',
+  '/connected-solutions/iot-platform-device-management', '/connected-solutions/iot-cybersecurity-device-protection', '/connected-solutions/managed-iot-services',
   '/articles/introducing-unified-security-surveillance-platform',
 ]);
 
@@ -114,37 +114,37 @@ const PAGE_SEO = {
     description: 'Discover how WasMan aims to connect compatible security technologies into a unified monitoring environment for modern security operations in Papua New Guinea.',
     type: 'article',
   },
-  '/connected-solutions/deepsfleet': {
-    title: 'DeepsFleet | GPS Fleet Tracking & Asset Intelligence in PNG',
-    description: 'DeepsFleet delivers GPS vehicle tracking, real-time fleet monitoring, geofencing, fuel anomaly detection, driver behaviour insight and asset utilisation reporting for Papua New Guinea operators.',
+  '/connected-solutions/fleet-asset-intelligence': {
+    title: 'Fleet & Asset Intelligence | GPS Fleet Tracking in PNG',
+    description: 'Fleet & Asset Intelligence delivers GPS vehicle tracking, real-time fleet monitoring, geofencing, fuel anomaly detection, driver behaviour insight and asset utilisation reporting for Papua New Guinea operators.',
   },
-  '/connected-solutions/deepsindustrial': {
-    title: 'DeepsIndustrial | Industrial IoT & Condition Monitoring in PNG',
-    description: 'DeepsIndustrial connects industrial equipment for condition monitoring, vibration and temperature insight, predictive maintenance planning and operational analytics across Papua New Guinea sites.',
+  '/connected-solutions/industrial-iot-automation': {
+    title: 'Industrial IoT & Automation | Condition Monitoring in PNG',
+    description: 'Industrial IoT & Automation connects industrial equipment for condition monitoring, vibration and temperature insight, predictive maintenance planning and operational analytics across Papua New Guinea sites.',
   },
-  '/connected-solutions/deepsutilities': {
-    title: 'DeepsUtilities | Smart Water & Utility Monitoring in PNG',
-    description: 'DeepsUtilities delivers smart water monitoring, tank level and leak detection, pump automation, electricity and generator monitoring, and remote utility management for PNG infrastructure.',
+  '/connected-solutions/smart-utilities-infrastructure': {
+    title: 'Smart Utilities & Infrastructure | Utility Monitoring in PNG',
+    description: 'Smart Utilities & Infrastructure delivers smart water monitoring, tank level and leak detection, pump automation, electricity and generator monitoring, and remote utility management for PNG infrastructure.',
   },
-  '/connected-solutions/deepsagri': {
-    title: 'DeepsAgri | Agricultural IoT & Smart Farming in PNG',
-    description: 'DeepsAgri provides soil moisture and weather monitoring, smart irrigation, plantation and livestock visibility, and agricultural analytics for farms and estates across Papua New Guinea.',
+  '/connected-solutions/agricultural-iot-smart-farming': {
+    title: 'Agricultural IoT & Smart Farming in PNG',
+    description: 'Agricultural IoT & Smart Farming provides soil moisture and weather monitoring, smart irrigation, plantation and livestock visibility, and agricultural analytics for farms and estates across Papua New Guinea.',
   },
-  '/connected-solutions/deepssense': {
-    title: 'DeepsSense | Sensors, Telemetry & Environmental Monitoring PNG',
-    description: 'DeepsSense delivers environmental, air, water, soil, temperature, humidity, motion and proximity sensing with remote telemetry and automated alerts for PNG operations.',
+  '/connected-solutions/sensors-telemetry-monitoring': {
+    title: 'Sensors, Telemetry & Environmental Monitoring | PNG',
+    description: 'Sensors, Telemetry & Environmental Monitoring delivers environmental, air, water, soil, temperature, humidity, motion and proximity sensing with remote telemetry and automated alerts for PNG operations.',
   },
-  '/connected-solutions/deepsiot-cloud': {
-    title: 'DeepsIoT Cloud | IoT Device Management Platform in PNG',
-    description: 'DeepsIoT Cloud centralises IoT device management, provisioning, telemetry processing, dashboards, historical reporting, APIs and workflow automation for PNG organisations.',
+  '/connected-solutions/iot-platform-device-management': {
+    title: 'IoT Platform & Device Management | PNG',
+    description: 'IoT Platform & Device Management centralises IoT device management, provisioning, telemetry processing, dashboards, historical reporting, APIs and workflow automation for PNG organisations.',
   },
-  '/connected-solutions/deepssecure-iot': {
-    title: 'DeepsSecure IoT | IoT Cybersecurity & Device Protection PNG',
-    description: 'DeepsSecure IoT provides device authentication, identity management, encryption, access control, network segmentation, vulnerability management and security monitoring for IoT deployments in PNG.',
+  '/connected-solutions/iot-cybersecurity-device-protection': {
+    title: 'IoT Cybersecurity & Device Protection | PNG',
+    description: 'IoT Cybersecurity & Device Protection provides device authentication, identity management, encryption, access control, network segmentation, vulnerability management and security monitoring for IoT deployments in PNG.',
   },
-  '/connected-solutions/deepsmanage-iot': {
-    title: 'DeepsManage IoT | Managed IoT Services in PNG',
-    description: 'DeepsManage IoT provides managed IoT services including consultation, architecture, installation, gateway and sensor deployment, remote monitoring, maintenance, support and upgrades across PNG.',
+  '/connected-solutions/managed-iot-services': {
+    title: 'Managed IoT Services | PNG',
+    description: 'Managed IoT Services covers consultation, architecture, installation, gateway and sensor deployment, remote monitoring, maintenance, support and upgrades across PNG.',
   },
 };
 
@@ -951,6 +951,14 @@ app.get('/iot', (req, res) => res.redirect(301, '/connected-solutions'));
 // Preserve inbound links to the former 360 product URLs
 const legacySolutionRedirects = {
   '/connected-solutions/deepscommand': '/connected-solutions/wasman',
+  '/connected-solutions/deepsfleet': '/connected-solutions/fleet-asset-intelligence',
+  '/connected-solutions/deepsindustrial': '/connected-solutions/industrial-iot-automation',
+  '/connected-solutions/deepsutilities': '/connected-solutions/smart-utilities-infrastructure',
+  '/connected-solutions/deepsagri': '/connected-solutions/agricultural-iot-smart-farming',
+  '/connected-solutions/deepssense': '/connected-solutions/sensors-telemetry-monitoring',
+  '/connected-solutions/deepsiot-cloud': '/connected-solutions/iot-platform-device-management',
+  '/connected-solutions/deepssecure-iot': '/connected-solutions/iot-cybersecurity-device-protection',
+  '/connected-solutions/deepsmanage-iot': '/connected-solutions/managed-iot-services',
   '/deepsguard': '/security-solutions',
   '/deepsguard/demo': '/security-solutions',
   '/deepsguard360': '/security-solutions',

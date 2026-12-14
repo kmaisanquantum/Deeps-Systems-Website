@@ -90,7 +90,7 @@ const IotLandingPage: React.FC = () => (
               href="#iot-services"
               className="inline-flex items-center gap-2 rounded-full border border-gray-200 px-6 py-3.5 font-bold text-gray-700 transition hover:border-emerald-500/40 hover:bg-emerald-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/5"
             >
-              Explore all ten services <Layers className="h-4 w-4" />
+              Explore all {iotServices.length} services <Layers className="h-4 w-4" />
             </a>
           </div>
           <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-slate-500">
@@ -185,7 +185,7 @@ const IotLandingPage: React.FC = () => (
     <section id="iot-services" className="scroll-mt-24 bg-gray-50 px-5 py-16 dark:bg-white/[0.02] md:px-6 md:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-emerald-600 dark:text-emerald-300">Ten service categories</p>
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-emerald-600 dark:text-emerald-300">{iotServices.length} service categories</p>
           <h2 className="mb-4 font-montserrat text-3xl font-bold text-gray-900 dark:text-white md:text-5xl">A portfolio that scales from one site to a national estate</h2>
           <p className="leading-relaxed text-gray-600 dark:text-slate-400">
             Each category has its own scope, delivery approach and business outcomes. Start with the problem closest to your operation, then connect the rest as the estate grows.
@@ -310,9 +310,9 @@ const IotLandingPage: React.FC = () => (
         <div className="mt-8 flex flex-wrap items-center gap-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-5">
           <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-300" />
           <p className="flex-1 text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-            Not sure where to start? The DeepsManage IoT service can assess your sites and recommend a first deployment with a clear scope.
+            Not sure where to start? The Managed IoT Services offering can assess your sites and recommend a first deployment with a clear scope.
           </p>
-          <Link to="/connected-solutions/deepsmanage-iot" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
+          <Link to="/connected-solutions/managed-iot-services" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
             Explore managed connected solutions <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
