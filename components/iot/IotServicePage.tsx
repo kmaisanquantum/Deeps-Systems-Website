@@ -100,7 +100,7 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
               <Icon className="h-4 w-4" />
               {service.category}
             </div>
-            <h1 className="mb-4 font-montserrat text-4xl font-extrabold leading-tight text-gray-900 dark:text-white md:text-6xl">
+            <h1 className={`mb-4 font-montserrat font-extrabold leading-tight text-gray-900 dark:text-white ${service.name.length > 28 ? 'text-3xl md:text-5xl' : 'text-4xl md:text-6xl'}`}>
               {service.name}
               <span className={`mt-3 block text-2xl font-bold leading-snug md:text-3xl ${style.text}`}>
                 {service.tagline}
