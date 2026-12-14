@@ -12,6 +12,7 @@ import {
 import Seo from '../Seo';
 import { iotAccentStyles, iotServices, type IotService, type IotTechnologyStatus } from './iotData';
 import WasManBrochure from './WasManBrochure';
+import WasManProductKnowledge from './WasManProductKnowledge';
 
 const techStatusStyles: Record<IotTechnologyStatus, { label: string; className: string; dot: string }> = {
   scoped: {
@@ -155,6 +156,7 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
       </section>
 
       {service.slug === 'wasman' && <WasManBrochure />}
+      {service.slug === 'wasman' && <WasManProductKnowledge />}
 
       {/* 3. Introduction */}
       <section className="px-5 py-16 md:px-6 md:py-24">

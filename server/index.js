@@ -52,6 +52,7 @@ const INDEXABLE_PATHS = new Set([
   '/connected-solutions/wasman', '/connected-solutions/deepsfleet', '/connected-solutions/deepsindustrial',
   '/connected-solutions/deepsutilities', '/connected-solutions/deepsagri', '/connected-solutions/deepssense',
   '/connected-solutions/deepsiot-cloud', '/connected-solutions/deepssecure-iot', '/connected-solutions/deepsmanage-iot',
+  '/articles/introducing-unified-security-surveillance-platform',
 ]);
 
 // Mirrors each page's <Seo> metadata so no-JS crawlers see the same title and description.
@@ -108,6 +109,11 @@ const PAGE_SEO = {
     title: 'WasMan | Unified Security & Surveillance Platform PNG',
     description: 'WasMan is a unified security and surveillance platform for Papua New Guinea, integrating GPS fleet tracking, maritime and coastal monitoring, CCTV, sensors, drones and incident response in one centralised dashboard.',
   },
+  '/articles/introducing-unified-security-surveillance-platform': {
+    title: 'Introducing a Unified Security & Surveillance Platform | WasMan',
+    description: 'Discover how WasMan aims to connect compatible security technologies into a unified monitoring environment for modern security operations in Papua New Guinea.',
+    type: 'article',
+  },
   '/connected-solutions/deepsfleet': {
     title: 'DeepsFleet | GPS Fleet Tracking & Asset Intelligence in PNG',
     description: 'DeepsFleet delivers GPS vehicle tracking, real-time fleet monitoring, geofencing, fuel anomaly detection, driver behaviour insight and asset utilisation reporting for Papua New Guinea operators.',
@@ -149,11 +155,13 @@ function resolvePageSeo(req) {
   let title = DEFAULT_SEO_TITLE;
   let description = DEFAULT_SEO_DESCRIPTION;
   let robots = INDEXABLE_PATHS.has(pathname) ? 'index, follow' : 'noindex, nofollow';
+  let type = 'website';
   let canonicalPath = pathname;
   const pageMeta = PAGE_SEO[pathname];
   if (pageMeta) {
     title = pageMeta.title;
     description = pageMeta.description;
+    type = pageMeta.type || 'website';
   }
 
   if (isDemo) {
@@ -168,6 +176,7 @@ function resolvePageSeo(req) {
     title,
     description,
     robots,
+    type,
     canonicalUrl: `${SITE_URL}${canonicalPath === '/' ? '/' : canonicalPath}`,
   };
 }
@@ -188,6 +197,7 @@ function injectPageSeo(html, req) {
     `<title data-static-seo>${escapeHtml(seo.title)}</title>`
   );
   output = replaceStaticMeta(output, 'property', 'og:url', seo.canonicalUrl);
+  output = replaceStaticMeta(output, 'property', 'og:type', seo.type);
   output = replaceStaticMeta(output, 'property', 'og:title', seo.title);
   output = replaceStaticMeta(output, 'property', 'og:description', seo.description);
   output = replaceStaticMeta(output, 'property', 'twitter:url', seo.canonicalUrl);
