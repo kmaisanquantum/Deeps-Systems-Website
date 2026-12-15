@@ -46,12 +46,10 @@ const DEFAULT_SEO_TITLE = 'Deeps Systems | Digital Transformation & Optimization
 const DEFAULT_SEO_DESCRIPTION = 'Deeps Systems: Born-in-the-Cloud (BITC) optimization for PNG SMEs, finance, and logistics. High-performance digital outcomes.';
 // Public routes that should be indexed; everything else is private or unknown.
 const INDEXABLE_PATHS = new Set([
-  '/', '/solutions', '/connected-solutions', '/advantage', '/contact',
+  '/', '/solutions', '/advantage', '/contact',
   '/security-solutions', '/managed-it-support', '/digital-compliance', '/cloud-automation',
   '/ict-advisory', '/financial-institutions', '/energy-logistics', '/agribusiness',
-  '/connected-solutions/wasman', '/connected-solutions/fleet-asset-intelligence', '/connected-solutions/industrial-iot-automation',
-  '/connected-solutions/smart-utilities-infrastructure', '/connected-solutions/agricultural-iot-smart-farming', '/connected-solutions/sensors-telemetry-monitoring',
-  '/connected-solutions/iot-platform-device-management', '/connected-solutions/iot-cybersecurity-device-protection', '/connected-solutions/managed-iot-services',
+  '/connected-solutions/wasman',
   '/articles/introducing-unified-security-surveillance-platform',
 ]);
 
@@ -60,10 +58,6 @@ const PAGE_SEO = {
   '/solutions': {
     title: 'High-Performance Outcome Solutions | Deeps Systems',
     description: 'Deeps Systems delivers high-performance digital transformation, data analytics, and cloud optimization outcomes for PNG SMEs, finance, and logistics.',
-  },
-  '/connected-solutions': {
-    title: 'Connected Solutions | Deeps Systems PNG',
-    description: 'Deeps Systems Connected Solutions connects physical assets to operational intelligence through connectivity, fleet and asset tracking, industrial monitoring, smart utilities, agricultural technology, sensors, device management, security and managed services.',
   },
   '/advantage': {
     title: 'Born-in-the-Cloud (BITC) Advantages | Deeps Systems',
@@ -113,38 +107,6 @@ const PAGE_SEO = {
     title: 'Introducing a Unified Security & Surveillance Platform | WasMan',
     description: 'Discover how WasMan aims to connect compatible security technologies into a unified monitoring environment for modern security operations in Papua New Guinea.',
     type: 'article',
-  },
-  '/connected-solutions/fleet-asset-intelligence': {
-    title: 'Fleet & Asset Intelligence | GPS Fleet Tracking in PNG',
-    description: 'Fleet & Asset Intelligence delivers GPS vehicle tracking, real-time fleet monitoring, geofencing, fuel anomaly detection, driver behaviour insight and asset utilisation reporting for Papua New Guinea operators.',
-  },
-  '/connected-solutions/industrial-iot-automation': {
-    title: 'Industrial IoT & Automation | Condition Monitoring in PNG',
-    description: 'Industrial IoT & Automation connects industrial equipment for condition monitoring, vibration and temperature insight, predictive maintenance planning and operational analytics across Papua New Guinea sites.',
-  },
-  '/connected-solutions/smart-utilities-infrastructure': {
-    title: 'Smart Utilities & Infrastructure | Utility Monitoring in PNG',
-    description: 'Smart Utilities & Infrastructure delivers smart water monitoring, tank level and leak detection, pump automation, electricity and generator monitoring, and remote utility management for PNG infrastructure.',
-  },
-  '/connected-solutions/agricultural-iot-smart-farming': {
-    title: 'Agricultural IoT & Smart Farming in PNG',
-    description: 'Agricultural IoT & Smart Farming provides soil moisture and weather monitoring, smart irrigation, plantation and livestock visibility, and agricultural analytics for farms and estates across Papua New Guinea.',
-  },
-  '/connected-solutions/sensors-telemetry-monitoring': {
-    title: 'Sensors, Telemetry & Environmental Monitoring | PNG',
-    description: 'Sensors, Telemetry & Environmental Monitoring delivers environmental, air, water, soil, temperature, humidity, motion and proximity sensing with remote telemetry and automated alerts for PNG operations.',
-  },
-  '/connected-solutions/iot-platform-device-management': {
-    title: 'IoT Platform & Device Management | PNG',
-    description: 'IoT Platform & Device Management centralises IoT device management, provisioning, telemetry processing, dashboards, historical reporting, APIs and workflow automation for PNG organisations.',
-  },
-  '/connected-solutions/iot-cybersecurity-device-protection': {
-    title: 'IoT Cybersecurity & Device Protection | PNG',
-    description: 'IoT Cybersecurity & Device Protection provides device authentication, identity management, encryption, access control, network segmentation, vulnerability management and security monitoring for IoT deployments in PNG.',
-  },
-  '/connected-solutions/managed-iot-services': {
-    title: 'Managed IoT Services | PNG',
-    description: 'Managed IoT Services covers consultation, architecture, installation, gateway and sensor deployment, remote monitoring, maintenance, support and upgrades across PNG.',
   },
 };
 
@@ -945,20 +907,29 @@ app.use((req, res, next) => {
 // Preserve inbound links to the former IoT URLs
 app.get('/iot/deepsconnect', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
 app.get('/iot/deepscommand', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
-app.get('/iot/:slug', (req, res) => res.redirect(301, `/connected-solutions/${req.params.slug}`));
-app.get('/iot', (req, res) => res.redirect(301, '/connected-solutions'));
+app.get('/iot/:slug', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
+app.get('/iot', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
 
 // Preserve inbound links to the former 360 product URLs
 const legacySolutionRedirects = {
+  '/connected-solutions': '/connected-solutions/wasman',
   '/connected-solutions/deepscommand': '/connected-solutions/wasman',
-  '/connected-solutions/deepsfleet': '/connected-solutions/fleet-asset-intelligence',
-  '/connected-solutions/deepsindustrial': '/connected-solutions/industrial-iot-automation',
-  '/connected-solutions/deepsutilities': '/connected-solutions/smart-utilities-infrastructure',
-  '/connected-solutions/deepsagri': '/connected-solutions/agricultural-iot-smart-farming',
-  '/connected-solutions/deepssense': '/connected-solutions/sensors-telemetry-monitoring',
-  '/connected-solutions/deepsiot-cloud': '/connected-solutions/iot-platform-device-management',
-  '/connected-solutions/deepssecure-iot': '/connected-solutions/iot-cybersecurity-device-protection',
-  '/connected-solutions/deepsmanage-iot': '/connected-solutions/managed-iot-services',
+  '/connected-solutions/deepsfleet': '/connected-solutions/wasman',
+  '/connected-solutions/deepsindustrial': '/connected-solutions/wasman',
+  '/connected-solutions/deepsutilities': '/connected-solutions/wasman',
+  '/connected-solutions/deepsagri': '/connected-solutions/wasman',
+  '/connected-solutions/deepssense': '/connected-solutions/wasman',
+  '/connected-solutions/deepsiot-cloud': '/connected-solutions/wasman',
+  '/connected-solutions/deepssecure-iot': '/connected-solutions/wasman',
+  '/connected-solutions/deepsmanage-iot': '/connected-solutions/wasman',
+  '/connected-solutions/fleet-asset-intelligence': '/connected-solutions/wasman',
+  '/connected-solutions/industrial-iot-automation': '/connected-solutions/wasman',
+  '/connected-solutions/smart-utilities-infrastructure': '/connected-solutions/wasman',
+  '/connected-solutions/agricultural-iot-smart-farming': '/connected-solutions/wasman',
+  '/connected-solutions/sensors-telemetry-monitoring': '/connected-solutions/wasman',
+  '/connected-solutions/iot-platform-device-management': '/connected-solutions/wasman',
+  '/connected-solutions/iot-cybersecurity-device-protection': '/connected-solutions/wasman',
+  '/connected-solutions/managed-iot-services': '/connected-solutions/wasman',
   '/deepsguard': '/security-solutions',
   '/deepsguard/demo': '/security-solutions',
   '/deepsguard360': '/security-solutions',

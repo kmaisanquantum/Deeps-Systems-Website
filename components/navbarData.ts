@@ -23,15 +23,13 @@ export const servicesItems = sectors.map((sector) => ({
   desc: sector.tagline,
 }));
 
-// Only WasMan is exposed in the navigation; the wider IoT portfolio is intentionally kept off the menu.
-export const iotItems = iotNavItems
-  .filter(({ href }) => href === '/connected-solutions/wasman')
-  .map(({ name, href, desc, icon }) => ({
-    name,
-    href,
-    desc,
-    icon: React.createElement(icon, { className: 'w-5 h-5' }),
-  }));
+// WasMan is the only Connected Solutions item.
+export const iotItems = iotNavItems.map(({ name, href, desc, icon }) => ({
+  name,
+  href,
+  desc,
+  icon: React.createElement(icon, { className: 'w-5 h-5' }),
+}));
 
 export const advantageItems = [
   { name: 'Infrastructure', icon: React.createElement(Cloud, { className: "w-5 h-5" }), href: '/advantage#adv-infra', desc: 'Zero legacy physical burden.' },

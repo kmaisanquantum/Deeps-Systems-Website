@@ -64,7 +64,7 @@ const ArticleLayout: React.FC<ArticleLayoutProps> = ({
               </li>
               <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
               <li>
-                <Link to="/connected-solutions" className="transition hover:text-[#1e6bb8]">Connected Solutions</Link>
+                <span>Connected Solutions</span>
               </li>
               <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
               <li>

@@ -7,7 +7,6 @@ import ScrollToTop from './components/ScrollToTop';
 import DemoSeo from './components/DemoSeo';
 import Home from './pages/Home';
 import SolutionsPage from './pages/SolutionsPage';
-import IotLandingPage from './pages/IotLandingPage';
 import IotServiceDetailPage from './pages/IotServiceDetailPage';
 import IntroducingUnifiedSecurityPage from './pages/articles/IntroducingUnifiedSecurityPage';
 import SolutionSectorPage from './pages/SolutionSectorPage';
@@ -17,28 +16,14 @@ import ContactPage from './pages/ContactPage';
 import NotFound from './pages/NotFound';
 import { HelmetProvider } from 'react-helmet-async';
 
-const legacyConnectedSolutionSlugs: Record<string, string> = {
-  deepsfleet: 'fleet-asset-intelligence',
-  deepsindustrial: 'industrial-iot-automation',
-  deepsutilities: 'smart-utilities-infrastructure',
-  deepsagri: 'agricultural-iot-smart-farming',
-  deepssense: 'sensors-telemetry-monitoring',
-  'deepsiot-cloud': 'iot-platform-device-management',
-  'deepssecure-iot': 'iot-cybersecurity-device-protection',
-  'deepsmanage-iot': 'managed-iot-services',
-};
-
-const LegacyIotServiceRedirect: React.FC = () => {
-  const { slug } = useParams<{ slug: string }>();
-  const targetSlug = slug ? legacyConnectedSolutionSlugs[slug] ?? slug : '';
-  return <Navigate to={targetSlug ? `/connected-solutions/${targetSlug}` : '/connected-solutions'} replace />;
-};
+const LegacyIotServiceRedirect: React.FC = () => (
+  <Navigate to="/connected-solutions/wasman" replace />
+);
 
 const ConnectedSolutionRoute: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const targetSlug = slug ? legacyConnectedSolutionSlugs[slug] : undefined;
-  if (targetSlug) {
-    return <Navigate to={`/connected-solutions/${targetSlug}`} replace />;
+  if (slug && slug !== 'wasman') {
+    return <Navigate to="/connected-solutions/wasman" replace />;
   }
   return <IotServiceDetailPage />;
 };
@@ -60,12 +45,12 @@ const App: React.FC = () => {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/solutions" element={<SolutionsPage />} />
-              <Route path="/connected-solutions" element={<IotLandingPage />} />
+              <Route path="/connected-solutions" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/connected-solutions/deepscommand" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/connected-solutions/:slug" element={<ConnectedSolutionRoute />} />
               <Route path="/articles/introducing-unified-security-surveillance-platform" element={<IntroducingUnifiedSecurityPage />} />
               <Route path="/articles" element={<Navigate to="/connected-solutions/wasman" replace />} />
-              <Route path="/iot" element={<Navigate to="/connected-solutions" replace />} />
+              <Route path="/iot" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot/deepsconnect" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot/deepscommand" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot/:slug" element={<LegacyIotServiceRedirect />} />
