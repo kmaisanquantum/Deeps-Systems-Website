@@ -40,12 +40,6 @@ export interface IotTechnology {
   status: IotTechnologyStatus;
 }
 
-export interface IotRelated {
-  name: string;
-  href: string;
-  description: string;
-}
-
 export interface IotService {
   slug: string;
   number: string;
@@ -60,7 +54,6 @@ export interface IotService {
   industries: string[];
   howItWorks: IotListItem[];
   benefits: IotListItem[];
-  related: IotRelated[];
   icon: LucideIcon;
   accent: IotAccent;
   heroStats: { value: string; label: string }[];
@@ -233,9 +226,6 @@ export const iotServices: IotService[] = [
       { title: 'Better coordination of personnel', description: 'Response teams, supervisors and control room staff work from the same information.' },
       { title: 'Centralised incident records', description: 'A single history of incidents, actions and reports supports investigations and client reporting.' },
       { title: 'Scalable architecture', description: 'The platform grows from one site or fleet to a national security operation.' },
-    ],
-    related: [
-      { name: 'Security Solutions', href: '/security-solutions', description: 'Integrated security operations for guards, patrols, incidents and clients.' },
     ],
     icon: Shield,
     accent: 'blue',
