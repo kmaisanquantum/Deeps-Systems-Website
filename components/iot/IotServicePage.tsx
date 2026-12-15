@@ -119,6 +119,26 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
             <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-slate-500">
               Part of the Deeps Systems Connected Solutions division
             </p>
+            {service.slug === 'wasman' && (
+              <nav aria-label="WasMan page sections" className="mt-6 flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 dark:text-slate-500">Jump to</span>
+                <a href="#wasman-brochure" className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-emerald-500/40 dark:hover:text-emerald-300">
+                  Brochure
+                </a>
+                <a href="#wasman-product-knowledge" className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-emerald-500/40 dark:hover:text-emerald-300">
+                  Product knowledge
+                </a>
+                <a href="#solution-capabilities" className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-emerald-500/40 dark:hover:text-emerald-300">
+                  Capabilities
+                </a>
+                <a href="#solution-industries" className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-emerald-500/40 dark:hover:text-emerald-300">
+                  Industries
+                </a>
+                <Link to="/contact" className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-emerald-500/40 dark:hover:text-emerald-300">
+                  Contact
+                </Link>
+              </nav>
+            )}
           </div>
 
           {service.slug !== 'wasman' && (
@@ -204,7 +224,7 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
       </section>
 
       {/* 5. Core capabilities and features */}
-      <section className="px-5 py-16 md:px-6 md:py-24">
+      <section id="solution-capabilities" className="scroll-mt-28 px-5 py-16 md:px-6 md:py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Core capabilities and features"
@@ -270,7 +290,7 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
       </section>
 
       {/* 7. Industry applications */}
-      <section className="px-5 py-16 md:px-6 md:py-24">
+      <section id="solution-industries" className="scroll-mt-28 px-5 py-16 md:px-6 md:py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Industry applications"

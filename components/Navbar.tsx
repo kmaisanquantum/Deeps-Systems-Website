@@ -6,12 +6,12 @@ import {
   ChevronDown,
   Rocket,
   Cloud,
-  Radio,
+  Shield,
   Sun,
   Moon,
   ArrowRight
 } from 'lucide-react';
-import { servicesItems, advantageItems, iotItems } from './navbarData';
+import { servicesItems, advantageItems } from './navbarData';
 
 export const NAVBAR_HEIGHT_MOBILE_CLASS = 'pt-[64px]';
 
@@ -22,6 +22,10 @@ const Navbar: React.FC = () => {
   const [mobileActiveSubmenu, setMobileActiveSubmenu] = useState<string | null>(null);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const location = useLocation();
+  const isWasManSection =
+    location.pathname === '/connected-solutions/wasman' ||
+    location.pathname.startsWith('/connected-solutions/wasman/') ||
+    location.pathname.startsWith('/articles/');
   const leaveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
@@ -106,6 +110,17 @@ const Navbar: React.FC = () => {
     }
     setIsMobileMenuOpen(false);
     setActiveDropdown(null);
+  };
+
+  const handleWasManNav = (e: React.MouseEvent) => {
+    if (location.pathname === '/connected-solutions/wasman') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setIsMobileMenuOpen(false);
+      setActiveDropdown(null);
+      return;
+    }
+    handleLinkClick(e, '/connected-solutions/wasman');
   };
 
   const toggleMobileSubmenu = (menu: string) => {
@@ -232,60 +247,14 @@ const Navbar: React.FC = () => {
             )}
           </div>
 
-          <div
-            className="relative group"
-            onPointerEnter={(e) => { if (e.pointerType === 'mouse') handleMouseEnter('iot'); }}
-            onPointerLeave={(e) => { if (e.pointerType === 'mouse') handleMouseLeave(); }}
+          <Link
+            to="/connected-solutions/wasman"
+            aria-current={isWasManSection ? 'page' : undefined}
+            onClick={handleWasManNav}
+            className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-300 ${isWasManSection ? 'text-emerald-600' : 'text-gray-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-white'}`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                // Mouse users get the menu from hover; touch and assistive clicks toggle it.
-                if ((e.nativeEvent as PointerEvent).pointerType === 'mouse') return;
-                setActiveDropdown(activeDropdown === 'iot' ? null : 'iot');
-              }}
-              aria-expanded={activeDropdown === 'iot'}
-              aria-haspopup="true"
-              aria-controls="iot-desktop-menu"
-              onKeyDown={(e) => handleKeyDown(e, 'iot')}
-              className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium transition-all duration-300 rounded-lg ${activeDropdown === 'iot' ? 'text-emerald-600' : 'text-gray-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-white'}`}
-            >
-              Connected Solutions <ChevronDown className={`w-4 h-4 transition-transform ${activeDropdown === 'iot' ? 'rotate-180' : ''}`} />
-            </button>
-            {activeDropdown === 'iot' && (
-              <div
-                id="iot-desktop-menu"
-                className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[360px] max-w-[calc(100vw-2rem)] z-50"
-                role="menu"
-              >
-                <div className="bg-white dark:bg-[#0d0d0d] rounded-2xl border border-gray-100 dark:border-white/10 shadow-2xl p-5 animate-in fade-in slide-in-from-top-2 duration-200">
-                  <div className="mb-3 px-1">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400 dark:text-slate-500">Connected Solutions</span>
-                  </div>
-                  <div className="grid grid-cols-1 gap-2">
-                    {iotItems.map((item) => (
-                      <Link
-                        key={item.name}
-                        to={item.href}
-                        aria-current={location.pathname === item.href ? 'page' : undefined}
-                        onClick={(e) => handleLinkClick(e, item.href)}
-                        className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-white/5 border border-transparent transition-all group/item"
-                        role="menuitem"
-                      >
-                        <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 group-hover/item:scale-110 transition-all">
-                          {item.icon}
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-xs font-bold text-gray-900 dark:text-white group-hover/item:text-emerald-600 transition-colors">{item.name}</div>
-                          <div className="text-[11px] text-gray-600 dark:text-slate-400 leading-tight">{item.desc}</div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
+            <Shield className="h-4 w-4" /> WasMan
+          </Link>
 
           <div className="ml-1 pl-2 lg:ml-2 lg:pl-4 border-l border-gray-100 dark:border-white/10 flex items-center gap-2 lg:gap-4">
             {/* Desktop Theme Toggle */}
@@ -414,39 +383,25 @@ const Navbar: React.FC = () => {
               )}
             </div>
 
-            <div className="space-y-2">
-              <button
-                onClick={() => toggleMobileSubmenu('iot')}
-                aria-expanded={mobileActiveSubmenu === 'iot'}
-                aria-controls="iot-mobile-menu"
-                className="w-full flex items-center justify-between p-4 bg-gray-50 dark:bg-white/5 rounded-2xl text-gray-900 dark:text-white border border-gray-100 dark:border-white/10"
-              >
-                <div className="flex items-center gap-3">
-                   <Radio className="w-5 h-5 text-emerald-600" />
-                   <span className="font-bold text-sm uppercase tracking-widest">Connected Solutions</span>
-                </div>
-                <ChevronDown className={`w-5 h-5 transition-transform ${mobileActiveSubmenu === 'iot' ? 'rotate-180' : ''}`} />
-              </button>
-
-              {mobileActiveSubmenu === 'iot' && (
-                <div id="iot-mobile-menu" className="grid grid-cols-1 gap-2 pt-2 px-1">
-                  {iotItems.map(item => (
-                    <Link
-                      key={item.name}
-                      to={item.href} aria-current={location.pathname === item.href ? "page" : undefined}
-                      onClick={(e) => handleLinkClick(e, item.href)}
-                      className="flex items-center gap-4 p-4 bg-white dark:bg-white/5 rounded-xl text-gray-900 dark:text-white border border-gray-100 dark:border-white/10"
-                    >
-                      <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600">{item.icon}</div>
-                      <div className="flex flex-col">
-                        <span className="font-bold text-sm">{item.name}</span>
-                        <span className="text-xs text-gray-600 dark:text-slate-400">{item.desc}</span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
+            <Link
+              to="/connected-solutions/wasman"
+              aria-current={isWasManSection ? 'page' : undefined}
+              onClick={handleWasManNav}
+              className={`flex items-center gap-4 rounded-2xl border p-4 transition-colors ${
+                isWasManSection
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200'
+                  : 'border-gray-100 bg-gray-50 text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white'
+              }`}
+            >
+              <div className="rounded-lg bg-emerald-500/10 p-2 text-emerald-600">
+                <Shield className="h-5 w-5" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-sm font-bold uppercase tracking-widest">WasMan</span>
+                <span className="text-xs text-gray-600 dark:text-slate-400">Unified Security &amp; Surveillance Platform</span>
+              </div>
+              <ArrowRight className="ml-auto h-4 w-4 shrink-0" />
+            </Link>
 
             <div className="pt-8">
               <Link

@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, Video } from 'lucide-react';
 import WasManMark from './WasManMark';
 
 const WasManProductKnowledge: React.FC = () => (
-  <section id="wasman-product-knowledge" className="bg-gray-50 px-5 py-16 dark:bg-white/[0.02] md:px-6 md:py-24">
+  <section id="wasman-product-knowledge" className="scroll-mt-28 bg-gray-50 px-5 py-16 dark:bg-white/[0.02] md:px-6 md:py-24">
     <div className="mx-auto max-w-7xl">
       <div className="mb-10 max-w-3xl">
         <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-[#1e6bb8]">

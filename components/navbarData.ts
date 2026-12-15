@@ -13,7 +13,6 @@ import {
   Wallet,
   Monitor
 } from 'lucide-react';
-import { iotNavItems } from './iot/iotData';
 import { sectors } from './solutions/sectorData';
 
 export const servicesItems = sectors.map((sector) => ({
@@ -21,14 +20,6 @@ export const servicesItems = sectors.map((sector) => ({
   icon: React.createElement(sector.icon, { className: 'w-5 h-5' }),
   href: `/${sector.slug}`,
   desc: sector.tagline,
-}));
-
-// WasMan is the only Connected Solutions item.
-export const iotItems = iotNavItems.map(({ name, href, desc, icon }) => ({
-  name,
-  href,
-  desc,
-  icon: React.createElement(icon, { className: 'w-5 h-5' }),
 }));
 
 export const advantageItems = [
