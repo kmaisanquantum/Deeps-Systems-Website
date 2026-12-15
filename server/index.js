@@ -51,6 +51,7 @@ const INDEXABLE_PATHS = new Set([
   '/ict-advisory', '/financial-institutions', '/energy-logistics', '/agribusiness',
   '/connected-solutions/wasman',
   '/articles/introducing-unified-security-surveillance-platform',
+  '/articles/the-problem-of-fragmented-security-systems',
 ]);
 
 // Mirrors each page's <Seo> metadata so no-JS crawlers see the same title and description.
@@ -106,6 +107,11 @@ const PAGE_SEO = {
   '/articles/introducing-unified-security-surveillance-platform': {
     title: 'Introducing a Unified Security & Surveillance Platform | WasMan',
     description: 'Discover how WasMan aims to connect compatible security technologies into a unified monitoring environment for modern security operations in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/the-problem-of-fragmented-security-systems': {
+    title: 'The Problem of Fragmented Security Systems | WasMan',
+    description: 'Discover how fragmented GPS, CCTV, alarms and access control systems can affect security operations, and why technology integration matters in Papua New Guinea.',
     type: 'article',
   },
 };

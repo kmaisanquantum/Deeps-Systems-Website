@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Clock, Video } from 'lucide-react';
+import { ArrowRight, BookOpen, Video } from 'lucide-react';
 import WasManMark from './WasManMark';
 
 const WasManProductKnowledge: React.FC = () => (
@@ -41,23 +41,26 @@ const WasManProductKnowledge: React.FC = () => (
           </span>
         </Link>
 
-        <div className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 dark:border-white/10 dark:bg-[#0a0a0a]">
+        <Link
+          to="/articles/the-problem-of-fragmented-security-systems"
+          className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition hover:-translate-y-1 hover:border-[#1e6bb8]/40 hover:shadow-xl dark:border-white/10 dark:bg-[#0a0a0a]"
+        >
           <div className="mb-3 flex items-center justify-between gap-3">
-            <span className="rounded-full bg-amber-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-amber-700 dark:text-amber-300">
-              Upcoming · Topic 02
+            <span className="rounded-full bg-[#1e6bb8]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#1e6bb8] dark:text-sky-300">
+              Part 1 · Topic 02
             </span>
-            <Clock className="h-4 w-4 text-amber-500" />
+            <BookOpen className="h-4 w-4 text-[#1e6bb8]" />
           </div>
-          <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 dark:text-white">
+          <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-[#1e6bb8] dark:text-white dark:group-hover:text-sky-300">
             The Problem of Fragmented Security Systems
           </h3>
           <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
             A closer look at the operational cost of disconnected security systems, and how to assess where integration could help.
           </p>
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-slate-500">
-            Coming soon <Clock className="h-4 w-4" />
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e6bb8] dark:text-sky-300">
+            Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </span>
-        </div>
+        </Link>
       </div>
 
       <p className="mt-5 flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-slate-500">
