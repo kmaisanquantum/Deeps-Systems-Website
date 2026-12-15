@@ -9,6 +9,7 @@ import Home from './pages/Home';
 import SolutionsPage from './pages/SolutionsPage';
 import IotServiceDetailPage from './pages/IotServiceDetailPage';
 import IntroducingUnifiedSecurityPage from './pages/articles/IntroducingUnifiedSecurityPage';
+import FragmentedSecuritySystemsPage from './pages/articles/FragmentedSecuritySystemsPage';
 import SolutionSectorPage from './pages/SolutionSectorPage';
 import { sectorBySlug } from './components/solutions/sectorData';
 import AdvantagePage from './pages/AdvantagePage';
@@ -47,6 +48,7 @@ const App: React.FC = () => {
               <Route path="/connected-solutions/deepscommand" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/connected-solutions/:slug" element={<ConnectedSolutionRoute />} />
               <Route path="/articles/introducing-unified-security-surveillance-platform" element={<IntroducingUnifiedSecurityPage />} />
+              <Route path="/articles/the-problem-of-fragmented-security-systems" element={<FragmentedSecuritySystemsPage />} />
               <Route path="/articles" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot/deepsconnect" element={<Navigate to="/connected-solutions/wasman" replace />} />
