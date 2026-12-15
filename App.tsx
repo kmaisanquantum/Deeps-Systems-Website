@@ -16,14 +16,12 @@ import ContactPage from './pages/ContactPage';
 import NotFound from './pages/NotFound';
 import { HelmetProvider } from 'react-helmet-async';
 
-const LegacyIotServiceRedirect: React.FC = () => (
-  <Navigate to="/connected-solutions/wasman" replace />
-);
+const LegacyIotServiceRedirect: React.FC = () => <NotFound />;
 
 const ConnectedSolutionRoute: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   if (slug && slug !== 'wasman') {
-    return <Navigate to="/connected-solutions/wasman" replace />;
+    return <NotFound />;
   }
   return <IotServiceDetailPage />;
 };

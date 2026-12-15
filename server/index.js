@@ -907,29 +907,69 @@ app.use((req, res, next) => {
 // Preserve inbound links to the former IoT URLs
 app.get('/iot/deepsconnect', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
 app.get('/iot/deepscommand', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
-app.get('/iot/:slug', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
 app.get('/iot', (req, res) => res.redirect(301, '/connected-solutions/wasman'));
+
+const removedSolutionPaths = [
+  '/connected-solutions/deepsfleet',
+  '/connected-solutions/deepsindustrial',
+  '/connected-solutions/deepsutilities',
+  '/connected-solutions/deepsagri',
+  '/connected-solutions/deepssense',
+  '/connected-solutions/deepsiot-cloud',
+  '/connected-solutions/deepssecure-iot',
+  '/connected-solutions/deepsmanage-iot',
+  '/connected-solutions/fleet-asset-intelligence',
+  '/connected-solutions/industrial-iot-automation',
+  '/connected-solutions/smart-utilities-infrastructure',
+  '/connected-solutions/agricultural-iot-smart-farming',
+  '/connected-solutions/sensors-telemetry-monitoring',
+  '/connected-solutions/iot-platform-device-management',
+  '/connected-solutions/iot-cybersecurity-device-protection',
+  '/connected-solutions/managed-iot-services',
+];
+
+const removedSolutionPage = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Solution removed | Deeps Systems</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f0fdf4; color: #0f172a; }
+    main { width: 100%; max-width: 34rem; padding: 2.5rem; border: 1px solid #d1fae5; border-radius: 1.5rem; background: #fff; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08); }
+    .badge { display: inline-block; margin-bottom: 1rem; padding: .35rem .7rem; border-radius: 999px; background: #d1fae5; color: #047857; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0 0 .75rem; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.1; }
+    p { margin: 0 0 1.5rem; color: #475569; line-height: 1.6; }
+    a { display: inline-block; padding: .8rem 1.2rem; border-radius: 999px; background: linear-gradient(90deg, #047857, #1d4ed8); color: #fff; font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">410 Gone</span>
+    <h1>This solution has been removed.</h1>
+    <p>The connected solution you are looking for is no longer part of the Deeps Systems website. WasMan is now the only Connected Solutions platform.</p>
+    <a href="/connected-solutions/wasman">View WasMan</a>
+  </main>
+</body>
+</html>`;
+
+const sendRemovedSolution = (req, res) => {
+  res.set('Cache-Control', 'no-store, max-age=0');
+  res.set('Clear-Site-Data', '"cache", "storage"');
+  res.status(410).type('html').send(removedSolutionPage);
+};
+
+for (const path of removedSolutionPaths) {
+  app.get(path, sendRemovedSolution);
+}
+app.get('/iot/:slug', sendRemovedSolution);
 
 // Preserve inbound links to the former 360 product URLs
 const legacySolutionRedirects = {
   '/connected-solutions': '/connected-solutions/wasman',
   '/connected-solutions/deepscommand': '/connected-solutions/wasman',
-  '/connected-solutions/deepsfleet': '/connected-solutions/wasman',
-  '/connected-solutions/deepsindustrial': '/connected-solutions/wasman',
-  '/connected-solutions/deepsutilities': '/connected-solutions/wasman',
-  '/connected-solutions/deepsagri': '/connected-solutions/wasman',
-  '/connected-solutions/deepssense': '/connected-solutions/wasman',
-  '/connected-solutions/deepsiot-cloud': '/connected-solutions/wasman',
-  '/connected-solutions/deepssecure-iot': '/connected-solutions/wasman',
-  '/connected-solutions/deepsmanage-iot': '/connected-solutions/wasman',
-  '/connected-solutions/fleet-asset-intelligence': '/connected-solutions/wasman',
-  '/connected-solutions/industrial-iot-automation': '/connected-solutions/wasman',
-  '/connected-solutions/smart-utilities-infrastructure': '/connected-solutions/wasman',
-  '/connected-solutions/agricultural-iot-smart-farming': '/connected-solutions/wasman',
-  '/connected-solutions/sensors-telemetry-monitoring': '/connected-solutions/wasman',
-  '/connected-solutions/iot-platform-device-management': '/connected-solutions/wasman',
-  '/connected-solutions/iot-cybersecurity-device-protection': '/connected-solutions/wasman',
-  '/connected-solutions/managed-iot-services': '/connected-solutions/wasman',
   '/deepsguard': '/security-solutions',
   '/deepsguard/demo': '/security-solutions',
   '/deepsguard360': '/security-solutions',
