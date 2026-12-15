@@ -44,7 +44,7 @@ const brochureTiles: { label: string; icon: LucideIcon; color: string }[] = [
 ];
 
 const WasManBrochure: React.FC = () => (
-  <section id="wasman-brochure" className="relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-blue-100 px-5 py-16 md:px-6 md:py-24">
+  <section id="wasman-brochure" className="scroll-mt-28 relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-blue-100 px-5 py-16 md:px-6 md:py-24">
     <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-blue-100 bg-white shadow-2xl shadow-blue-950/10">
       <div className="bg-gradient-to-r from-[#0b3a6f] to-[#1e6bb8] px-6 py-5 text-white md:px-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
