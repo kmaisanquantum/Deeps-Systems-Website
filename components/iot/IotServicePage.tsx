@@ -6,7 +6,6 @@ import {
   Check,
   ChevronRight,
   CircleDot,
-  Layers,
   TrendingUp,
 } from 'lucide-react';
 import Seo from '../Seo';
@@ -84,7 +83,7 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
           </li>
           <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
           <li>
-            <Link to="/connected-solutions" className="transition hover:text-emerald-600 dark:hover:text-emerald-300">Connected Solutions</Link>
+            <span>Connected Solutions</span>
           </li>
           <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
           <li aria-current="page" className="text-gray-900 dark:text-white">{service.name}</li>
@@ -115,12 +114,6 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
                 className={`inline-flex items-center gap-2 rounded-full bg-gradient-to-r px-7 py-3.5 font-bold text-white shadow-lg transition hover:opacity-90 ${style.gradient}`}
               >
                 Discuss your requirements <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/connected-solutions"
-                className="inline-flex items-center gap-2 rounded-full border border-gray-200 px-6 py-3.5 font-bold text-gray-700 transition hover:border-emerald-500/40 hover:bg-emerald-50 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/5"
-              >
-                Connected Solutions overview <Layers className="h-4 w-4" />
               </Link>
             </div>
             <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-slate-500">
@@ -395,12 +388,6 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
                 className={`inline-flex items-center gap-2 rounded-full bg-gradient-to-r px-7 py-3.5 font-bold text-white transition hover:opacity-90 ${style.gradient}`}
               >
                 {cta.primaryLabel} <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/connected-solutions"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 font-bold text-white transition hover:bg-white/10"
-              >
-                Explore Connected Solutions <Layers className="h-4 w-4" />
               </Link>
             </div>
           </div>
