@@ -339,35 +339,6 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
         </div>
       </section>
 
-      {/* 10. Related Deeps Systems solutions */}
-      <section className="bg-gray-50 px-5 py-16 dark:bg-white/[0.02] md:px-6 md:py-24">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="Related Deeps Systems solutions"
-            title="Continue exploring"
-            description="This service can stand alone or connect to the wider Deeps Systems portfolio."
-            accentText={style.text}
-          />
-          <div className="grid gap-4 md:grid-cols-3">
-            {service.related.map((related) => (
-              <Link
-                key={related.name}
-                to={related.href}
-                className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-xl dark:border-white/10 dark:bg-[#0a0a0a]"
-              >
-                <h3 className="mb-2 text-base font-bold text-gray-900 transition group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-300">
-                  {related.name}
-                </h3>
-                <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">{related.description}</p>
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-300">
-                  Explore <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 11. Contact and consultation call to action */}
       <section className="px-5 pb-20 md:px-6 md:pb-28">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gray-950 px-6 py-14 text-center text-white md:px-12 md:py-20">
