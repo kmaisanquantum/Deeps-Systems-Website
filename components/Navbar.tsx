@@ -9,7 +9,8 @@ import {
   Shield,
   Sun,
   Moon,
-  ArrowRight
+  ArrowRight,
+  BookOpen
 } from 'lucide-react';
 import { servicesItems, advantageItems } from './navbarData';
 
@@ -247,14 +248,64 @@ const Navbar: React.FC = () => {
             )}
           </div>
 
-          <Link
-            to="/connected-solutions/wasman"
-            aria-current={isWasManSection ? 'page' : undefined}
-            onClick={handleWasManNav}
-            className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-300 ${isWasManSection ? 'text-emerald-600' : 'text-gray-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-white'}`}
-          >
-            <Shield className="h-4 w-4" /> WasMan
-          </Link>
+          <div className="relative group" onMouseEnter={() => handleMouseEnter('platforms')} onMouseLeave={handleMouseLeave}>
+            <button
+              aria-expanded={activeDropdown === 'platforms'}
+              aria-haspopup="true"
+              onClick={() => setActiveDropdown(activeDropdown === 'platforms' ? null : 'platforms')}
+              onKeyDown={(e) => handleKeyDown(e, 'platforms')}
+              className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium transition-all duration-300 rounded-lg ${isWasManSection ? 'text-emerald-600' : 'text-gray-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-white'}`}
+            >
+              Platforms <ChevronDown className={`w-4 h-4 transition-transform ${activeDropdown === 'platforms' ? 'rotate-180' : ''}`} />
+            </button>
+            {activeDropdown === 'platforms' && (
+              <div
+                className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[420px] max-w-[calc(100vw-2rem)] z-50"
+                role="menu"
+              >
+                <div className="bg-white dark:bg-[#0d0d0d] rounded-2xl border border-gray-100 dark:border-white/10 shadow-2xl p-4 animate-in fade-in slide-in-from-top-2 duration-200">
+                  <Link
+                    to="/connected-solutions/wasman"
+                    aria-current={location.pathname === '/connected-solutions/wasman' ? 'page' : undefined}
+                    onClick={handleWasManNav}
+                    className="flex items-start gap-3 rounded-xl p-3 transition-all hover:bg-emerald-50 dark:hover:bg-white/5 group/item"
+                    role="menuitem"
+                  >
+                    <div className="rounded-lg bg-emerald-500/10 p-2 text-emerald-600 transition-transform group-hover/item:scale-110">
+                      <Shield className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-bold text-gray-900 transition-colors group-hover/item:text-emerald-600 dark:text-white">
+                        WasMan
+                      </div>
+                      <div className="text-xs leading-tight text-gray-600 dark:text-slate-400">
+                        Unified Security &amp; Surveillance Platform
+                      </div>
+                    </div>
+                  </Link>
+                  <Link
+                    to="/connected-solutions/wasman#wasman-product-knowledge"
+                    aria-current={location.pathname.startsWith('/articles/') ? 'page' : undefined}
+                    onClick={(e) => handleLinkClick(e, '/connected-solutions/wasman#wasman-product-knowledge')}
+                    className="flex items-start gap-3 rounded-xl p-3 transition-all hover:bg-emerald-50 dark:hover:bg-white/5 group/item"
+                    role="menuitem"
+                  >
+                    <div className="rounded-lg bg-emerald-500/10 p-2 text-emerald-600 transition-transform group-hover/item:scale-110">
+                      <BookOpen className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-bold text-gray-900 transition-colors group-hover/item:text-emerald-600 dark:text-white">
+                        Product Knowledge
+                      </div>
+                      <div className="text-xs leading-tight text-gray-600 dark:text-slate-400">
+                        Articles, topics and operational guidance
+                      </div>
+                    </div>
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
 
           <div className="ml-1 pl-2 lg:ml-2 lg:pl-4 border-l border-gray-100 dark:border-white/10 flex items-center gap-2 lg:gap-4">
             {/* Desktop Theme Toggle */}
@@ -383,25 +434,62 @@ const Navbar: React.FC = () => {
               )}
             </div>
 
-            <Link
-              to="/connected-solutions/wasman"
-              aria-current={isWasManSection ? 'page' : undefined}
-              onClick={handleWasManNav}
-              className={`flex items-center gap-4 rounded-2xl border p-4 transition-colors ${
-                isWasManSection
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200'
-                  : 'border-gray-100 bg-gray-50 text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white'
-              }`}
-            >
-              <div className="rounded-lg bg-emerald-500/10 p-2 text-emerald-600">
-                <Shield className="h-5 w-5" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-sm font-bold uppercase tracking-widest">WasMan</span>
-                <span className="text-xs text-gray-600 dark:text-slate-400">Unified Security &amp; Surveillance Platform</span>
-              </div>
-              <ArrowRight className="ml-auto h-4 w-4 shrink-0" />
-            </Link>
+            <div className="space-y-2">
+              <button
+                onClick={() => toggleMobileSubmenu('platforms')}
+                aria-expanded={mobileActiveSubmenu === 'platforms'}
+                className="w-full flex items-center justify-between p-4 bg-gray-50 dark:bg-white/5 rounded-2xl text-gray-900 dark:text-white border border-gray-100 dark:border-white/10"
+              >
+                <div className="flex items-center gap-3">
+                  <Shield className="w-5 h-5 text-emerald-600" />
+                  <span className="font-bold text-sm uppercase tracking-widest">Platforms</span>
+                </div>
+                <ChevronDown className={`w-5 h-5 transition-transform ${mobileActiveSubmenu === 'platforms' ? 'rotate-180' : ''}`} />
+              </button>
+
+              {mobileActiveSubmenu === 'platforms' && (
+                <div className="grid grid-cols-1 gap-2 pt-2 px-1">
+                  <Link
+                    to="/connected-solutions/wasman"
+                    aria-current={location.pathname === '/connected-solutions/wasman' ? 'page' : undefined}
+                    onClick={handleWasManNav}
+                    className={`flex items-center gap-4 rounded-xl border p-4 transition-colors ${
+                      location.pathname === '/connected-solutions/wasman'
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200'
+                        : 'border-gray-100 bg-white text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white'
+                    }`}
+                  >
+                    <div className="rounded-lg bg-emerald-500/10 p-2 text-emerald-600">
+                      <Shield className="h-5 w-5" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-sm font-bold uppercase tracking-widest">WasMan</span>
+                      <span className="text-xs text-gray-600 dark:text-slate-400">Unified Security &amp; Surveillance Platform</span>
+                    </div>
+                    <ArrowRight className="ml-auto h-4 w-4 shrink-0" />
+                  </Link>
+                  <Link
+                    to="/connected-solutions/wasman#wasman-product-knowledge"
+                    aria-current={location.pathname.startsWith('/articles/') ? 'page' : undefined}
+                    onClick={(e) => handleLinkClick(e, '/connected-solutions/wasman#wasman-product-knowledge')}
+                    className={`flex items-center gap-4 rounded-xl border p-4 transition-colors ${
+                      location.pathname.startsWith('/articles/')
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200'
+                        : 'border-gray-100 bg-white text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white'
+                    }`}
+                  >
+                    <div className="rounded-lg bg-emerald-500/10 p-2 text-emerald-600">
+                      <BookOpen className="h-5 w-5" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-sm font-bold uppercase tracking-widest">Product Knowledge</span>
+                      <span className="text-xs text-gray-600 dark:text-slate-400">Articles, topics and operational guidance</span>
+                    </div>
+                    <ArrowRight className="ml-auto h-4 w-4 shrink-0" />
+                  </Link>
+                </div>
+              )}
+            </div>
 
             <div className="pt-8">
               <Link
