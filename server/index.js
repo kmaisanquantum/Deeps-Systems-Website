@@ -10,8 +10,6 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
 import geoip from 'geoip-lite';
-import { createWasManMockStore, initializeWasManDatabase } from './wasmanData.js';
-import { createWasManRouter } from './wasmanRoutes.js';
 
 const { Pool } = pg;
 
@@ -33,18 +31,8 @@ const markupMultiplier = 1 + (DEEPS_MARKUP_PERCENT / 100);
 const JWT_SECRET = process.env.JWT_SECRET || 'deeps_systems_jwt_secret_key_change_me_in_prod';
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'kmaisan@dspng.tech';
 const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || bcrypt.hashSync('DeepsAdmin2026!', 10);
-const WASMAN_ACCESS_CODE = process.env.WASMAN_DEMO_ACCESS_CODE || 'wasman-demo';
-const WASMAN_TOKEN_TTL_MINUTES = Math.max(
-  15,
-  parseInt(process.env.WASMAN_TOKEN_TTL_MINUTES || '480', 10) || 480
-);
-
 if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
   console.warn('[Security] JWT_SECRET is not configured. Trial and admin sessions use an insecure default secret.');
-}
-
-if (process.env.NODE_ENV === 'production' && !process.env.WASMAN_DEMO_ACCESS_CODE) {
-  console.warn('[Security] WASMAN_DEMO_ACCESS_CODE is not configured. The prototype is using the default demo access code.');
 }
 
 const parsedTrialDays = parseInt(process.env.TRIAL_DAYS || '14', 10);
@@ -63,6 +51,7 @@ const INDEXABLE_PATHS = new Set([
   '/connected-solutions/wasman',
   '/articles/introducing-unified-security-surveillance-platform',
   '/articles/the-problem-of-fragmented-security-systems',
+  '/articles/unified-security-operations',
 ]);
 
 // Mirrors each page's <Seo> metadata so no-JS crawlers see the same title and description.
@@ -115,10 +104,6 @@ const PAGE_SEO = {
     title: 'WasMan | Unified Security & Surveillance Platform PNG',
     description: 'WasMan is a unified security and surveillance platform for Papua New Guinea, integrating GPS fleet tracking, maritime and coastal monitoring, CCTV, sensors, drones and incident response in one centralised dashboard.',
   },
-  '/wasman/operations': {
-    title: 'WasMan Operations Prototype | Deeps Systems',
-    description: 'A protected working prototype of the WasMan unified security operations dashboard. Simulated land, marine and aerial data only.',
-  },
   '/articles/introducing-unified-security-surveillance-platform': {
     title: 'Introducing a Unified Security & Surveillance Platform | WasMan',
     description: 'Discover how WasMan aims to connect compatible security technologies into a unified monitoring environment for modern security operations in Papua New Guinea.',
@@ -127,6 +112,11 @@ const PAGE_SEO = {
   '/articles/the-problem-of-fragmented-security-systems': {
     title: 'The Problem of Fragmented Security Systems | WasMan',
     description: 'Discover how fragmented GPS, CCTV, alarms and access control systems can affect security operations, and why technology integration matters in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/unified-security-operations': {
+    title: 'Unified Security Operations | WasMan',
+    description: 'Explore how unified security operations can bring land, marine and aerial security activities into one centralised operational environment for Papua New Guinea organisations.',
     type: 'article',
   },
 };
@@ -660,7 +650,6 @@ async function initializeDatabase() {
     }
 
     await client.query(seedProductsQuery);
-    await initializeWasManDatabase(client);
     client.release();
     console.log('[Database] Database tables initialized and migrated successfully.');
   } catch (err) {
@@ -915,20 +904,6 @@ app.use(cors({
 }));
 
 app.use(express.json());
-
-// WasMan Article 1.3 operations prototype. Data is simulated and stored in
-// PostgreSQL in production; mock mode uses an in-memory copy of the same seed.
-const mockWasManStore = createWasManMockStore();
-app.use('/api/wasman', createWasManRouter({
-  pool,
-  isMockDatabase,
-  mockStore: mockWasManStore,
-  jwtSecret: JWT_SECRET,
-  accessCode: WASMAN_ACCESS_CODE,
-  tokenTtlMinutes: WASMAN_TOKEN_TTL_MINUTES,
-  databaseReady,
-}));
-
 
 // Canonical Host Redirection: www.dspng.tech -> dspng.tech
 app.use((req, res, next) => {
