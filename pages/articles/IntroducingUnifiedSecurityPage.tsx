@@ -205,7 +205,7 @@ const IntroducingUnifiedSecurityPage: React.FC = () => (
             A closer look at the operational cost of disconnected security systems, and how to assess where integration could help.
           </p>
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e6bb8] dark:text-sky-300">
-            Read Topic 02 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+            Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </span>
         </Link>
 
