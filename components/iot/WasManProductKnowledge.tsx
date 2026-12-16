@@ -80,7 +80,7 @@ const WasManProductKnowledge: React.FC = () => (
             matters for management.
           </p>
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
-            Read Topic 03 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+            Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </span>
         </Link>
       </div>
