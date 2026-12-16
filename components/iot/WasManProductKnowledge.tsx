@@ -64,20 +64,41 @@ const WasManProductKnowledge: React.FC = () => (
 
         <Link
           to="/articles/unified-security-operations"
-          className="group flex flex-col rounded-2xl border border-emerald-200 bg-emerald-50/40 p-6 transition hover:-translate-y-1 hover:border-emerald-400 hover:shadow-xl dark:border-emerald-500/20 dark:bg-emerald-500/[0.04] md:col-span-2"
+          className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition hover:-translate-y-1 hover:border-[#1e6bb8]/40 hover:shadow-xl dark:border-white/10 dark:bg-[#0a0a0a]"
         >
           <div className="mb-3 flex items-center justify-between gap-3">
-            <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300">
+            <span className="rounded-full bg-[#1e6bb8]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#1e6bb8] dark:text-sky-300">
               Part 1 · Topic 03
             </span>
-            <BookOpen className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
+            <BookOpen className="h-4 w-4 text-[#1e6bb8]" />
           </div>
-          <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
+          <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-[#1e6bb8] dark:text-white dark:group-hover:text-sky-300">
             Unified Security Operations
           </h3>
           <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
             How land, marine and aerial security activities can come together in one operational view, and why a consolidated picture
             matters for management.
+          </p>
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e6bb8] dark:text-sky-300">
+            Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          </span>
+        </Link>
+
+        <Link
+          to="/articles/gps-fleet-vehicle-tracking"
+          className="group flex flex-col rounded-2xl border border-emerald-200 bg-emerald-50/40 p-6 transition hover:-translate-y-1 hover:border-emerald-400 hover:shadow-xl dark:border-emerald-500/20 dark:bg-emerald-500/[0.04]"
+        >
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300">
+              Part 1 · Topic 04
+            </span>
+            <BookOpen className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
+          </div>
+          <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
+            GPS Fleet &amp; Vehicle Tracking
+          </h3>
+          <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+            How real-time vehicle visibility, movement history and operational accountability can support security fleets.
           </p>
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
             Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />

@@ -52,6 +52,7 @@ const INDEXABLE_PATHS = new Set([
   '/articles/introducing-unified-security-surveillance-platform',
   '/articles/the-problem-of-fragmented-security-systems',
   '/articles/unified-security-operations',
+  '/articles/gps-fleet-vehicle-tracking',
 ]);
 
 // Mirrors each page's <Seo> metadata so no-JS crawlers see the same title and description.
@@ -117,6 +118,11 @@ const PAGE_SEO = {
   '/articles/unified-security-operations': {
     title: 'Unified Security Operations | WasMan',
     description: 'Explore how unified security operations can bring land, marine and aerial security activities into one centralised operational environment for Papua New Guinea organisations.',
+    type: 'article',
+  },
+  '/articles/gps-fleet-vehicle-tracking': {
+    title: 'GPS Fleet & Vehicle Tracking | WasMan',
+    description: 'Explore how GPS fleet and vehicle tracking can improve vehicle visibility, movement history and operational accountability for security fleets in Papua New Guinea.',
     type: 'article',
   },
 };
