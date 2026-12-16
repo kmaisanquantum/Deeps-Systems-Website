@@ -54,6 +54,7 @@ const INDEXABLE_PATHS = new Set([
   '/articles/unified-security-operations',
   '/articles/gps-fleet-vehicle-tracking',
   '/articles/boat-vessel-maritime-tracking',
+  '/articles/coastal-sea-surveillance',
 ]);
 
 // Mirrors each page's <Seo> metadata so no-JS crawlers see the same title and description.
@@ -129,6 +130,11 @@ const PAGE_SEO = {
   '/articles/boat-vessel-maritime-tracking': {
     title: 'Boat, Vessel & Maritime Tracking | WasMan',
     description: 'Explore how boat, vessel and maritime tracking can improve maritime visibility, movement history and centralised monitoring for operators in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/coastal-sea-surveillance': {
+    title: 'Coastal & Sea Surveillance | WasMan',
+    description: 'Explore how integrating available surveillance technologies can improve coastal and maritime visibility for security teams in Papua New Guinea.',
     type: 'article',
   },
 };

@@ -13,6 +13,7 @@ import FragmentedSecuritySystemsPage from './pages/articles/FragmentedSecuritySy
 import UnifiedSecurityOperationsPage from './pages/articles/UnifiedSecurityOperationsPage';
 import GpsFleetVehicleTrackingPage from './pages/articles/GpsFleetVehicleTrackingPage';
 import BoatVesselMaritimeTrackingPage from './pages/articles/BoatVesselMaritimeTrackingPage';
+import CoastalSeaSurveillancePage from './pages/articles/CoastalSeaSurveillancePage';
 import SolutionSectorPage from './pages/SolutionSectorPage';
 import { sectorBySlug } from './components/solutions/sectorData';
 import AdvantagePage from './pages/AdvantagePage';
@@ -47,6 +48,7 @@ const AppShell: React.FC = () => {
               <Route path="/articles/unified-security-operations" element={<UnifiedSecurityOperationsPage />} />
               <Route path="/articles/gps-fleet-vehicle-tracking" element={<GpsFleetVehicleTrackingPage />} />
               <Route path="/articles/boat-vessel-maritime-tracking" element={<BoatVesselMaritimeTrackingPage />} />
+              <Route path="/articles/coastal-sea-surveillance" element={<CoastalSeaSurveillancePage />} />
               <Route path="/articles" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot/deepsconnect" element={<Navigate to="/connected-solutions/wasman" replace />} />
