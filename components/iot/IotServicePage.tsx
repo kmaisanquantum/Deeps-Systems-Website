@@ -11,7 +11,6 @@ import {
 import Seo from '../Seo';
 import { iotAccentStyles, iotServices, type IotService, type IotTechnologyStatus } from './iotData';
 import WasManBrochure from './WasManBrochure';
-import WasManOperationsSpotlight from './WasManOperationsSpotlight';
 import WasManProductKnowledge from './WasManProductKnowledge';
 
 const techStatusStyles: Record<IotTechnologyStatus, { label: string; className: string; dot: string }> = {
@@ -173,7 +172,6 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
       </section>
 
       {service.slug === 'wasman' && <WasManBrochure />}
-      {service.slug === 'wasman' && <WasManOperationsSpotlight />}
       {service.slug === 'wasman' && <WasManProductKnowledge />}
 
       {/* 3. Introduction */}

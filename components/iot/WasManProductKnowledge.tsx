@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Video } from 'lucide-react';
 import WasManMark from './WasManMark';
+import WasManOperationsSpotlight from './WasManOperationsSpotlight';
 
 const WasManProductKnowledge: React.FC = () => (
   <section id="wasman-product-knowledge" className="scroll-mt-28 bg-gray-50 px-5 py-16 dark:bg-white/[0.02] md:px-6 md:py-24">
@@ -11,11 +12,11 @@ const WasManProductKnowledge: React.FC = () => (
           <WasManMark className="h-4 w-4" /> WasMan product knowledge
         </p>
         <h2 className="mb-4 font-montserrat text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
-          Practical articles for security organisations
+          Practical articles and working prototypes
         </h2>
         <p className="leading-relaxed text-gray-600 dark:text-slate-400">
-          Explore the operational, technical and commercial questions behind unified security operations in Papua New Guinea. Videos and
-          product images will be added as the series develops.
+          Explore the operational, technical and commercial questions behind unified security operations in Papua New Guinea. The series
+          includes written articles and the working WasMan operations prototype.
         </p>
       </div>
 
@@ -61,6 +62,10 @@ const WasManProductKnowledge: React.FC = () => (
             Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </span>
         </Link>
+      </div>
+
+      <div className="mt-4">
+        <WasManOperationsSpotlight embedded />
       </div>
 
       <p className="mt-5 flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-slate-500">

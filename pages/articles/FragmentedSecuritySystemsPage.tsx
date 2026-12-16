@@ -9,7 +9,6 @@ import {
   Building2,
   Camera,
   Check,
-  Clock,
   Eye,
   Factory,
   FileText,
@@ -293,23 +292,26 @@ const FragmentedSecuritySystemsPage: React.FC = () => (
           </span>
         </Link>
 
-        <article className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 dark:border-white/10 dark:bg-[#0a0a0a]">
+        <Link
+          to="/wasman/operations"
+          className="group flex flex-col rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 transition hover:-translate-y-1 hover:border-emerald-400 hover:shadow-xl dark:border-emerald-500/20 dark:bg-emerald-500/[0.04]"
+        >
           <div className="mb-3 flex items-center justify-between gap-3">
-            <span className="rounded-full bg-amber-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-300">
-              Upcoming · Topic 03
+            <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300">
+              Next · Topic 03
             </span>
-            <Clock className="h-4 w-4 text-amber-500" />
+            <ArrowRight className="h-4 w-4 text-emerald-600 transition group-hover:translate-x-1 dark:text-emerald-300" />
           </div>
-          <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 dark:text-white">
+          <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
             Unified Security Operations
           </h3>
           <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
-            How shared information, integrated workflows and coordinated response can support day-to-day security operations.
+            Explore the working WasMan operations prototype: one map and one dashboard for land, marine and aerial security operations.
           </p>
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-slate-500">
-            Coming soon <Clock className="h-4 w-4" />
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
+            Open operations dashboard <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </span>
-        </article>
+        </Link>
       </div>
     }
     seo={{

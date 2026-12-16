@@ -9,9 +9,12 @@ const domains = [
   { label: 'Aerial', detail: 'Drones & missions', icon: Plane, color: 'text-amber-300' },
 ];
 
-const WasManOperationsSpotlight: React.FC = () => (
-  <section id="wasman-operations" className="scroll-mt-28 bg-white px-5 py-16 dark:bg-[#0a0a0a] md:px-6 md:py-24">
-    <div className="mx-auto max-w-7xl">
+const WasManOperationsSpotlight: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => (
+  <section
+    id="wasman-operations"
+    className={embedded ? 'scroll-mt-28' : 'scroll-mt-28 bg-white px-5 py-16 dark:bg-[#0a0a0a] md:px-6 md:py-24'}
+  >
+    <div className={embedded ? '' : 'mx-auto max-w-7xl'}>
       <div className="overflow-hidden rounded-[2rem] border border-slate-800 bg-[#050b12] shadow-2xl shadow-slate-950/20">
         <div
           className="relative px-6 py-8 md:px-10 md:py-10"
@@ -35,10 +38,10 @@ const WasManOperationsSpotlight: React.FC = () => (
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Working prototype
                 </span>
                 <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
-                  Article 1.3
+                  Part 1 · Topic 03
                 </span>
               </div>
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em] text-sky-300">Unified security operations dashboard</p>
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em] text-sky-300">Topic 03 · Unified security operations dashboard</p>
               <h2 className="font-montserrat text-3xl font-extrabold leading-tight text-white md:text-4xl">
                 Land, marine and aerial operations in one command view.
               </h2>
