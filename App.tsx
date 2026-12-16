@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollUpButton from './components/ScrollUpButton';
@@ -14,6 +14,7 @@ import SolutionSectorPage from './pages/SolutionSectorPage';
 import { sectorBySlug } from './components/solutions/sectorData';
 import AdvantagePage from './pages/AdvantagePage';
 import ContactPage from './pages/ContactPage';
+import WasManOperationsPage from './pages/WasManOperationsPage';
 import NotFound from './pages/NotFound';
 import { HelmetProvider } from 'react-helmet-async';
 
@@ -27,26 +28,25 @@ const ConnectedSolutionRoute: React.FC = () => {
   return <IotServiceDetailPage />;
 };
 
-const App: React.FC = () => {
-  React.useEffect(() => {
-    document.querySelectorAll('[data-static-seo]').forEach((element) => element.remove());
-  }, []);
+const AppShell: React.FC = () => {
+  const location = useLocation();
+  const isOperationsRoute =
+    location.pathname.startsWith('/wasman/operations') ||
+    location.pathname === '/connected-solutions/wasman/operations';
 
   return (
-    <HelmetProvider>
-      <Router>
-        <ScrollToTop />
-        <DemoSeo />
-        <div className="min-h-screen selection:bg-emerald-500/30">
-          <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:bg-emerald-600 focus:text-white focus:font-bold focus:rounded-xl focus:shadow-2xl">Skip to main content</a>
-          <Navbar />
-          <main id="main-content">
-            <Routes>
+    <div className="min-h-screen selection:bg-emerald-500/30">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:bg-emerald-600 focus:text-white focus:font-bold focus:rounded-xl focus:shadow-2xl">Skip to main content</a>
+      {!isOperationsRoute && <Navbar />}
+      <main id="main-content">
+        <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/solutions" element={<SolutionsPage />} />
               <Route path="/connected-solutions" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/connected-solutions/deepscommand" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/connected-solutions/:slug" element={<ConnectedSolutionRoute />} />
+              <Route path="/connected-solutions/wasman/operations" element={<Navigate to="/wasman/operations" replace />} />
+              <Route path="/wasman/operations" element={<WasManOperationsPage />} />
               <Route path="/articles/introducing-unified-security-surveillance-platform" element={<IntroducingUnifiedSecurityPage />} />
               <Route path="/articles/the-problem-of-fragmented-security-systems" element={<FragmentedSecuritySystemsPage />} />
               <Route path="/articles" element={<Navigate to="/connected-solutions/wasman" replace />} />
@@ -97,10 +97,24 @@ const App: React.FC = () => {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </main>
-          <Footer />
-          <ScrollUpButton />
-        </div>
+      </main>
+      {!isOperationsRoute && <Footer />}
+      {!isOperationsRoute && <ScrollUpButton />}
+    </div>
+  );
+};
+
+const App: React.FC = () => {
+  React.useEffect(() => {
+    document.querySelectorAll('[data-static-seo]').forEach((element) => element.remove());
+  }, []);
+
+  return (
+    <HelmetProvider>
+      <Router>
+        <ScrollToTop />
+        <DemoSeo />
+        <AppShell />
       </Router>
     </HelmetProvider>
   );

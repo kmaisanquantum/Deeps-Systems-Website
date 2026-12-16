@@ -18,6 +18,7 @@ Deeps Systems runs as a unified fullstack monolithic application in a single con
 * **Express REST APIs**: Under `/api` (for inquiries, health, status checks, public products, and JWT-secured admin pricing dashboard management).
 * **SMTP Nodemailer Support**: Triggers direct HTML email notifications using configurable intent-based routing to Sales, Service, or Admin mailboxes, and automatically generates customer confirmations.
 * **SPA Catch-All Route**: Rewrites any deep-linked routes back to `index.html` to avoid 404s.
+* **WasMan Operations Prototype**: A protected, simulated unified security operations dashboard at `/wasman/operations`. See [WASMAN_OPERATIONS_PROTOTYPE.md](WASMAN_OPERATIONS_PROTOTYPE.md) for architecture, configuration, API endpoints and deployment notes.
 
 ---
 
