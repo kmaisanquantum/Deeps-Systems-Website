@@ -107,19 +107,40 @@ const WasManProductKnowledge: React.FC = () => (
 
         <Link
           to="/articles/boat-vessel-maritime-tracking"
-          className="group flex flex-col rounded-2xl border border-cyan-200 bg-cyan-50/40 p-6 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-xl dark:border-cyan-500/20 dark:bg-cyan-500/[0.04] md:col-span-2"
+          className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition hover:-translate-y-1 hover:border-[#1e6bb8]/40 hover:shadow-xl dark:border-white/10 dark:bg-[#0a0a0a]"
         >
           <div className="mb-3 flex items-center justify-between gap-3">
-            <span className="rounded-full bg-cyan-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300">
+            <span className="rounded-full bg-[#1e6bb8]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#1e6bb8] dark:text-sky-300">
               Part 1 · Topic 05
             </span>
-            <BookOpen className="h-4 w-4 text-cyan-600 dark:text-cyan-300" />
+            <BookOpen className="h-4 w-4 text-[#1e6bb8]" />
           </div>
-          <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300">
+          <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-[#1e6bb8] dark:text-white dark:group-hover:text-sky-300">
             Boat, Vessel &amp; Maritime Tracking
           </h3>
           <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
             How available vessel tracking information can support maritime visibility, movement history and centralised monitoring.
+          </p>
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e6bb8] dark:text-sky-300">
+            Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          </span>
+        </Link>
+
+        <Link
+          to="/articles/coastal-sea-surveillance"
+          className="group flex flex-col rounded-2xl border border-cyan-200 bg-cyan-50/40 p-6 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-xl dark:border-cyan-500/20 dark:bg-cyan-500/[0.04]"
+        >
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <span className="rounded-full bg-cyan-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300">
+              Part 1 · Topic 06
+            </span>
+            <BookOpen className="h-4 w-4 text-cyan-600 dark:text-cyan-300" />
+          </div>
+          <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300">
+            Coastal &amp; Sea Surveillance
+          </h3>
+          <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+            How available surveillance sources can improve visibility, coordination and coverage across coastal and maritime areas.
           </p>
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
             Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
