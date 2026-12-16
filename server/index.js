@@ -53,6 +53,7 @@ const INDEXABLE_PATHS = new Set([
   '/articles/the-problem-of-fragmented-security-systems',
   '/articles/unified-security-operations',
   '/articles/gps-fleet-vehicle-tracking',
+  '/articles/boat-vessel-maritime-tracking',
 ]);
 
 // Mirrors each page's <Seo> metadata so no-JS crawlers see the same title and description.
@@ -123,6 +124,11 @@ const PAGE_SEO = {
   '/articles/gps-fleet-vehicle-tracking': {
     title: 'GPS Fleet & Vehicle Tracking | WasMan',
     description: 'Explore how GPS fleet and vehicle tracking can improve vehicle visibility, movement history and operational accountability for security fleets in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/boat-vessel-maritime-tracking': {
+    title: 'Boat, Vessel & Maritime Tracking | WasMan',
+    description: 'Explore how boat, vessel and maritime tracking can improve maritime visibility, movement history and centralised monitoring for operators in Papua New Guinea.',
     type: 'article',
   },
 };
