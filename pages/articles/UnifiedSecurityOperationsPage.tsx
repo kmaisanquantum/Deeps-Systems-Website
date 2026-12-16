@@ -4,25 +4,19 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
-  Building2,
   Check,
   Clock,
   Eye,
-  Factory,
   FileText,
   Info,
   Layers,
   Link2,
   Mail,
-  MapPinned,
   Network,
   Plane,
-  Radar,
-  ShieldCheck,
   Ship,
   Timer,
   Truck,
-  Waves,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import ArticleLayout from '../../components/articles/ArticleLayout';
@@ -34,8 +28,7 @@ const contents = [
   { id: 'land-operations', label: 'Land operations' },
   { id: 'marine-operations', label: 'Marine operations' },
   { id: 'aerial-operations', label: 'Aerial operations' },
-  { id: 'the-challenge', label: 'The challenge' },
-  { id: 'business-consequence', label: 'The business consequence' },
+  { id: 'the-challenge', label: 'The challenge and business consequence' },
   { id: 'unified-concept', label: 'The unified concept' },
   { id: 'conclusion', label: 'Conclusion and next topic' },
 ];
@@ -286,20 +279,10 @@ const UnifiedSecurityOperationsPage: React.FC = () => (
         items={landOperations}
         note="Land security is not only about guarding a gate. It includes knowing where patrol vehicles are, which routes have been covered, which sites need attention and what happened during a shift."
       />
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="flex gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-white/[0.03]">
-          <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1e6bb8] dark:text-sky-300" />
-          <p className="text-sm leading-relaxed text-gray-600 dark:text-slate-300">
-            Commercial and industrial sites may need access control, camera coverage, guard activity and incident records.
-          </p>
-        </div>
-        <div className="flex gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-white/[0.03]">
-          <MapPinned className="mt-0.5 h-4 w-4 shrink-0 text-[#1e6bb8] dark:text-sky-300" />
-          <p className="text-sm leading-relaxed text-gray-600 dark:text-slate-300">
-            Remote infrastructure can be harder to visit regularly, making remote monitoring and clear escalation paths more important.
-          </p>
-        </div>
-      </div>
+      <p>
+        Commercial and industrial sites may need access control, camera coverage, guard activity and incident records. Remote
+        infrastructure can be harder to visit regularly, making remote monitoring and clear escalation paths more important.
+      </p>
       <p>
         Land operations also involve movement. Patrol vehicles may cover several sites during a shift. A manager may need to know where a
         vehicle is, whether it reached a checkpoint and how its activity relates to an incident or a client request.
@@ -318,20 +301,10 @@ const UnifiedSecurityOperationsPage: React.FC = () => (
         items={marineOperations}
         note="Marine security may involve vessel location, movement records, port activity and coastal monitoring. The operational picture can be spread across different teams and reporting methods."
       />
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="flex gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-white/[0.03]">
-          <Waves className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" />
-          <p className="text-sm leading-relaxed text-gray-600 dark:text-slate-300">
-            Coastal and harbour environments can require awareness of vessel movement, approaches and site activity.
-          </p>
-        </div>
-        <div className="flex gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-white/[0.03]">
-          <Radar className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-300" />
-          <p className="text-sm leading-relaxed text-gray-600 dark:text-slate-300">
-            A unified view can help connect maritime activity with land-based response teams and management reporting.
-          </p>
-        </div>
-      </div>
+      <p>
+        Coastal and harbour environments can require awareness of vessel movement, approaches and site activity. A unified view can help
+        connect maritime activity with land-based response teams and management reporting.
+      </p>
       <p>
         Marine operations are not simply land operations on water. They involve different asset types, different communication
         constraints and a different operating tempo. A useful security platform needs to recognise those differences while still
@@ -350,27 +323,17 @@ const UnifiedSecurityOperationsPage: React.FC = () => (
         items={aerialOperations}
         note="Aerial activity may include planned missions, inspection flights and response support. The value depends on clear tasking, safe operations and a record of what was observed."
       />
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="flex gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-white/[0.03]">
-          <Factory className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-300" />
-          <p className="text-sm leading-relaxed text-gray-600 dark:text-slate-300">
-            Large industrial and mining areas may benefit from aerial inspection where ground access is limited or time-consuming.
-          </p>
-        </div>
-        <div className="flex gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-white/10 dark:bg-white/[0.03]">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-300" />
-          <p className="text-sm leading-relaxed text-gray-600 dark:text-slate-300">
-            Aerial observations become more useful when they can be linked to the site, incident or response activity they support.
-          </p>
-        </div>
-      </div>
+      <p>
+        Large industrial and mining areas may benefit from aerial inspection where ground access is limited or time-consuming. Aerial
+        observations become more useful when they can be linked to the site, incident or response activity they support.
+      </p>
       <p>
         Aerial operations also introduce coordination questions. A drone mission may support a land patrol, a coastal search or a site
         inspection. Without a shared operational view, the mission record and the related security activity can remain separate.
       </p>
     </ArticleSection>
 
-    <ArticleSection id="the-challenge" number="E" eyebrow="The challenge" title="Different technologies can create different operational views">
+    <ArticleSection id="the-challenge" number="E" eyebrow="The challenge and business consequence" title="Different technologies can create different operational views">
       <p>
         Different environments require different monitoring technologies. That is expected. The difficulty is not simply the number of
         technologies. It is how the information they produce is managed.
@@ -404,16 +367,15 @@ const UnifiedSecurityOperationsPage: React.FC = () => (
           questions help identify where integration could make a practical difference.
         </p>
       </div>
-    </ArticleSection>
 
-    <ArticleSection id="business-consequence" number="F" eyebrow="The business consequence" title="A distributed picture makes management harder">
+      <h3 className="pt-2 font-montserrat text-xl font-bold text-gray-900 dark:text-white">The business consequence</h3>
       <p>
         Operational information distributed across separate systems makes it difficult for management to obtain a consolidated picture of
         security activities. The organisation may have the information it needs, but not in one place or in a form that supports timely
         decisions.
       </p>
       <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-5 dark:border-white/10 dark:bg-white/5">
-        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#1e6bb8]">The business consequence</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#1e6bb8]">What this means</p>
         <p className="mt-1 font-montserrat text-lg font-extrabold leading-snug text-[#0b3a6f] dark:text-sky-100">
           When security information is spread across separate systems, management visibility depends on manual collection and
           reconciliation.
@@ -437,7 +399,7 @@ const UnifiedSecurityOperationsPage: React.FC = () => (
       </p>
     </ArticleSection>
 
-    <ArticleSection id="unified-concept" number="G" eyebrow="The unified concept" title="One operational environment across land, marine and aerial activity">
+    <ArticleSection id="unified-concept" number="F" eyebrow="The unified concept" title="One operational environment across land, marine and aerial activity">
       <p>
         Imagine bringing land, marine and aerial security activities into one centralised operational environment. One environment where
         management can obtain greater visibility across different security operations.
@@ -489,9 +451,19 @@ const UnifiedSecurityOperationsPage: React.FC = () => (
           complexity? That is the question unified security operations is designed around.
         </p>
       </div>
+      <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 dark:border-amber-500/20 dark:bg-amber-500/5">
+        <div className="mb-2 flex items-center gap-2">
+          <Info className="h-4 w-4 text-amber-600 dark:text-amber-300" />
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-300">A note on unified operations</p>
+        </div>
+        <p className="text-sm leading-relaxed text-amber-900/80 dark:text-amber-100/80">
+          Unified operations is an operating model, not a claim that every system can be connected in the same way. The practical scope
+          depends on compatible equipment, site readiness, vendor access and the agreed operating model.
+        </p>
+      </div>
     </ArticleSection>
 
-    <ArticleSection id="conclusion" number="H" eyebrow="Conclusion and next topic" title="Unified visibility is an operational capability">
+    <ArticleSection id="conclusion" number="G" eyebrow="Conclusion and next topic" title="Unified visibility is an operational capability">
       <p>
         Security operations across land, marine and aerial environments are connected by more than technology. They are connected by
         decisions, people and response. A unified operational view can help management and security teams work from a more complete
