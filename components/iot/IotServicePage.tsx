@@ -125,9 +125,6 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
                 <a href="#wasman-brochure" className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-emerald-500/40 dark:hover:text-emerald-300">
                   Brochure
                 </a>
-                <Link to="/wasman/operations" className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition hover:border-emerald-400 hover:text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:border-emerald-400/60">
-                  Operations dashboard
-                </Link>
                 <a href="#wasman-product-knowledge" className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-emerald-500/40 dark:hover:text-emerald-300">
                   Product knowledge
                 </a>

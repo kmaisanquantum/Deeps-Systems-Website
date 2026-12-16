@@ -293,7 +293,7 @@ const FragmentedSecuritySystemsPage: React.FC = () => (
         </Link>
 
         <Link
-          to="/wasman/operations"
+          to="/articles/unified-security-operations"
           className="group flex flex-col rounded-2xl border border-emerald-200 bg-emerald-50/50 p-6 transition hover:-translate-y-1 hover:border-emerald-400 hover:shadow-xl dark:border-emerald-500/20 dark:bg-emerald-500/[0.04]"
         >
           <div className="mb-3 flex items-center justify-between gap-3">
@@ -306,10 +306,11 @@ const FragmentedSecuritySystemsPage: React.FC = () => (
             Unified Security Operations
           </h3>
           <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
-            Explore the working WasMan operations prototype: one map and one dashboard for land, marine and aerial security operations.
+            How land, marine and aerial security activities can come together in one operational view, and why a consolidated picture
+            matters for management.
           </p>
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
-            Open operations dashboard <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+            Read Topic 03 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </span>
         </Link>
       </div>

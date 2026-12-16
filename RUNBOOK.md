@@ -29,8 +29,6 @@ All configuration is managed securely via environment variables. No secrets are 
 | `ADMIN_EMAIL` | Admin authentication email for JWT pricing management login. | `kmaisan@dspng.tech` |
 | `ADMIN_PASSWORD_HASH` | Bcrypt hashed password for admin user authentication. | Default hashed credential in server. |
 | `JWT_SECRET` | Secret key used to sign admin JWT authorization tokens. | `deeps_systems_jwt_secret_key...` |
-| `WASMAN_DEMO_ACCESS_CODE` | Access code for the protected WasMan operations prototype at `/wasman/operations`. Replace the default before production use. | `wasman-demo` |
-| `WASMAN_TOKEN_TTL_MINUTES` | Lifetime in minutes for a WasMan operations JWT session. | `480` |
 | `SMTP_HOST` | Outgoing SMTP mail server hostname used by Nodemailer to send emails. | `localhost` |
 | `SMTP_PORT` | Outgoing SMTP port (587 for STARTTLS submission). | `587` |
 | `SMTP_SECURE` | Whether to use implicit TLS. Set to `false` for port 587 STARTTLS; `true` only for port 465. | `false` |

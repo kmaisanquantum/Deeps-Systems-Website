@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollUpButton from './components/ScrollUpButton';
@@ -10,11 +10,11 @@ import SolutionsPage from './pages/SolutionsPage';
 import IotServiceDetailPage from './pages/IotServiceDetailPage';
 import IntroducingUnifiedSecurityPage from './pages/articles/IntroducingUnifiedSecurityPage';
 import FragmentedSecuritySystemsPage from './pages/articles/FragmentedSecuritySystemsPage';
+import UnifiedSecurityOperationsPage from './pages/articles/UnifiedSecurityOperationsPage';
 import SolutionSectorPage from './pages/SolutionSectorPage';
 import { sectorBySlug } from './components/solutions/sectorData';
 import AdvantagePage from './pages/AdvantagePage';
 import ContactPage from './pages/ContactPage';
-import WasManOperationsPage from './pages/WasManOperationsPage';
 import NotFound from './pages/NotFound';
 import { HelmetProvider } from 'react-helmet-async';
 
@@ -29,15 +29,10 @@ const ConnectedSolutionRoute: React.FC = () => {
 };
 
 const AppShell: React.FC = () => {
-  const location = useLocation();
-  const isOperationsRoute =
-    location.pathname.startsWith('/wasman/operations') ||
-    location.pathname === '/connected-solutions/wasman/operations';
-
   return (
     <div className="min-h-screen selection:bg-emerald-500/30">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:bg-emerald-600 focus:text-white focus:font-bold focus:rounded-xl focus:shadow-2xl">Skip to main content</a>
-      {!isOperationsRoute && <Navbar />}
+      <Navbar />
       <main id="main-content">
         <Routes>
               <Route path="/" element={<Home />} />
@@ -45,10 +40,9 @@ const AppShell: React.FC = () => {
               <Route path="/connected-solutions" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/connected-solutions/deepscommand" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/connected-solutions/:slug" element={<ConnectedSolutionRoute />} />
-              <Route path="/connected-solutions/wasman/operations" element={<Navigate to="/wasman/operations" replace />} />
-              <Route path="/wasman/operations" element={<WasManOperationsPage />} />
               <Route path="/articles/introducing-unified-security-surveillance-platform" element={<IntroducingUnifiedSecurityPage />} />
               <Route path="/articles/the-problem-of-fragmented-security-systems" element={<FragmentedSecuritySystemsPage />} />
+              <Route path="/articles/unified-security-operations" element={<UnifiedSecurityOperationsPage />} />
               <Route path="/articles" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot/deepsconnect" element={<Navigate to="/connected-solutions/wasman" replace />} />
@@ -98,8 +92,8 @@ const AppShell: React.FC = () => {
               <Route path="*" element={<NotFound />} />
             </Routes>
       </main>
-      {!isOperationsRoute && <Footer />}
-      {!isOperationsRoute && <ScrollUpButton />}
+      <Footer />
+      <ScrollUpButton />
     </div>
   );
 };

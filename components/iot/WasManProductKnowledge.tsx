@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Video } from 'lucide-react';
 import WasManMark from './WasManMark';
-import WasManOperationsSpotlight from './WasManOperationsSpotlight';
 
 const WasManProductKnowledge: React.FC = () => (
   <section id="wasman-product-knowledge" className="scroll-mt-28 bg-gray-50 px-5 py-16 dark:bg-white/[0.02] md:px-6 md:py-24">
@@ -12,11 +11,11 @@ const WasManProductKnowledge: React.FC = () => (
           <WasManMark className="h-4 w-4" /> WasMan product knowledge
         </p>
         <h2 className="mb-4 font-montserrat text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
-          Practical articles and working prototypes
+          Practical articles for security organisations
         </h2>
         <p className="leading-relaxed text-gray-600 dark:text-slate-400">
-          Explore the operational, technical and commercial questions behind unified security operations in Papua New Guinea. The series
-          includes written articles and the working WasMan operations prototype.
+          Explore the operational, technical and commercial questions behind unified security operations in Papua New Guinea. Videos and
+          product images will be added as the series develops.
         </p>
       </div>
 
@@ -62,10 +61,28 @@ const WasManProductKnowledge: React.FC = () => (
             Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </span>
         </Link>
-      </div>
 
-      <div className="mt-4">
-        <WasManOperationsSpotlight embedded />
+        <Link
+          to="/articles/unified-security-operations"
+          className="group flex flex-col rounded-2xl border border-emerald-200 bg-emerald-50/40 p-6 transition hover:-translate-y-1 hover:border-emerald-400 hover:shadow-xl dark:border-emerald-500/20 dark:bg-emerald-500/[0.04] md:col-span-2"
+        >
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300">
+              Part 1 · Topic 03
+            </span>
+            <BookOpen className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
+          </div>
+          <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
+            Unified Security Operations
+          </h3>
+          <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+            How land, marine and aerial security activities can come together in one operational view, and why a consolidated picture
+            matters for management.
+          </p>
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
+            Read Topic 03 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          </span>
+        </Link>
       </div>
 
       <p className="mt-5 flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-slate-500">
