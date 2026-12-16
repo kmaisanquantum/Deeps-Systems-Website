@@ -9,8 +9,7 @@ import {
   Shield,
   Sun,
   Moon,
-  ArrowRight,
-  BookOpen
+  ArrowRight
 } from 'lucide-react';
 import { servicesItems, advantageItems } from './navbarData';
 
@@ -260,7 +259,7 @@ const Navbar: React.FC = () => {
             </button>
             {activeDropdown === 'platforms' && (
               <div
-                className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[420px] max-w-[calc(100vw-2rem)] z-50"
+                className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[340px] max-w-[calc(100vw-2rem)] z-50"
                 role="menu"
               >
                 <div className="bg-white dark:bg-[#0d0d0d] rounded-2xl border border-gray-100 dark:border-white/10 shadow-2xl p-4 animate-in fade-in slide-in-from-top-2 duration-200">
@@ -280,25 +279,6 @@ const Navbar: React.FC = () => {
                       </div>
                       <div className="text-xs leading-tight text-gray-600 dark:text-slate-400">
                         Unified Security &amp; Surveillance Platform
-                      </div>
-                    </div>
-                  </Link>
-                  <Link
-                    to="/connected-solutions/wasman#wasman-product-knowledge"
-                    aria-current={location.pathname.startsWith('/articles/') ? 'page' : undefined}
-                    onClick={(e) => handleLinkClick(e, '/connected-solutions/wasman#wasman-product-knowledge')}
-                    className="flex items-start gap-3 rounded-xl p-3 transition-all hover:bg-emerald-50 dark:hover:bg-white/5 group/item"
-                    role="menuitem"
-                  >
-                    <div className="rounded-lg bg-emerald-500/10 p-2 text-emerald-600 transition-transform group-hover/item:scale-110">
-                      <BookOpen className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-bold text-gray-900 transition-colors group-hover/item:text-emerald-600 dark:text-white">
-                        Product Knowledge
-                      </div>
-                      <div className="text-xs leading-tight text-gray-600 dark:text-slate-400">
-                        Articles, topics and operational guidance
                       </div>
                     </div>
                   </Link>
@@ -465,25 +445,6 @@ const Navbar: React.FC = () => {
                     <div className="flex flex-col">
                       <span className="text-sm font-bold uppercase tracking-widest">WasMan</span>
                       <span className="text-xs text-gray-600 dark:text-slate-400">Unified Security &amp; Surveillance Platform</span>
-                    </div>
-                    <ArrowRight className="ml-auto h-4 w-4 shrink-0" />
-                  </Link>
-                  <Link
-                    to="/connected-solutions/wasman#wasman-product-knowledge"
-                    aria-current={location.pathname.startsWith('/articles/') ? 'page' : undefined}
-                    onClick={(e) => handleLinkClick(e, '/connected-solutions/wasman#wasman-product-knowledge')}
-                    className={`flex items-center gap-4 rounded-xl border p-4 transition-colors ${
-                      location.pathname.startsWith('/articles/')
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200'
-                        : 'border-gray-100 bg-white text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white'
-                    }`}
-                  >
-                    <div className="rounded-lg bg-emerald-500/10 p-2 text-emerald-600">
-                      <BookOpen className="h-5 w-5" />
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="text-sm font-bold uppercase tracking-widest">Product Knowledge</span>
-                      <span className="text-xs text-gray-600 dark:text-slate-400">Articles, topics and operational guidance</span>
                     </div>
                     <ArrowRight className="ml-auto h-4 w-4 shrink-0" />
                   </Link>
