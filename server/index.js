@@ -55,6 +55,8 @@ const INDEXABLE_PATHS = new Set([
   '/articles/gps-fleet-vehicle-tracking',
   '/articles/boat-vessel-maritime-tracking',
   '/articles/coastal-sea-surveillance',
+  '/articles/cctv-ip-camera-integration',
+  '/articles/smart-sensors-alarms-access-control',
 ]);
 
 // Mirrors each page's <Seo> metadata so no-JS crawlers see the same title and description.
@@ -135,6 +137,16 @@ const PAGE_SEO = {
   '/articles/coastal-sea-surveillance': {
     title: 'Coastal & Sea Surveillance | WasMan',
     description: 'Explore how integrating available surveillance technologies can improve coastal and maritime visibility for security teams in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/cctv-ip-camera-integration': {
+    title: 'CCTV & IP Camera Integration | WasMan',
+    description: 'Explore how existing CCTV infrastructure and IP cameras can be connected for centralised video monitoring, remote visibility, camera health checks and coordinated security operations in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/smart-sensors-alarms-access-control': {
+    title: 'Smart Sensors, Alarms & Access Control | WasMan',
+    description: 'Explore how connected sensors, security alarms, access control and environmental monitoring can improve situational awareness, facility protection and incident response in Papua New Guinea.',
     type: 'article',
   },
 };

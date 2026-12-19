@@ -146,6 +146,48 @@ const WasManProductKnowledge: React.FC = () => (
             Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </span>
         </Link>
+
+        <Link
+          to="/articles/cctv-ip-camera-integration"
+          className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition hover:-translate-y-1 hover:border-[#1e6bb8]/40 hover:shadow-xl dark:border-white/10 dark:bg-[#0a0a0a]"
+        >
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <span className="rounded-full bg-[#1e6bb8]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#1e6bb8] dark:text-sky-300">
+              Part 1 · Topic 07
+            </span>
+            <BookOpen className="h-4 w-4 text-[#1e6bb8]" />
+          </div>
+          <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-[#1e6bb8] dark:text-white dark:group-hover:text-sky-300">
+            CCTV &amp; IP Camera Integration
+          </h3>
+          <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+            How existing CCTV infrastructure and IP cameras can be connected for centralised monitoring and remote visibility.
+          </p>
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e6bb8] dark:text-sky-300">
+            Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          </span>
+        </Link>
+
+        <Link
+          to="/articles/smart-sensors-alarms-access-control"
+          className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition hover:-translate-y-1 hover:border-[#1e6bb8]/40 hover:shadow-xl dark:border-white/10 dark:bg-[#0a0a0a]"
+        >
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <span className="rounded-full bg-[#1e6bb8]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#1e6bb8] dark:text-sky-300">
+              Part 1 · Topic 08
+            </span>
+            <BookOpen className="h-4 w-4 text-[#1e6bb8]" />
+          </div>
+          <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-[#1e6bb8] dark:text-white dark:group-hover:text-sky-300">
+            Smart Sensors, Alarms &amp; Access Control
+          </h3>
+          <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+            How connected sensors, alarms and access control can improve situational awareness and incident response.
+          </p>
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e6bb8] dark:text-sky-300">
+            Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          </span>
+        </Link>
       </div>
 
       <p className="mt-5 flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-slate-500">
