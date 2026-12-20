@@ -1067,6 +1067,9 @@ for (const [from, to] of Object.entries(legacySolutionRedirects)) {
 
 // Serve static assets from Vite dist/ folder
 app.get('/index.html', (req, res) => res.redirect(301, '/'));
+app.get('/assets/wasman-brochure.pdf', (req, res) => {
+  res.download(path.join(distPath, 'assets/wasman-brochure.pdf'), 'wasman-brochure.pdf');
+});
 app.use(express.static(distPath, { index: false }));
 
 // Health Check Endpoint (For internal database-aware deep testing)
