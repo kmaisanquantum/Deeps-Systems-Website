@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Video } from 'lucide-react';
+import { ArrowRight, BookOpen, Layers, Video } from 'lucide-react';
 import WasManMark from './WasManMark';
 
 const WasManProductKnowledge: React.FC = () => (
@@ -14,8 +14,9 @@ const WasManProductKnowledge: React.FC = () => (
           Practical articles for security organisations
         </h2>
         <p className="leading-relaxed text-gray-600 dark:text-slate-400">
-          Explore the operational, technical and commercial questions behind unified security operations in Papua New Guinea. Videos and
-          product images will be added as the series develops.
+          Explore the operational, technical and commercial questions behind unified security operations in Papua New Guinea. Part 1
+          covers the operational case; Part 2 begins with the platform architecture. Videos and product images will be added as the series
+          develops.
         </p>
       </div>
 
@@ -232,6 +233,49 @@ const WasManProductKnowledge: React.FC = () => (
             Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </span>
         </Link>
+      </div>
+
+      <div className="mt-14 border-t border-gray-200 pt-10 dark:border-white/10">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="mb-2 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-700 dark:text-cyan-300">
+              <Layers className="h-3.5 w-3.5" /> Part 2 — Connecting the technologies
+            </p>
+            <h3 className="font-montserrat text-2xl font-bold text-gray-900 dark:text-white md:text-3xl">
+              From operational case to platform architecture
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+              Part 2 examines how the technologies behind unified security operations can be connected, governed and implemented.
+            </p>
+          </div>
+          <span className="inline-flex w-fit items-center gap-2 rounded-full bg-cyan-500/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300">
+            <BookOpen className="h-3.5 w-3.5" /> Part 2 · 1 article
+          </span>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <Link
+            to="/articles/unified-security-surveillance-platform-connecting-technologies"
+            className="group flex flex-col rounded-2xl border border-cyan-200 bg-cyan-50/40 p-6 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-xl dark:border-cyan-500/20 dark:bg-cyan-500/[0.04]"
+          >
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <span className="rounded-full bg-cyan-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300">
+                Part 2 · Topic 01
+              </span>
+              <BookOpen className="h-4 w-4 text-cyan-600 dark:text-cyan-300" />
+            </div>
+            <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300">
+              Unified Security Surveillance Platform – Connecting the Technologies
+            </h3>
+            <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+              Understanding how multiple security technologies can be integrated into one centralised monitoring and management
+              environment.
+            </p>
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
+              Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+            </span>
+          </Link>
+        </div>
       </div>
 
       <p className="mt-5 flex items-center gap-2 text-xs font-semibold text-gray-500 dark:text-slate-500">

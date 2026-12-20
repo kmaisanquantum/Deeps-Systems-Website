@@ -59,6 +59,7 @@ const INDEXABLE_PATHS = new Set([
   '/articles/smart-sensors-alarms-access-control',
   '/articles/drone-surveillance-aerial-monitoring',
   '/articles/real-time-alerts-incident-management',
+  '/articles/unified-security-surveillance-platform-connecting-technologies',
 ]);
 
 // Mirrors each page's <Seo> metadata so no-JS crawlers see the same title and description.
@@ -159,6 +160,11 @@ const PAGE_SEO = {
   '/articles/real-time-alerts-incident-management': {
     title: 'Real-Time Alerts & Incident Management | WasMan',
     description: 'Explore how real-time alerts, centralised incident dashboards, response coordination and incident records can improve security visibility and accountability in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/unified-security-surveillance-platform-connecting-technologies': {
+    title: 'Unified Security Surveillance Platform – Connecting the Technologies | WasMan',
+    description: 'Understand how GPS, CCTV, sensors, alarms, access control, maritime and drone technologies can be integrated into one centralised security monitoring and management environment in Papua New Guinea.',
     type: 'article',
   },
 };

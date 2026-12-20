@@ -402,23 +402,23 @@ const RealTimeAlertsIncidentManagementPage: React.FC = () => (
         </Link>
 
         <Link
-          to="/connected-solutions/wasman"
+          to="/articles/unified-security-surveillance-platform-connecting-technologies"
           className="group flex flex-col rounded-2xl border border-cyan-200 bg-cyan-50/50 p-6 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-xl dark:border-cyan-500/20 dark:bg-cyan-500/[0.04]"
         >
           <div className="mb-3 flex items-center justify-between gap-3">
             <span className="rounded-full bg-cyan-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-700 dark:text-cyan-300">
-              Part 1 complete
+              Part 2 begins · Topic 2.1
             </span>
             <ArrowRight className="h-4 w-4 text-cyan-600 transition group-hover:translate-x-1 dark:text-cyan-300" />
           </div>
           <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300">
-            WasMan Product Knowledge
+            Unified Security Surveillance Platform – Connecting the Technologies
           </h3>
           <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
-            Explore the full Part 1 series and connected security capabilities from the WasMan overview.
+            How multiple security technologies can be integrated into one centralised monitoring and management environment.
           </p>
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
-            Back to WasMan <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+            Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </span>
         </Link>
       </div>
@@ -1078,20 +1078,20 @@ const RealTimeAlertsIncidentManagementPage: React.FC = () => (
       <div className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-white/10 dark:bg-white/[0.03]">
         <div className="mb-2 flex items-center gap-2">
           <Timer className="h-4 w-4 text-[#1e6bb8] dark:text-sky-300" />
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1e6bb8] dark:text-sky-300">Part 1 complete</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1e6bb8] dark:text-sky-300">Continue to Part 2</p>
         </div>
         <p className="font-montserrat text-lg font-bold leading-snug text-gray-900 dark:text-white">
-          Explore the full WasMan product knowledge series
+          Part 2 · Topic 2.1 | Unified Security Surveillance Platform – Connecting the Technologies
         </p>
         <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
-          Topics 01 to 10 cover the operational, technical and commercial questions behind unified security operations in Papua New
-          Guinea.
+          Part 1 is complete. Part 2 begins with the platform architecture that connects devices, data, integrations and operational
+          dashboards.
         </p>
         <Link
-          to="/connected-solutions/wasman"
+          to="/articles/unified-security-surveillance-platform-connecting-technologies"
           className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e6bb8] transition hover:text-[#0b3a6f] dark:text-sky-300"
         >
-          Back to WasMan <ArrowRight className="h-4 w-4" />
+          Read Topic 2.1 <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
     </ArticleSection>
