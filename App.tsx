@@ -16,6 +16,7 @@ import BoatVesselMaritimeTrackingPage from './pages/articles/BoatVesselMaritimeT
 import CoastalSeaSurveillancePage from './pages/articles/CoastalSeaSurveillancePage';
 import CctvIpCameraIntegrationPage from './pages/articles/CctvIpCameraIntegrationPage';
 import SmartSensorsAlarmsAccessControlPage from './pages/articles/SmartSensorsAlarmsAccessControlPage';
+import DroneSurveillanceAerialMonitoringPage from './pages/articles/DroneSurveillanceAerialMonitoringPage';
 import SolutionSectorPage from './pages/SolutionSectorPage';
 import { sectorBySlug } from './components/solutions/sectorData';
 import AdvantagePage from './pages/AdvantagePage';
@@ -53,6 +54,7 @@ const AppShell: React.FC = () => {
               <Route path="/articles/coastal-sea-surveillance" element={<CoastalSeaSurveillancePage />} />
               <Route path="/articles/cctv-ip-camera-integration" element={<CctvIpCameraIntegrationPage />} />
               <Route path="/articles/smart-sensors-alarms-access-control" element={<SmartSensorsAlarmsAccessControlPage />} />
+              <Route path="/articles/drone-surveillance-aerial-monitoring" element={<DroneSurveillanceAerialMonitoringPage />} />
               <Route path="/articles" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot/deepsconnect" element={<Navigate to="/connected-solutions/wasman" replace />} />

@@ -57,6 +57,7 @@ const INDEXABLE_PATHS = new Set([
   '/articles/coastal-sea-surveillance',
   '/articles/cctv-ip-camera-integration',
   '/articles/smart-sensors-alarms-access-control',
+  '/articles/drone-surveillance-aerial-monitoring',
 ]);
 
 // Mirrors each page's <Seo> metadata so no-JS crawlers see the same title and description.
@@ -147,6 +148,11 @@ const PAGE_SEO = {
   '/articles/smart-sensors-alarms-access-control': {
     title: 'Smart Sensors, Alarms & Access Control | WasMan',
     description: 'Explore how connected sensors, security alarms, access control and environmental monitoring can improve situational awareness, facility protection and incident response in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/drone-surveillance-aerial-monitoring': {
+    title: 'Drone Surveillance & Aerial Monitoring | WasMan',
+    description: 'Explore how drone surveillance and aerial monitoring can extend security visibility, support remote inspections and improve coordination across large or difficult-to-access environments in Papua New Guinea.',
     type: 'article',
   },
 };
