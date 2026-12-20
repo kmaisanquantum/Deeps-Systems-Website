@@ -336,23 +336,24 @@ const DroneSurveillanceAerialMonitoringPage: React.FC = () => (
         </Link>
 
         <Link
-          to="/connected-solutions/wasman"
+          to="/articles/real-time-alerts-incident-management"
           className="group flex flex-col rounded-2xl border border-cyan-200 bg-cyan-50/50 p-6 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-xl dark:border-cyan-500/20 dark:bg-cyan-500/[0.04]"
         >
           <div className="mb-3 flex items-center justify-between gap-3">
             <span className="rounded-full bg-cyan-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-700 dark:text-cyan-300">
-              Series overview
+              Next · Topic 10
             </span>
             <ArrowRight className="h-4 w-4 text-cyan-600 transition group-hover:translate-x-1 dark:text-cyan-300" />
           </div>
           <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300">
-            WasMan Product Knowledge
+            Real-Time Alerts &amp; Incident Management
           </h3>
           <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
-            Return to the WasMan overview to explore the full series and connected security capabilities.
+            How connected monitoring, intelligent notifications and coordinated incident management can improve security response and
+            accountability.
           </p>
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
-            Back to WasMan <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+            Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </span>
         </Link>
       </div>
@@ -1022,20 +1023,19 @@ const DroneSurveillanceAerialMonitoringPage: React.FC = () => (
       <div className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-white/10 dark:bg-white/[0.03]">
         <div className="mb-2 flex items-center gap-2">
           <Timer className="h-4 w-4 text-[#1e6bb8] dark:text-sky-300" />
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1e6bb8] dark:text-sky-300">Continue the series</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1e6bb8] dark:text-sky-300">Next topic</p>
         </div>
         <p className="font-montserrat text-lg font-bold leading-snug text-gray-900 dark:text-white">
-          Explore the full WasMan product knowledge series
+          Next topic: #WasMan 1.10 | Real-Time Alerts &amp; Incident Management
         </p>
         <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
-          Topics 01 to 09 cover the operational, technical and commercial questions behind unified security operations in Papua New
-          Guinea.
+          The final article in Part 1 brings alerts, notifications, response coordination and incident records into one operational view.
         </p>
         <Link
-          to="/connected-solutions/wasman"
+          to="/articles/real-time-alerts-incident-management"
           className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e6bb8] transition hover:text-[#0b3a6f] dark:text-sky-300"
         >
-          Back to WasMan <ArrowRight className="h-4 w-4" />
+          Read Topic 10 <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
     </ArticleSection>

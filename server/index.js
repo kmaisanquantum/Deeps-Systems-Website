@@ -58,6 +58,7 @@ const INDEXABLE_PATHS = new Set([
   '/articles/cctv-ip-camera-integration',
   '/articles/smart-sensors-alarms-access-control',
   '/articles/drone-surveillance-aerial-monitoring',
+  '/articles/real-time-alerts-incident-management',
 ]);
 
 // Mirrors each page's <Seo> metadata so no-JS crawlers see the same title and description.
@@ -153,6 +154,11 @@ const PAGE_SEO = {
   '/articles/drone-surveillance-aerial-monitoring': {
     title: 'Drone Surveillance & Aerial Monitoring | WasMan',
     description: 'Explore how drone surveillance and aerial monitoring can extend security visibility, support remote inspections and improve coordination across large or difficult-to-access environments in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/real-time-alerts-incident-management': {
+    title: 'Real-Time Alerts & Incident Management | WasMan',
+    description: 'Explore how real-time alerts, centralised incident dashboards, response coordination and incident records can improve security visibility and accountability in Papua New Guinea.',
     type: 'article',
   },
 };
