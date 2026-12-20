@@ -54,7 +54,7 @@ const WasManBrochure: React.FC = () => (
           <div className="flex flex-wrap items-center gap-3">
             <a
               href="/assets/wasman-brochure.pdf"
-              download
+              download="wasman-brochure.pdf"
               data-brochure-download
               className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-[#0b3a6f] transition hover:bg-blue-50"
             >
@@ -133,7 +133,7 @@ const WasManBrochure: React.FC = () => (
             </Link>
             <a
               href="/assets/wasman-brochure.pdf"
-              download
+              download="wasman-brochure.pdf"
               data-brochure-download
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"
             >
