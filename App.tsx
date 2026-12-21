@@ -19,6 +19,8 @@ import SmartSensorsAlarmsAccessControlPage from './pages/articles/SmartSensorsAl
 import DroneSurveillanceAerialMonitoringPage from './pages/articles/DroneSurveillanceAerialMonitoringPage';
 import RealTimeAlertsIncidentManagementPage from './pages/articles/RealTimeAlertsIncidentManagementPage';
 import UnifiedSecuritySurveillancePlatformPage from './pages/articles/UnifiedSecuritySurveillancePlatformPage';
+import Part2ArticlePage from './pages/articles/Part2ArticlePage';
+import { part2Articles } from './data/part2';
 import SolutionSectorPage from './pages/SolutionSectorPage';
 import { sectorBySlug } from './components/solutions/sectorData';
 import AdvantagePage from './pages/AdvantagePage';
@@ -59,6 +61,13 @@ const AppShell: React.FC = () => {
               <Route path="/articles/drone-surveillance-aerial-monitoring" element={<DroneSurveillanceAerialMonitoringPage />} />
               <Route path="/articles/real-time-alerts-incident-management" element={<RealTimeAlertsIncidentManagementPage />} />
               <Route path="/articles/unified-security-surveillance-platform-connecting-technologies" element={<UnifiedSecuritySurveillancePlatformPage />} />
+              {part2Articles.map((article) =>
+                React.createElement(Route, {
+                  key: article.slug,
+                  path: `/articles/${article.slug}`,
+                  element: <Part2ArticlePage article={article} />,
+                }),
+              )}
               <Route path="/articles" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot/deepsconnect" element={<Navigate to="/connected-solutions/wasman" replace />} />

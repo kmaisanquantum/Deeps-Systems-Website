@@ -490,23 +490,24 @@ const UnifiedSecuritySurveillancePlatformPage: React.FC = () => (
         </Link>
 
         <Link
-          to="/connected-solutions/wasman"
+          to="/articles/system-architecture-connectivity-data-integration"
           className="group flex flex-col rounded-2xl border border-cyan-200 bg-cyan-50/50 p-6 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-xl dark:border-cyan-500/20 dark:bg-cyan-500/[0.04]"
         >
           <div className="mb-3 flex items-center justify-between gap-3">
             <span className="rounded-full bg-cyan-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-700 dark:text-cyan-300">
-              Part 2 begins
+              Next · Topic 2.2
             </span>
             <ArrowRight className="h-4 w-4 text-cyan-600 transition group-hover:translate-x-1 dark:text-cyan-300" />
           </div>
           <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300">
-            WasMan Product Knowledge
+            System Architecture, Connectivity &amp; Data Integration
           </h3>
           <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
-            Return to the WasMan overview to explore Part 1 and the developing Part 2 technology series.
+            Understanding the architecture that connects devices, communications, applications and information into one unified security
+            environment.
           </p>
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
-            Back to WasMan <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+            Read Topic 2.2 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </span>
         </Link>
       </div>
@@ -1175,20 +1176,20 @@ const UnifiedSecuritySurveillancePlatformPage: React.FC = () => (
       <div className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-white/10 dark:bg-white/[0.03]">
         <div className="mb-2 flex items-center gap-2">
           <Layers className="h-4 w-4 text-[#1e6bb8] dark:text-sky-300" />
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1e6bb8] dark:text-sky-300">Part 2 continues</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1e6bb8] dark:text-sky-300">Next in Part 2</p>
         </div>
         <p className="font-montserrat text-lg font-bold leading-snug text-gray-900 dark:text-white">
-          Explore the WasMan product knowledge series
+          System Architecture, Connectivity &amp; Data Integration
         </p>
         <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
-          Part 1 covers the operational case for unified security. Part 2 begins with the platform architecture and will continue into
-          the technical and implementation questions behind connected security operations.
+          Continue to Topic 2.2 to examine the device, connectivity, integration, data, application and access layers that connect a
+          unified security platform.
         </p>
         <Link
-          to="/connected-solutions/wasman"
+          to="/articles/system-architecture-connectivity-data-integration"
           className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1e6bb8] transition hover:text-[#0b3a6f] dark:text-sky-300"
         >
-          Back to WasMan <ArrowRight className="h-4 w-4" />
+          Read Topic 2.2 <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
     </ArticleSection>

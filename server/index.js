@@ -60,6 +60,15 @@ const INDEXABLE_PATHS = new Set([
   '/articles/drone-surveillance-aerial-monitoring',
   '/articles/real-time-alerts-incident-management',
   '/articles/unified-security-surveillance-platform-connecting-technologies',
+  '/articles/system-architecture-connectivity-data-integration',
+  '/articles/device-management-iot-communication',
+  '/articles/centralised-monitoring-control-room-operations',
+  '/articles/video-management-intelligent-surveillance',
+  '/articles/gps-fleet-maritime-data-integration',
+  '/articles/smart-automation-event-processing',
+  '/articles/security-access-control-data-protection',
+  '/articles/cloud-infrastructure-hosting-scalability',
+  '/articles/deployment-operations-commercial-applications',
 ]);
 
 // Mirrors each page's <Seo> metadata so no-JS crawlers see the same title and description.
@@ -165,6 +174,51 @@ const PAGE_SEO = {
   '/articles/unified-security-surveillance-platform-connecting-technologies': {
     title: 'Unified Security Surveillance Platform – Connecting the Technologies | WasMan',
     description: 'Understand how GPS, CCTV, sensors, alarms, access control, maritime and drone technologies can be integrated into one centralised security monitoring and management environment in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/system-architecture-connectivity-data-integration': {
+    title: 'System Architecture, Connectivity & Data Integration | WasMan',
+    description: 'Explore the architecture behind a unified security platform: device, connectivity, integration, data, application and access layers, with practical considerations for Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/device-management-iot-communication': {
+    title: 'Device Management & IoT Communication | WasMan',
+    description: 'Learn how connected security devices can be registered, monitored, configured and maintained, and how IoT communication methods support a coordinated platform in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/centralised-monitoring-control-room-operations': {
+    title: 'Centralised Monitoring & Control Room Operations | WasMan',
+    description: 'Explore how a centralised security control room can coordinate CCTV, GPS, alarms, access control, patrols and incident response across multiple sites in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/video-management-intelligent-surveillance': {
+    title: 'Video Management & Intelligent Surveillance | WasMan',
+    description: 'Understand video management systems, live monitoring, recording, camera integration, event review, analytics, storage and privacy considerations for security operations in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/gps-fleet-maritime-data-integration': {
+    title: 'GPS, Fleet & Maritime Data Integration | WasMan',
+    description: 'Explore how GPS tracking, fleet telemetry, geofencing and maritime visibility can add location context to a unified security platform, including PNG connectivity considerations.',
+    type: 'article',
+  },
+  '/articles/smart-automation-event-processing': {
+    title: 'Smart Automation & Event Processing | WasMan',
+    description: 'Learn how event processing, alert prioritisation, automation rules, escalation and human oversight can turn connected security data into coordinated action in Papua New Guinea.',
+    type: 'article',
+  },
+  '/articles/security-access-control-data-protection': {
+    title: 'Security, Access Control & Data Protection | WasMan',
+    description: 'Learn how authentication, role-based access, tenant separation, audit logging, data retention and cybersecurity controls can protect a unified security platform and client data.',
+    type: 'article',
+  },
+  '/articles/cloud-infrastructure-hosting-scalability': {
+    title: 'Cloud Infrastructure, Hosting & Scalability | WasMan',
+    description: 'Plan reliable security platform infrastructure: application hosting, databases, video storage, bandwidth, cloud, on-premises, hybrid, edge, backup and scalability for PNG operations.',
+    type: 'article',
+  },
+  '/articles/deployment-operations-commercial-applications': {
+    title: 'Deployment, Operations & Commercial Applications | WasMan',
+    description: 'Plan security platform deployment, integration, testing, training, support and commercial service models, with practical considerations for Papua New Guinea security companies.',
     type: 'article',
   },
 };

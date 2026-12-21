@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Layers, Video } from 'lucide-react';
 import WasManMark from './WasManMark';
+import { part2Sequence } from '../../data/part2';
 
 const WasManProductKnowledge: React.FC = () => (
   <section id="wasman-product-knowledge" className="scroll-mt-28 bg-gray-50 px-5 py-16 dark:bg-white/[0.02] md:px-6 md:py-24">
@@ -249,32 +250,32 @@ const WasManProductKnowledge: React.FC = () => (
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-cyan-500/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300">
-            <BookOpen className="h-3.5 w-3.5" /> Part 2 · 1 article
+            <BookOpen className="h-3.5 w-3.5" /> Part 2 · {part2Sequence.length} articles
           </span>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
-          <Link
-            to="/articles/unified-security-surveillance-platform-connecting-technologies"
-            className="group flex flex-col rounded-2xl border border-cyan-200 bg-cyan-50/40 p-6 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-xl dark:border-cyan-500/20 dark:bg-cyan-500/[0.04]"
-          >
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <span className="rounded-full bg-cyan-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300">
-                Part 2 · Topic 01
+          {part2Sequence.map((article) => (
+            <Link
+              key={article.to}
+              to={article.to}
+              className="group flex flex-col rounded-2xl border border-cyan-200 bg-cyan-50/40 p-6 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-xl dark:border-cyan-500/20 dark:bg-cyan-500/[0.04]"
+            >
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <span className="rounded-full bg-cyan-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300">
+                  {article.cardLabel}
+                </span>
+                <BookOpen className="h-4 w-4 text-cyan-600 dark:text-cyan-300" />
+              </div>
+              <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300">
+                {article.title}
+              </h3>
+              <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">{article.summary}</p>
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
+                Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </span>
-              <BookOpen className="h-4 w-4 text-cyan-600 dark:text-cyan-300" />
-            </div>
-            <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300">
-              Unified Security Surveillance Platform – Connecting the Technologies
-            </h3>
-            <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
-              Understanding how multiple security technologies can be integrated into one centralised monitoring and management
-              environment.
-            </p>
-            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
-              Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-            </span>
-          </Link>
+            </Link>
+          ))}
         </div>
       </div>
 
