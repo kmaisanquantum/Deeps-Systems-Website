@@ -928,6 +928,22 @@ const SmartSensorsAlarmsAccessControlPage: React.FC = () => (
         For PNG commercial and industrial environments, a phased approach is often the most realistic. Start with the sites and assets
         that matter most, use supported equipment where possible, and build procedures that operators can follow consistently.
       </p>
+      <div className="rounded-2xl border border-cyan-200 bg-cyan-50/50 p-5 dark:border-cyan-500/20 dark:bg-cyan-500/[0.04]">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-700 dark:text-cyan-300">Continue the series</p>
+        <p className="mt-1 font-montserrat text-lg font-bold leading-snug text-gray-900 dark:text-white">
+          Part 2 — Connecting the technologies
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
+          Explore how cameras, sensors, alarms, access control, GPS, maritime and drone technologies can come together in one
+          unified security environment.
+        </p>
+        <Link
+          to="/articles/unified-security-surveillance-platform-connecting-technologies"
+          className="mt-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cyan-700 transition hover:text-cyan-900 dark:text-cyan-300"
+        >
+          Read Part 2 · Topic 01 <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
       <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-5 dark:border-white/10 dark:bg-white/5">
         <div className="mb-2 flex items-center gap-2">
           <Eye className="h-4 w-4 text-[#1e6bb8] dark:text-sky-300" />
