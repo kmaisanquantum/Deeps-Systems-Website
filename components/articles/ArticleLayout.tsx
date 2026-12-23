@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronRight, Linkedin, Mail, Twitter } from 'lucide-react';
+import { ArrowRight, ChevronRight, Mail } from 'lucide-react';
 import Seo from '../Seo';
+import SocialShare from '../SocialShare';
 import WasManMark from '../iot/WasManMark';
 
 export interface ArticleContentLink {
@@ -40,9 +41,6 @@ const ArticleLayout: React.FC<ArticleLayoutProps> = ({
   related,
   seo,
 }) => {
-  const shareText = encodeURIComponent(title);
-  const shareUrl = encodeURIComponent(seo.canonicalUrl);
-
   return (
     <div className="bg-white pt-16 dark:bg-[#0a0a0a] sm:pt-24">
       <Seo
@@ -162,34 +160,12 @@ const ArticleLayout: React.FC<ArticleLayoutProps> = ({
           <article className="min-w-0 w-full max-w-3xl">
             {children}
 
-            <div className="mt-12 flex flex-wrap items-center gap-3 border-t border-gray-200 pt-6 dark:border-white/10">
-              <span className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-slate-400">Share this article</span>
-              <a
-                href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Share on LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-gray-500 transition hover:border-[#1e6bb8]/40 hover:text-[#1e6bb8] dark:border-white/10 dark:text-slate-400"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
-              <a
-                href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}`}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Share on X"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-gray-500 transition hover:border-[#1e6bb8]/40 hover:text-[#1e6bb8] dark:border-white/10 dark:text-slate-400"
-              >
-                <Twitter className="h-4 w-4" />
-              </a>
-              <a
-                href={`mailto:?subject=${shareText}&body=${shareUrl}`}
-                aria-label="Share by email"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-gray-500 transition hover:border-[#1e6bb8]/40 hover:text-[#1e6bb8] dark:border-white/10 dark:text-slate-400"
-              >
-                <Mail className="h-4 w-4" />
-              </a>
-            </div>
+            <SocialShare
+              url={seo.canonicalUrl}
+              title={title}
+              accent="blue"
+              className="mt-12"
+            />
           </article>
         </div>
       </div>
