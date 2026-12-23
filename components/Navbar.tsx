@@ -22,6 +22,8 @@ const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileActiveSubmenu, setMobileActiveSubmenu] = useState<string | null>(null);
+  const [insightsSeriesOpen, setInsightsSeriesOpen] = useState(false);
+  const [mobileSeriesOpen, setMobileSeriesOpen] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const location = useLocation();
   const isWasManSection =
@@ -45,7 +47,21 @@ const Navbar: React.FC = () => {
     setIsMobileMenuOpen(false);
     setMobileActiveSubmenu(null);
     setActiveDropdown(null);
+    setInsightsSeriesOpen(false);
+    setMobileSeriesOpen(false);
   }, [location]);
+
+  useEffect(() => {
+    if (activeDropdown !== 'insights') {
+      setInsightsSeriesOpen(false);
+    }
+  }, [activeDropdown]);
+
+  useEffect(() => {
+    if (mobileActiveSubmenu !== 'insights') {
+      setMobileSeriesOpen(false);
+    }
+  }, [mobileActiveSubmenu]);
 
   // Lock background scroll while the mobile menu is open
   useEffect(() => {
@@ -335,7 +351,7 @@ const Navbar: React.FC = () => {
                         Insights &amp; Perspectives
                       </p>
                       <p className="text-xs leading-snug text-gray-600 dark:text-slate-400">
-                        {SERIES_TITLE}
+                        Thought leadership &amp; publications
                       </p>
                     </div>
                     <Link
@@ -346,27 +362,60 @@ const Navbar: React.FC = () => {
                       All articles <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
-                    {insightsItems.map((item) => (
-                      <Link
-                        key={item.part}
-                        to={item.href}
-                        aria-current={location.pathname === item.href ? 'page' : undefined}
-                        onClick={(e) => handleLinkClick(e, item.href)}
-                        className={`flex items-start gap-3 rounded-xl p-2.5 transition-colors ${
-                          location.pathname === item.href
-                            ? 'bg-emerald-50 dark:bg-emerald-500/10'
-                            : 'hover:bg-emerald-50 dark:hover:bg-white/5'
-                        }`}
-                      >
-                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
-                          {item.part}
+                  <div className="rounded-xl border border-gray-100 bg-gray-50/70 dark:border-white/10 dark:bg-white/[0.02]">
+                    <button
+                      type="button"
+                      onClick={() => setInsightsSeriesOpen((open) => !open)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                          setActiveDropdown(null);
+                          setInsightsSeriesOpen(false);
+                          insightsToggleRef.current?.focus();
+                        }
+                      }}
+                      aria-expanded={insightsSeriesOpen}
+                      aria-controls="desktop-insights-series"
+                      className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition-colors hover:bg-emerald-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 dark:hover:bg-white/5"
+                    >
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                        <BookOpen className="h-4 w-4" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-bold leading-snug text-gray-900 dark:text-white">
+                          {SERIES_TITLE}
                         </span>
-                        <span className="text-xs font-semibold leading-snug text-gray-800 dark:text-slate-200">
-                          {item.shortTitle}
+                        <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500 dark:text-slate-400">
+                          10-part series
                         </span>
-                      </Link>
-                    ))}
+                      </span>
+                      <ChevronDown className={`h-4 w-4 shrink-0 text-gray-500 transition-transform dark:text-slate-400 ${insightsSeriesOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    {insightsSeriesOpen && (
+                      <div id="desktop-insights-series" className="border-t border-gray-100 p-2 dark:border-white/10">
+                        <div className="grid grid-cols-1 gap-1 md:grid-cols-2">
+                          {insightsItems.map((item) => (
+                            <Link
+                              key={item.part}
+                              to={item.href}
+                              aria-current={location.pathname === item.href ? 'page' : undefined}
+                              onClick={(e) => handleLinkClick(e, item.href)}
+                              className={`flex items-start gap-3 rounded-xl p-2.5 transition-colors ${
+                                location.pathname === item.href
+                                  ? 'bg-emerald-50 dark:bg-emerald-500/10'
+                                  : 'hover:bg-emerald-50 dark:hover:bg-white/5'
+                              }`}
+                            >
+                              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                                {item.part}
+                              </span>
+                              <span className="text-xs font-semibold leading-snug text-gray-800 dark:text-slate-200">
+                                {item.shortTitle}
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -566,36 +615,58 @@ const Navbar: React.FC = () => {
 
               {mobileActiveSubmenu === 'insights' && (
                 <div className="grid grid-cols-1 gap-2 pt-2 px-1">
-                  <p className="px-1 pb-1 text-[11px] font-semibold leading-snug text-gray-500 dark:text-slate-400">
-                    {SERIES_TITLE}
-                  </p>
-                  <Link
-                    to="/insights"
-                    aria-current={location.pathname === '/insights' ? 'page' : undefined}
-                    onClick={(e) => handleLinkClick(e, '/insights')}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm font-bold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200"
+                  <button
+                    type="button"
+                    onClick={() => setMobileSeriesOpen((open) => !open)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') setMobileSeriesOpen(false);
+                    }}
+                    aria-expanded={mobileSeriesOpen}
+                    aria-controls="mobile-insights-series"
+                    className="flex w-full items-start gap-3 rounded-xl border border-gray-100 bg-white p-3.5 text-left transition-colors hover:border-emerald-200 hover:bg-emerald-50/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 dark:border-white/10 dark:bg-white/5 dark:hover:border-emerald-500/30 dark:hover:bg-emerald-500/5"
                   >
-                    Series overview
-                    <ArrowRight className="h-4 w-4 shrink-0" />
-                  </Link>
-                  {insightsItems.map((item) => (
-                    <Link
-                      key={item.part}
-                      to={item.href}
-                      aria-current={location.pathname === item.href ? 'page' : undefined}
-                      onClick={(e) => handleLinkClick(e, item.href)}
-                      className={`flex items-start gap-3 rounded-xl border p-3.5 transition-colors ${
-                        location.pathname === item.href
-                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200'
-                          : 'border-gray-100 bg-white text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white'
-                      }`}
-                    >
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
-                        {item.part}
+                    <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold leading-snug text-gray-900 dark:text-white">
+                        {SERIES_TITLE}
                       </span>
-                      <span className="text-sm font-semibold leading-snug">{item.shortTitle}</span>
-                    </Link>
-                  ))}
+                      <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500 dark:text-slate-400">
+                        10-part series
+                      </span>
+                    </span>
+                    <ChevronDown className={`mt-0.5 h-4 w-4 shrink-0 text-gray-500 transition-transform dark:text-slate-400 ${mobileSeriesOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  {mobileSeriesOpen && (
+                    <div id="mobile-insights-series" className="grid grid-cols-1 gap-2">
+                      <Link
+                        to="/insights"
+                        aria-current={location.pathname === '/insights' ? 'page' : undefined}
+                        onClick={(e) => handleLinkClick(e, '/insights')}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm font-bold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200"
+                      >
+                        Series overview
+                        <ArrowRight className="h-4 w-4 shrink-0" />
+                      </Link>
+                      {insightsItems.map((item) => (
+                        <Link
+                          key={item.part}
+                          to={item.href}
+                          aria-current={location.pathname === item.href ? 'page' : undefined}
+                          onClick={(e) => handleLinkClick(e, item.href)}
+                          className={`flex items-start gap-3 rounded-xl border p-3.5 transition-colors ${
+                            location.pathname === item.href
+                              ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200'
+                              : 'border-gray-100 bg-white text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white'
+                          }`}
+                        >
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                            {item.part}
+                          </span>
+                          <span className="text-sm font-semibold leading-snug">{item.shortTitle}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
