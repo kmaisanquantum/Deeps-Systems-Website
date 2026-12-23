@@ -14,6 +14,9 @@ import {
   Monitor
 } from 'lucide-react';
 import { sectors } from './solutions/sectorData';
+import { insightSeriesItems } from '../data/insights';
+
+export const insightsItems = insightSeriesItems;
 
 export const servicesItems = sectors.map((sector) => ({
   name: sector.name,

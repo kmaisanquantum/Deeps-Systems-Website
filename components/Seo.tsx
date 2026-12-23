@@ -9,6 +9,9 @@ interface SeoProps {
   imageUrl?: string;
   type?: string;
   schema?: object | string;
+  publishedTime?: string;
+  articleSection?: string;
+  tags?: string[];
 }
 
 const Seo: React.FC<SeoProps> = ({
@@ -18,7 +21,10 @@ const Seo: React.FC<SeoProps> = ({
   robots = "index, follow",
   imageUrl = "https://dspng.tech/assets/logo.jpg",
   type = "website",
-  schema
+  schema,
+  publishedTime,
+  articleSection,
+  tags,
 }) => {
   const schemaString = schema
     ? typeof schema === 'string'
@@ -40,6 +46,12 @@ const Seo: React.FC<SeoProps> = ({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={imageUrl} />
+      <meta property="og:site_name" content="Deeps Systems" />
+      {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+      {articleSection && <meta property="article:section" content={articleSection} />}
+      {tags?.map((tag) => (
+        <meta key={tag} property="article:tag" content={tag} />
+      ))}
 
       {/* Twitter */}
       <meta property="twitter:card" content="summary_large_image" />
