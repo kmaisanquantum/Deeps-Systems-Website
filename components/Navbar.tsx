@@ -13,6 +13,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { servicesItems, advantageItems, insightsItems } from './navbarData';
+import { SERIES_TITLE } from '../data/insights';
 
 export const NAVBAR_HEIGHT_MOBILE_CLASS = 'pt-[64px]';
 
@@ -333,8 +334,8 @@ const Navbar: React.FC = () => {
                       <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
                         Insights &amp; Perspectives
                       </p>
-                      <p className="text-xs text-gray-600 dark:text-slate-400">
-                        Digital Transformation &amp; Access to Justice in Rural PNG
+                      <p className="text-xs leading-snug text-gray-600 dark:text-slate-400">
+                        {SERIES_TITLE}
                       </p>
                     </div>
                     <Link
@@ -565,6 +566,9 @@ const Navbar: React.FC = () => {
 
               {mobileActiveSubmenu === 'insights' && (
                 <div className="grid grid-cols-1 gap-2 pt-2 px-1">
+                  <p className="px-1 pb-1 text-[11px] font-semibold leading-snug text-gray-500 dark:text-slate-400">
+                    {SERIES_TITLE}
+                  </p>
                   <Link
                     to="/insights"
                     aria-current={location.pathname === '/insights' ? 'page' : undefined}
