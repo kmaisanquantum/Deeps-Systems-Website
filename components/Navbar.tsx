@@ -14,6 +14,13 @@ import {
 } from 'lucide-react';
 import { servicesItems, advantageItems, insightsItems } from './navbarData';
 import { SERIES_TITLE } from '../data/insights';
+import {
+  WASMAN_SERIES_TITLE,
+  WASMAN_SERIES_URL,
+  wasmanArticleCount,
+  wasmanPart1Articles,
+  wasmanPart2Articles,
+} from '../data/wasmanArticles';
 
 export const NAVBAR_HEIGHT_MOBILE_CLASS = 'pt-[64px]';
 
@@ -23,15 +30,18 @@ const Navbar: React.FC = () => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileActiveSubmenu, setMobileActiveSubmenu] = useState<string | null>(null);
   const [insightsSeriesOpen, setInsightsSeriesOpen] = useState(false);
+  const [wasmanSeriesOpen, setWasmanSeriesOpen] = useState(false);
   const [mobileSeriesOpen, setMobileSeriesOpen] = useState(false);
+  const [mobileWasmanSeriesOpen, setMobileWasmanSeriesOpen] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const location = useLocation();
   const isWasManSection =
     location.pathname === '/connected-solutions/wasman' ||
-    location.pathname.startsWith('/connected-solutions/wasman/') ||
-    location.pathname.startsWith('/articles/');
+    location.pathname.startsWith('/connected-solutions/wasman/');
   const isInsightsSection =
-    location.pathname === '/insights' || location.pathname.startsWith('/insights/');
+    location.pathname === '/insights' ||
+    location.pathname.startsWith('/insights/') ||
+    location.pathname.startsWith('/articles/');
   const leaveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const insightsToggleRef = useRef<HTMLButtonElement | null>(null);
 
@@ -48,18 +58,22 @@ const Navbar: React.FC = () => {
     setMobileActiveSubmenu(null);
     setActiveDropdown(null);
     setInsightsSeriesOpen(false);
+    setWasmanSeriesOpen(false);
     setMobileSeriesOpen(false);
+    setMobileWasmanSeriesOpen(false);
   }, [location]);
 
   useEffect(() => {
     if (activeDropdown !== 'insights') {
       setInsightsSeriesOpen(false);
+      setWasmanSeriesOpen(false);
     }
   }, [activeDropdown]);
 
   useEffect(() => {
     if (mobileActiveSubmenu !== 'insights') {
       setMobileSeriesOpen(false);
+      setMobileWasmanSeriesOpen(false);
     }
   }, [mobileActiveSubmenu]);
 
@@ -344,7 +358,7 @@ const Navbar: React.FC = () => {
               <div
                 className="absolute top-full right-0 pt-2 w-[min(44rem,calc(100vw-2rem))] z-50"
               >
-                <div className="bg-white dark:bg-[#0d0d0d] rounded-2xl border border-gray-100 dark:border-white/10 shadow-2xl p-4 animate-in fade-in slide-in-from-top-2 duration-200">
+                <div className="bg-white dark:bg-[#0d0d0d] rounded-2xl border border-gray-100 dark:border-white/10 shadow-2xl p-4 animate-in fade-in slide-in-from-top-2 duration-200 max-h-[calc(100vh-7rem)] overflow-y-auto">
                   <div className="mb-3 flex items-center justify-between gap-3 px-2">
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
@@ -365,7 +379,10 @@ const Navbar: React.FC = () => {
                   <div className="rounded-xl border border-gray-100 bg-gray-50/70 dark:border-white/10 dark:bg-white/[0.02]">
                     <button
                       type="button"
-                      onClick={() => setInsightsSeriesOpen((open) => !open)}
+                      onClick={() => {
+                        setInsightsSeriesOpen((open) => !open);
+                        setWasmanSeriesOpen(false);
+                      }}
                       onKeyDown={(e) => {
                         if (e.key === 'Escape') {
                           setActiveDropdown(null);
@@ -414,6 +431,94 @@ const Navbar: React.FC = () => {
                             </Link>
                           ))}
                         </div>
+                      </div>
+                    )}
+                  </div>
+                  <div className="mt-2 rounded-xl border border-gray-100 bg-gray-50/70 dark:border-white/10 dark:bg-white/[0.02]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setWasmanSeriesOpen((open) => !open);
+                        setInsightsSeriesOpen(false);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                          setActiveDropdown(null);
+                          setWasmanSeriesOpen(false);
+                          insightsToggleRef.current?.focus();
+                        }
+                      }}
+                      aria-expanded={wasmanSeriesOpen}
+                      aria-controls="desktop-wasman-series"
+                      className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition-colors hover:bg-sky-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 dark:hover:bg-white/5"
+                    >
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-500/10 text-sky-700 dark:text-sky-300">
+                        <Shield className="h-4 w-4" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-bold leading-snug text-gray-900 dark:text-white">
+                          {WASMAN_SERIES_TITLE}
+                        </span>
+                        <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500 dark:text-slate-400">
+                          {wasmanArticleCount} articles · Part 1 &amp; 2
+                        </span>
+                      </span>
+                      <ChevronDown className={`h-4 w-4 shrink-0 text-gray-500 transition-transform dark:text-slate-400 ${wasmanSeriesOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    {wasmanSeriesOpen && (
+                      <div id="desktop-wasman-series" className="border-t border-gray-100 p-2 dark:border-white/10">
+                        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                          {[
+                            {
+                              part: 1,
+                              label: 'Part 1 · The operational case',
+                              articles: wasmanPart1Articles,
+                              accent: 'text-[#1e6bb8] dark:text-sky-300',
+                            },
+                            {
+                              part: 2,
+                              label: 'Part 2 · Connecting the technologies',
+                              articles: wasmanPart2Articles,
+                              accent: 'text-cyan-700 dark:text-cyan-300',
+                            },
+                          ].map((group) => (
+                            <div key={group.part}>
+                              <p className={`mb-1 px-2 text-[10px] font-bold uppercase tracking-[0.16em] ${group.accent}`}>
+                                {group.label}
+                              </p>
+                              <div className="grid gap-1">
+                                {group.articles.map((article) => (
+                                  <Link
+                                    key={article.id}
+                                    to={article.href}
+                                    aria-current={location.pathname === article.href ? 'page' : undefined}
+                                    onClick={(e) => handleLinkClick(e, article.href)}
+                                    className={`flex items-start gap-2.5 rounded-lg p-2 transition-colors ${
+                                      location.pathname === article.href
+                                        ? 'bg-sky-50 dark:bg-sky-500/10'
+                                        : 'hover:bg-sky-50 dark:hover:bg-white/5'
+                                    }`}
+                                  >
+                                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-sky-500/10 text-[9px] font-extrabold text-sky-700 dark:text-sky-300">
+                                      {article.number}
+                                    </span>
+                                    <span className="text-xs font-semibold leading-snug text-gray-800 dark:text-slate-200">
+                                      {article.shortTitle}
+                                    </span>
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        <Link
+                          to={WASMAN_SERIES_URL}
+                          onClick={(e) => handleLinkClick(e, WASMAN_SERIES_URL)}
+                          className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-bold text-sky-700 transition hover:bg-sky-100 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200 dark:hover:bg-sky-500/15"
+                        >
+                          Series overview
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
                       </div>
                     )}
                   </div>
@@ -617,7 +722,10 @@ const Navbar: React.FC = () => {
                 <div className="grid grid-cols-1 gap-2 pt-2 px-1">
                   <button
                     type="button"
-                    onClick={() => setMobileSeriesOpen((open) => !open)}
+                    onClick={() => {
+                      setMobileSeriesOpen((open) => !open);
+                      setMobileWasmanSeriesOpen(false);
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === 'Escape') setMobileSeriesOpen(false);
                     }}
@@ -664,6 +772,71 @@ const Navbar: React.FC = () => {
                           </span>
                           <span className="text-sm font-semibold leading-snug">{item.shortTitle}</span>
                         </Link>
+                      ))}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileWasmanSeriesOpen((open) => !open);
+                      setMobileSeriesOpen(false);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') setMobileWasmanSeriesOpen(false);
+                    }}
+                    aria-expanded={mobileWasmanSeriesOpen}
+                    aria-controls="mobile-wasman-series"
+                    className="flex w-full items-start gap-3 rounded-xl border border-gray-100 bg-white p-3.5 text-left transition-colors hover:border-sky-200 hover:bg-sky-50/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 dark:border-white/10 dark:bg-white/5 dark:hover:border-sky-500/30 dark:hover:bg-sky-500/5"
+                  >
+                    <Shield className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold leading-snug text-gray-900 dark:text-white">
+                        {WASMAN_SERIES_TITLE}
+                      </span>
+                      <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500 dark:text-slate-400">
+                        {wasmanArticleCount} articles · Part 1 &amp; 2
+                      </span>
+                    </span>
+                    <ChevronDown className={`mt-0.5 h-4 w-4 shrink-0 text-gray-500 transition-transform dark:text-slate-400 ${mobileWasmanSeriesOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  {mobileWasmanSeriesOpen && (
+                    <div id="mobile-wasman-series" className="grid grid-cols-1 gap-2">
+                      <Link
+                        to={WASMAN_SERIES_URL}
+                        aria-current={location.pathname === WASMAN_SERIES_URL ? 'page' : undefined}
+                        onClick={(e) => handleLinkClick(e, WASMAN_SERIES_URL)}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50 p-3.5 text-sm font-bold text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200"
+                      >
+                        Series overview
+                        <ArrowRight className="h-4 w-4 shrink-0" />
+                      </Link>
+                      {[
+                        { part: 1, label: 'Part 1 · The operational case', articles: wasmanPart1Articles },
+                        { part: 2, label: 'Part 2 · Connecting the technologies', articles: wasmanPart2Articles },
+                      ].map((group) => (
+                        <div key={group.part} className="grid gap-2">
+                          <p className="px-1 pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500 dark:text-slate-400">
+                            {group.label}
+                          </p>
+                          {group.articles.map((article) => (
+                            <Link
+                              key={article.id}
+                              to={article.href}
+                              aria-current={location.pathname === article.href ? 'page' : undefined}
+                              onClick={(e) => handleLinkClick(e, article.href)}
+                              className={`flex items-start gap-3 rounded-xl border p-3.5 transition-colors ${
+                                location.pathname === article.href
+                                  ? 'border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200'
+                                  : 'border-gray-100 bg-white text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white'
+                              }`}
+                            >
+                              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-sky-500/10 text-[10px] font-extrabold text-sky-700 dark:text-sky-300">
+                                {article.number}
+                              </span>
+                              <span className="text-sm font-semibold leading-snug">{article.shortTitle}</span>
+                            </Link>
+                          ))}
+                        </div>
                       ))}
                     </div>
                   )}
