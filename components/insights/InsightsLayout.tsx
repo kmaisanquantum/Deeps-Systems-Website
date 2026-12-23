@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -9,12 +9,9 @@ import {
   ChevronRight,
   Clock,
   Info,
-  Linkedin,
-  Link2,
-  Mail,
-  Twitter,
 } from 'lucide-react';
 import Seo from '../Seo';
+import SocialShare from '../SocialShare';
 import InsightIllustration from './InsightIllustration';
 import { InsightSectionRenderer } from './InsightBlocks';
 import {
@@ -35,24 +32,11 @@ interface InsightsLayoutProps {
 const SITE_URL = 'https://dspng.tech';
 
 const InsightsLayout: React.FC<InsightsLayoutProps> = ({ article }) => {
-  const [copied, setCopied] = useState(false);
   const { previous, next } = getAdjacentInsights(article.part);
   const related = article.related
     .map((part) => getInsightByPart(part))
     .filter((item): item is InsightArticle => Boolean(item));
   const canonicalUrl = `${SITE_URL}${insightHref(article)}`;
-  const shareText = encodeURIComponent(`${article.title} — ${SERIES_TITLE}`);
-  const shareUrl = encodeURIComponent(canonicalUrl);
-
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(canonicalUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  };
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -250,45 +234,12 @@ const InsightsLayout: React.FC<InsightsLayoutProps> = ({ article }) => {
               </ul>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-gray-200 pt-6 dark:border-white/10">
-              <span className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-slate-400">
-                Share this article
-              </span>
-              <a
-                href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Share on LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-gray-500 transition hover:border-emerald-500/40 hover:text-emerald-600 dark:border-white/10 dark:text-slate-400"
-              >
-                <Linkedin className="h-4 w-4" />
-              </a>
-              <a
-                href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}`}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Share on X"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-gray-500 transition hover:border-emerald-500/40 hover:text-emerald-600 dark:border-white/10 dark:text-slate-400"
-              >
-                <Twitter className="h-4 w-4" />
-              </a>
-              <a
-                href={`mailto:?subject=${encodeURIComponent(article.title)}&body=${shareUrl}`}
-                aria-label="Share by email"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 text-gray-500 transition hover:border-emerald-500/40 hover:text-emerald-600 dark:border-white/10 dark:text-slate-400"
-              >
-                <Mail className="h-4 w-4" />
-              </a>
-              <button
-                type="button"
-                onClick={copyLink}
-                aria-label={copied ? 'Link copied' : 'Copy link to this article'}
-                className="flex h-9 items-center gap-2 rounded-full border border-gray-200 px-3 text-xs font-bold text-gray-500 transition hover:border-emerald-500/40 hover:text-emerald-600 dark:border-white/10 dark:text-slate-400"
-              >
-                {copied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
-                {copied ? 'Copied' : 'Copy link'}
-              </button>
-            </div>
+            <SocialShare
+              url={canonicalUrl}
+              title={`${article.title} — ${SERIES_TITLE}`}
+              accent="emerald"
+              className="mt-8"
+            />
 
             <div className="mt-8 flex items-start gap-3 rounded-2xl border border-gray-200 bg-gray-50 p-4 text-xs leading-relaxed text-gray-500 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
