@@ -588,18 +588,18 @@ const Navbar: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-stretch gap-2">
+              <div className="relative">
                 <Link
                   to="/insights"
                   aria-current={isInsightsSection ? 'page' : undefined}
                   onClick={(e) => handleLinkClick(e, '/insights')}
-                  className={`flex flex-1 items-center gap-3 rounded-2xl border p-4 transition-colors ${
+                  className={`flex w-full items-center gap-3 rounded-2xl border p-4 pr-12 transition-colors ${
                     isInsightsSection
                       ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200'
                       : 'border-gray-100 bg-gray-50 text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white'
                   }`}
                 >
-                  <BookOpen className="h-5 w-5 text-emerald-600" />
+                  <BookOpen className="h-5 w-5 shrink-0 text-emerald-600" />
                   <span className="font-bold text-sm uppercase tracking-widest">Insights &amp; Perspectives</span>
                 </Link>
                 <button
@@ -607,7 +607,7 @@ const Navbar: React.FC = () => {
                   onClick={() => toggleMobileSubmenu('insights')}
                   aria-expanded={mobileActiveSubmenu === 'insights'}
                   aria-label="Toggle Insights & Perspectives article menu"
-                  className="flex items-center justify-center rounded-2xl border border-gray-100 bg-gray-50 px-4 text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white"
+                  className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl text-gray-900 transition-colors hover:bg-black/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 dark:text-white dark:hover:bg-white/10"
                 >
                   <ChevronDown className={`w-5 h-5 transition-transform ${mobileActiveSubmenu === 'insights' ? 'rotate-180' : ''}`} />
                 </button>
