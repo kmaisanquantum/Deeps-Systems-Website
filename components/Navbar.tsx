@@ -9,9 +9,10 @@ import {
   Shield,
   Sun,
   Moon,
-  ArrowRight
+  ArrowRight,
+  BookOpen
 } from 'lucide-react';
-import { servicesItems, advantageItems } from './navbarData';
+import { servicesItems, advantageItems, insightsItems } from './navbarData';
 
 export const NAVBAR_HEIGHT_MOBILE_CLASS = 'pt-[64px]';
 
@@ -26,7 +27,10 @@ const Navbar: React.FC = () => {
     location.pathname === '/connected-solutions/wasman' ||
     location.pathname.startsWith('/connected-solutions/wasman/') ||
     location.pathname.startsWith('/articles/');
+  const isInsightsSection =
+    location.pathname === '/insights' || location.pathname.startsWith('/insights/');
   const leaveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const insightsToggleRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -287,6 +291,87 @@ const Navbar: React.FC = () => {
             )}
           </div>
 
+          <div
+            className="relative group flex items-center"
+            onMouseEnter={() => handleMouseEnter('insights')}
+            onMouseLeave={handleMouseLeave}
+          >
+            <Link
+              to="/insights"
+              aria-current={isInsightsSection ? 'page' : undefined}
+              onClick={(e) => handleLinkClick(e, '/insights')}
+              className={`flex items-center pl-3 pr-1 py-2 text-sm font-medium transition-all duration-300 rounded-lg whitespace-nowrap ${isInsightsSection ? 'text-emerald-600' : 'text-gray-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-white'}`}
+            >
+              <span className="hidden xl:inline">Insights &amp; Perspectives</span>
+              <span className="xl:hidden">Insights</span>
+            </Link>
+            <button
+              ref={insightsToggleRef}
+              type="button"
+              aria-label="Toggle Insights & Perspectives article menu"
+              aria-expanded={activeDropdown === 'insights'}
+              onClick={() => setActiveDropdown(activeDropdown === 'insights' ? null : 'insights')}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  setActiveDropdown(null);
+                  insightsToggleRef.current?.focus();
+                } else {
+                  handleKeyDown(e, 'insights');
+                }
+              }}
+              className={`p-1.5 rounded-lg transition-colors ${activeDropdown === 'insights' ? 'text-emerald-600' : 'text-gray-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-white'}`}
+            >
+              <ChevronDown className={`w-4 h-4 transition-transform ${activeDropdown === 'insights' ? 'rotate-180' : ''}`} />
+            </button>
+            {activeDropdown === 'insights' && (
+              <div
+                className="absolute top-full right-0 pt-2 w-[min(44rem,calc(100vw-2rem))] z-50"
+              >
+                <div className="bg-white dark:bg-[#0d0d0d] rounded-2xl border border-gray-100 dark:border-white/10 shadow-2xl p-4 animate-in fade-in slide-in-from-top-2 duration-200">
+                  <div className="mb-3 flex items-center justify-between gap-3 px-2">
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
+                        Insights &amp; Perspectives
+                      </p>
+                      <p className="text-xs text-gray-600 dark:text-slate-400">
+                        Digital Transformation &amp; Access to Justice in Rural PNG
+                      </p>
+                    </div>
+                    <Link
+                      to="/insights"
+                      onClick={(e) => handleLinkClick(e, '/insights')}
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-emerald-500"
+                    >
+                      All articles <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
+                    {insightsItems.map((item) => (
+                      <Link
+                        key={item.part}
+                        to={item.href}
+                        aria-current={location.pathname === item.href ? 'page' : undefined}
+                        onClick={(e) => handleLinkClick(e, item.href)}
+                        className={`flex items-start gap-3 rounded-xl p-2.5 transition-colors ${
+                          location.pathname === item.href
+                            ? 'bg-emerald-50 dark:bg-emerald-500/10'
+                            : 'hover:bg-emerald-50 dark:hover:bg-white/5'
+                        }`}
+                      >
+                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                          {item.part}
+                        </span>
+                        <span className="text-xs font-semibold leading-snug text-gray-800 dark:text-slate-200">
+                          {item.shortTitle}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
           <div className="ml-1 pl-2 lg:ml-2 lg:pl-4 border-l border-gray-100 dark:border-white/10 flex items-center gap-2 lg:gap-4">
             {/* Desktop Theme Toggle */}
             <button
@@ -448,6 +533,65 @@ const Navbar: React.FC = () => {
                     </div>
                     <ArrowRight className="ml-auto h-4 w-4 shrink-0" />
                   </Link>
+                </div>
+              )}
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-stretch gap-2">
+                <Link
+                  to="/insights"
+                  aria-current={isInsightsSection ? 'page' : undefined}
+                  onClick={(e) => handleLinkClick(e, '/insights')}
+                  className={`flex flex-1 items-center gap-3 rounded-2xl border p-4 transition-colors ${
+                    isInsightsSection
+                      ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200'
+                      : 'border-gray-100 bg-gray-50 text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white'
+                  }`}
+                >
+                  <BookOpen className="h-5 w-5 text-emerald-600" />
+                  <span className="font-bold text-sm uppercase tracking-widest">Insights &amp; Perspectives</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => toggleMobileSubmenu('insights')}
+                  aria-expanded={mobileActiveSubmenu === 'insights'}
+                  aria-label="Toggle Insights & Perspectives article menu"
+                  className="flex items-center justify-center rounded-2xl border border-gray-100 bg-gray-50 px-4 text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white"
+                >
+                  <ChevronDown className={`w-5 h-5 transition-transform ${mobileActiveSubmenu === 'insights' ? 'rotate-180' : ''}`} />
+                </button>
+              </div>
+
+              {mobileActiveSubmenu === 'insights' && (
+                <div className="grid grid-cols-1 gap-2 pt-2 px-1">
+                  <Link
+                    to="/insights"
+                    aria-current={location.pathname === '/insights' ? 'page' : undefined}
+                    onClick={(e) => handleLinkClick(e, '/insights')}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm font-bold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200"
+                  >
+                    Series overview
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </Link>
+                  {insightsItems.map((item) => (
+                    <Link
+                      key={item.part}
+                      to={item.href}
+                      aria-current={location.pathname === item.href ? 'page' : undefined}
+                      onClick={(e) => handleLinkClick(e, item.href)}
+                      className={`flex items-start gap-3 rounded-xl border p-3.5 transition-colors ${
+                        location.pathname === item.href
+                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200'
+                          : 'border-gray-100 bg-white text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white'
+                      }`}
+                    >
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                        {item.part}
+                      </span>
+                      <span className="text-sm font-semibold leading-snug">{item.shortTitle}</span>
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>

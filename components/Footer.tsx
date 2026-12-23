@@ -20,6 +20,7 @@ const Footer: React.FC = () => {
     { name: 'Talk to us', href: '/contact' },
     { name: 'Advantages', href: '/advantage' },
     { name: 'Solutions', href: '/solutions' },
+    { name: 'Insights & Perspectives', href: '/insights' },
     { name: 'Connected Solutions', href: '/connected-solutions/wasman' },
   ];
 
