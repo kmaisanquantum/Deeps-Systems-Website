@@ -537,7 +537,7 @@ const UnifiedSecuritySurveillancePlatformPage: React.FC = () => (
         articleSection: 'Part 2 — Connecting the technologies',
         isPartOf: {
           '@type': 'CreativeWorkSeries',
-          name: 'WasMan Product Knowledge',
+          name: 'WasMan Platform Articles',
         },
       },
     }}

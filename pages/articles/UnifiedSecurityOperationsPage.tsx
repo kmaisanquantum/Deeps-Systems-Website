@@ -234,7 +234,7 @@ const UnifiedSecurityOperationsPage: React.FC = () => (
         articleSection: 'Part 1 — PNG-specific pain points and marketing angles',
         isPartOf: {
           '@type': 'CreativeWorkSeries',
-          name: 'WasMan Product Knowledge',
+          name: 'WasMan Platform Articles',
         },
       },
     }}
@@ -259,7 +259,7 @@ const UnifiedSecurityOperationsPage: React.FC = () => (
         that helps management and operational teams see the wider picture.
       </p>
       <p>
-        This article is the third in the WasMan product knowledge series. It follows{' '}
+        This article is the third in the WasMan Platform Articles series. It follows{' '}
         <Link
           to="/articles/the-problem-of-fragmented-security-systems"
           className="font-semibold text-[#1e6bb8] underline decoration-[#1e6bb8]/30 underline-offset-2 transition hover:text-[#0b3a6f] dark:text-sky-300"

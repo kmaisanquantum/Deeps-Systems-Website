@@ -11,7 +11,7 @@ import {
 import Seo from '../Seo';
 import { iotAccentStyles, iotServices, type IotService, type IotTechnologyStatus } from './iotData';
 import WasManBrochure from './WasManBrochure';
-import WasManProductKnowledge from './WasManProductKnowledge';
+import { WASMAN_SERIES_URL, wasmanArticleCount } from '../../data/wasmanArticles';
 
 const techStatusStyles: Record<IotTechnologyStatus, { label: string; className: string; dot: string }> = {
   scoped: {
@@ -125,9 +125,9 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
                 <a href="#wasman-brochure" className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-emerald-500/40 dark:hover:text-emerald-300">
                   Brochure
                 </a>
-                <a href="#wasman-product-knowledge" className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-emerald-500/40 dark:hover:text-emerald-300">
-                  Product knowledge
-                </a>
+                <Link to={WASMAN_SERIES_URL} className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-emerald-500/40 dark:hover:text-emerald-300">
+                  Platform articles
+                </Link>
                 <a href="#solution-capabilities" className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-600 transition hover:border-emerald-400 hover:text-emerald-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-emerald-500/40 dark:hover:text-emerald-300">
                   Capabilities
                 </a>
@@ -169,7 +169,30 @@ const IotServicePage: React.FC<{ service: IotService }> = ({ service }) => {
       </section>
 
       {service.slug === 'wasman' && <WasManBrochure />}
-      {service.slug === 'wasman' && <WasManProductKnowledge />}
+      {service.slug === 'wasman' && (
+        <section className="px-5 py-12 md:px-6 md:py-16">
+          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-3xl border border-sky-200 bg-sky-50/60 p-6 dark:border-sky-500/20 dark:bg-sky-500/[0.04] md:flex-row md:items-center md:p-8">
+            <div className="max-w-2xl">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-sky-700 dark:text-sky-300">
+                Insights &amp; Perspectives
+              </p>
+              <h2 className="font-montserrat text-2xl font-bold text-gray-900 dark:text-white md:text-3xl">
+                WasMan Platform Articles
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+                The WasMan product knowledge series has moved to Insights &amp; Perspectives, where all{' '}
+                {wasmanArticleCount} articles are now published together across two parts.
+              </p>
+            </div>
+            <Link
+              to={WASMAN_SERIES_URL}
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-sky-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-sky-500"
+            >
+              Read the WasMan Platform Articles <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* 3. Introduction */}
       <section className="px-5 py-16 md:px-6 md:py-24">

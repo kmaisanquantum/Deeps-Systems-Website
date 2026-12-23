@@ -71,16 +71,25 @@ const ArticleLayout: React.FC<ArticleLayoutProps> = ({
                 <Link to="/connected-solutions/wasman" className="transition hover:text-[#1e6bb8]">WasMan</Link>
               </li>
               <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
-              <li aria-current="page" className="text-gray-900 dark:text-white">Product knowledge</li>
+              <li>
+                <Link to="/insights/wasman-platform-articles" className="transition hover:text-[#1e6bb8]">
+                  WasMan Platform Articles
+                </Link>
+              </li>
+              <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5" /></li>
+              <li aria-current="page" className="text-gray-900 dark:text-white">{title}</li>
             </ol>
           </nav>
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr]">
             <div>
               <div className="mb-5 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#1e6bb8]/20 bg-[#1e6bb8]/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#1e6bb8]">
-                  <WasManMark className="h-4 w-4" /> WasMan Product Knowledge
-                </span>
+                <Link
+                  to="/insights/wasman-platform-articles"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#1e6bb8]/20 bg-[#1e6bb8]/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#1e6bb8] transition hover:bg-[#1e6bb8]/10"
+                >
+                  <WasManMark className="h-4 w-4" /> WasMan Platform Articles
+                </Link>
                 <span className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
                   {partLabel}
                 </span>
@@ -187,7 +196,7 @@ const ArticleLayout: React.FC<ArticleLayoutProps> = ({
 
       <section className="bg-gray-50 px-5 py-16 dark:bg-white/[0.02] md:px-6 md:py-24">
         <div className="mx-auto max-w-7xl">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-[#1e6bb8]">WasMan product knowledge</p>
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-[#1e6bb8]">WasMan Platform Articles</p>
           <h2 className="mb-4 font-montserrat text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">Continue the series</h2>
           <p className="mb-8 max-w-2xl leading-relaxed text-gray-600 dark:text-slate-400">
             The series explores the operational, technical and commercial questions behind unified security operations in Papua New Guinea.

@@ -197,7 +197,7 @@ const Part2ArticlePage: React.FC<{ article: Part2Article }> = ({ article }) => {
             <SequenceCard item={next} direction="next" />
           ) : (
             <Link
-              to="/connected-solutions/wasman"
+              to="/insights/wasman-platform-articles"
               className="group flex flex-col rounded-2xl border border-cyan-200 bg-cyan-50/40 p-6 transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-xl dark:border-cyan-500/20 dark:bg-cyan-500/[0.04]"
             >
               <div className="mb-3 flex items-center justify-between gap-3">
@@ -207,13 +207,14 @@ const Part2ArticlePage: React.FC<{ article: Part2Article }> = ({ article }) => {
                 <ArrowRight className="h-4 w-4 text-cyan-600 transition group-hover:translate-x-1 dark:text-cyan-300" />
               </div>
               <h3 className="mb-2 font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-cyan-700 dark:text-white dark:group-hover:text-cyan-300">
-                WasMan Product Knowledge
+                WasMan Platform Articles
               </h3>
               <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
-                Return to the WasMan overview to revisit Part 1 and the complete Part 2 technology series.
+                Return to the WasMan Platform Articles overview to revisit Part 1 and the complete Part 2 technology
+                series.
               </p>
               <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
-                Back to WasMan <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                Back to WasMan articles <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </span>
             </Link>
           )}
@@ -242,7 +243,7 @@ const Part2ArticlePage: React.FC<{ article: Part2Article }> = ({ article }) => {
           articleSection: 'Part 2 — Connecting the technologies',
           isPartOf: {
             '@type': 'CreativeWorkSeries',
-            name: 'WasMan Product Knowledge',
+            name: 'WasMan Platform Articles',
           },
         },
       }}

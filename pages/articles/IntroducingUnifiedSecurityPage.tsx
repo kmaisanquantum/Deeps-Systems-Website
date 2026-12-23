@@ -252,7 +252,7 @@ const IntroducingUnifiedSecurityPage: React.FC = () => (
         about: ['Security operations', 'Unified security and surveillance', 'Papua New Guinea'],
         isPartOf: {
           '@type': 'CreativeWorkSeries',
-          name: 'WasMan Product Knowledge',
+          name: 'WasMan Platform Articles',
         },
       },
     }}
@@ -278,8 +278,8 @@ const IntroducingUnifiedSecurityPage: React.FC = () => (
         connect compatible systems and information sources so that teams can work from a more coherent operational picture.
       </p>
       <p>
-        This article introduces WasMan and the thinking behind a unified security and surveillance platform. It is the first topic in a
-        product knowledge series focused on PNG-specific pain points and practical integration questions.
+        This article introduces WasMan and the thinking behind a unified security and surveillance platform. It is the first topic in the
+        WasMan Platform Articles series, focused on PNG-specific pain points and practical integration questions.
       </p>
     </ArticleSection>
 

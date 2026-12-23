@@ -345,7 +345,7 @@ const SmartSensorsAlarmsAccessControlPage: React.FC = () => (
         articleSection: 'Part 1 — PNG-specific pain points and marketing angles',
         isPartOf: {
           '@type': 'CreativeWorkSeries',
-          name: 'WasMan Product Knowledge',
+          name: 'WasMan Platform Articles',
         },
       },
     }}

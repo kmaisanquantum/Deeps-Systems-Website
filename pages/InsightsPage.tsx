@@ -10,6 +10,7 @@ import {
   Lightbulb,
   Network,
   Scale,
+  Shield,
   ShieldCheck,
   Sparkles,
   Users,
@@ -24,6 +25,15 @@ import {
   insightsArticles,
   insightHref,
 } from '../data/insights';
+import {
+  WASMAN_SERIES_DESCRIPTION,
+  WASMAN_SERIES_TITLE,
+  WASMAN_SERIES_URL,
+  wasmanArticleCount,
+  wasmanArticles,
+  wasmanPart1Articles,
+  wasmanPart2Articles,
+} from '../data/wasmanArticles';
 
 const SITE_URL = 'https://dspng.tech';
 
@@ -46,19 +56,33 @@ const InsightsPage: React.FC = () => {
       'Exploring ideas, perspectives and opportunities shaping the future of Papua New Guinea through technology, innovation, institutional development and collaboration.',
     url: `${SITE_URL}${SERIES_URL}`,
     isPartOf: { '@type': 'WebSite', name: 'Deeps Systems', url: `${SITE_URL}/` },
-    mainEntity: {
-      '@type': 'CreativeWorkSeries',
-      name: SERIES_TITLE,
-      description: SERIES_DESCRIPTION,
-      numberOfItems: insightsArticles.length,
-      hasPart: insightsArticles.map((article) => ({
-        '@type': 'Article',
-        position: article.part,
-        name: article.title,
-        url: `${SITE_URL}${insightHref(article)}`,
-        datePublished: article.publishedAt,
-      })),
-    },
+    mainEntity: [
+      {
+        '@type': 'CreativeWorkSeries',
+        name: SERIES_TITLE,
+        description: SERIES_DESCRIPTION,
+        numberOfItems: insightsArticles.length,
+        hasPart: insightsArticles.map((article) => ({
+          '@type': 'Article',
+          position: article.part,
+          name: article.title,
+          url: `${SITE_URL}${insightHref(article)}`,
+          datePublished: article.publishedAt,
+        })),
+      },
+      {
+        '@type': 'CreativeWorkSeries',
+        name: WASMAN_SERIES_TITLE,
+        description: WASMAN_SERIES_DESCRIPTION,
+        numberOfItems: wasmanArticleCount,
+        hasPart: wasmanArticles.map((article) => ({
+          '@type': 'Article',
+          position: (article.part - 1) * 10 + article.number,
+          name: article.title,
+          url: `${SITE_URL}${article.href}`,
+        })),
+      },
+    ],
   };
 
   return (
@@ -105,13 +129,13 @@ const InsightsPage: React.FC = () => {
               </div>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold text-gray-500 dark:text-slate-400">
                 <span className="inline-flex items-center gap-2">
-                  <BookOpen className="h-4 w-4 text-emerald-600" /> 10 articles
+                  <BookOpen className="h-4 w-4 text-emerald-600" /> 2 publication series
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <Clock className="h-4 w-4 text-emerald-600" /> In-depth reading
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <Scale className="h-4 w-4 text-emerald-600" /> Law &amp; justice focus
+                  <Scale className="h-4 w-4 text-emerald-600" /> Law, justice &amp; security
                 </span>
               </div>
             </div>
@@ -237,6 +261,72 @@ const InsightsPage: React.FC = () => {
         </div>
       </section>
 
+      <section className="border-y border-gray-200 bg-gray-50 px-5 py-14 dark:border-white/10 dark:bg-white/[0.02] md:px-6 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+            <div>
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-sky-700 dark:text-sky-300">
+                Also in Insights &amp; Perspectives
+              </p>
+              <h2 className="font-montserrat text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
+                {WASMAN_SERIES_TITLE}
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+                {WASMAN_SERIES_DESCRIPTION} The series brings together {wasmanArticleCount} articles across two parts,
+                from the operational case for integration to the platform architecture that connects security
+                technologies.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              <Link
+                to={WASMAN_SERIES_URL}
+                className="inline-flex items-center gap-2 rounded-full bg-sky-600 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-sky-500"
+              >
+                View all {wasmanArticleCount} articles <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/connected-solutions/wasman"
+                className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2.5 text-xs font-bold text-gray-700 transition hover:border-sky-400 hover:text-sky-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:text-sky-300"
+              >
+                <Shield className="h-4 w-4" /> WasMan platform
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[...wasmanPart1Articles.slice(0, 3), ...wasmanPart2Articles.slice(0, 3)].map((article) => (
+              <article
+                key={article.id}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition hover:-translate-y-1 hover:border-sky-400 hover:shadow-xl dark:border-white/10 dark:bg-white/[0.03]"
+              >
+                <div className="flex items-center justify-between gap-3 border-b border-gray-100 bg-sky-50/60 px-5 py-3 dark:border-white/10 dark:bg-sky-500/[0.06]">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-sky-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-sky-700 dark:text-sky-300">
+                    {article.label}
+                  </span>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400 dark:text-slate-500">
+                    {article.part === 1 ? 'Operational case' : 'Platform architecture'}
+                  </span>
+                </div>
+                <div className="flex flex-grow flex-col p-5">
+                  <h3 className="mb-2 font-montserrat text-lg font-bold leading-snug text-gray-900 transition group-hover:text-sky-700 dark:text-white dark:group-hover:text-sky-300">
+                    {article.title}
+                  </h3>
+                  <p className="mb-5 flex-grow text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+                    {article.summary}
+                  </p>
+                  <Link
+                    to={article.href}
+                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-700 transition hover:text-sky-900 dark:text-sky-300 dark:hover:text-sky-100"
+                  >
+                    Read more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="px-5 pb-20 md:px-6 md:pb-28">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-800 via-emerald-900 to-slate-900 px-6 py-14 text-white md:px-12 md:py-20">
           <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-emerald-400/20 blur-3xl" />
@@ -248,9 +338,9 @@ const InsightsPage: React.FC = () => {
               A permanent space for knowledge-sharing.
             </h2>
             <p className="mb-8 max-w-2xl text-sm leading-relaxed text-emerald-100 md:text-base">
-              Insights &amp; Perspectives is designed to grow. Beyond this initial ten-part series, the section will host
-              future publications, research notes and perspectives on technology, institutional development and public
-              innovation in Papua New Guinea.
+              Insights &amp; Perspectives is designed to grow. The section now brings together the ten-part justice
+              series and the WasMan Platform Articles, and will continue to host future publications, research notes and
+              perspectives on technology, institutional development and public innovation in Papua New Guinea.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
