@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Facebook, Linkedin, Link2, Mail, Share2 } from 'lucide-react';
-import { linkedInWebShareUrl, openLinkedInShare } from '../utils/linkedinShare';
+import { isMobileDevice, linkedInComposerUrl, linkedInWebShareUrl, openLinkedInShare } from '../utils/linkedinShare';
 
 type ShareAccent = 'blue' | 'emerald';
 
@@ -42,10 +42,11 @@ const SocialShare = ({ url, title, accent = 'blue', className = '' }: SocialShar
 
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
+  const linkedInHref = isMobileDevice() ? linkedInComposerUrl(url, title) : linkedInWebShareUrl(url);
   const shareLinks = [
     {
       label: 'LinkedIn',
-      href: linkedInWebShareUrl(url),
+      href: linkedInHref,
       icon: <Linkedin className="h-4 w-4" />,
     },
     {
