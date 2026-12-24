@@ -26,6 +26,7 @@ const contents = [
   { id: 'what-a-modern-bus-stop-needs', label: 'What a modern bus stop needs' },
   { id: 'infrastructure-needs-good-management', label: 'Infrastructure needs good management' },
   { id: 'going-digital', label: 'Going digital: using CCTV to bring order to buses and taxis' },
+  { id: 'where-deeps-systems-can-help', label: 'Where Deeps Systems can help' },
   { id: 'a-practical-way-forward', label: 'A practical way forward' },
   { id: 'a-shared-responsibility', label: 'A shared responsibility' },
 ];
@@ -114,6 +115,8 @@ const UrbanDevelopmentArticlePage: React.FC = () => {
       'Public transport',
       'Port Moresby',
       'Papua New Guinea',
+      'Systems integration',
+      'Cybersecurity',
     ],
     isPartOf: { '@type': 'CreativeWorkSeries', name: URBAN_SERIES_TITLE, url: `${SITE_URL}${URBAN_SERIES_URL}` },
   };
@@ -376,7 +379,34 @@ const UrbanDevelopmentArticlePage: React.FC = () => {
                 </p>
               </ArticleSection>
 
-              <ArticleSection id="a-practical-way-forward" number="06" title="A practical way forward">
+              <ArticleSection id="where-deeps-systems-can-help" number="06" title="Where Deeps Systems can help">
+                <p>
+                  Deeps Systems can also support the technology and technical work behind this agenda. That does not replace
+                  the role of NCDC, national agencies, the police or the people who use these spaces. It means helping turn a
+                  public-service plan into systems that work in Port Moresby conditions.
+                </p>
+                <p>Technical support can include:</p>
+                <BulletList
+                  items={[
+                    <><strong>Technical audit and solution design.</strong> Reviewing existing stops, cameras, power and connectivity, then defining practical requirements and a reference design that can be procured and maintained locally.</>,
+                    <><strong>Systems integration.</strong> Connecting cameras, vehicle and operator registers, GPS, alerts and dashboards through documented interfaces and common data standards.</>,
+                    <><strong>Connectivity and power.</strong> Designing for solar power, intermittent networks and edge processing where a site cannot rely on constant broadband.</>,
+                    <><strong>Data protection and cybersecurity.</strong> Role-based access, audit logs, retention rules, encryption and privacy-by-design. Transport systems should focus on vehicles, not facial recognition.</>,
+                    <><strong>Control-room and reporting tools.</strong> Alert triage, operator workflows, performance reporting and maintenance schedules that fit the way teams actually work.</>,
+                    <><strong>Delivery support.</strong> Procurement specifications, vendor evaluation, testing, pilot design, rollout planning and service-level agreements.</>,
+                  ]}
+                />
+                <p>
+                  We can also work with local firms, document the systems and train the people who will run them. A system
+                  that cannot be maintained locally will not stay useful for long.
+                </p>
+                <p>
+                  If you are planning a stop upgrade, a transport pilot or a CCTV-enabled interchange, we are happy to
+                  discuss the technical options before procurement begins.
+                </p>
+              </ArticleSection>
+
+              <ArticleSection id="a-practical-way-forward" number="07" title="A practical way forward">
                 <NumberedList
                   items={[
                     <><strong>Audit every stop.</strong> Record its condition, passenger numbers, lighting, access and safety concerns.</>,
@@ -389,7 +419,7 @@ const UrbanDevelopmentArticlePage: React.FC = () => {
                 />
               </ArticleSection>
 
-              <ArticleSection id="a-shared-responsibility" number="07" title="A shared responsibility">
+              <ArticleSection id="a-shared-responsibility" number="08" title="A shared responsibility">
                 <p>
                   NCDC can lead, but it cannot do this alone. National agencies, police, businesses, PMV operators and
                   communities all have a part to play. Residents can help by using designated stops, keeping them clean and
