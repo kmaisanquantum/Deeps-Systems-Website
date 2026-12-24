@@ -25,6 +25,7 @@ import InsightsPage from './pages/InsightsPage';
 import InsightArticlePage from './pages/insights/InsightArticlePage';
 import WasManArticlesPage from './pages/insights/WasManArticlesPage';
 import UrbanDevelopmentArticlePage from './pages/insights/UrbanDevelopmentArticlePage';
+import AiCybersecurityArticlePage from './pages/insights/AiCybersecurityArticlePage';
 import SolutionSectorPage from './pages/SolutionSectorPage';
 import { sectorBySlug } from './components/solutions/sectorData';
 import AdvantagePage from './pages/AdvantagePage';
@@ -79,6 +80,7 @@ const AppShell: React.FC = () => {
                 path="/insights/modernising-port-moresby-bus-stops-and-public-amenities"
                 element={<UrbanDevelopmentArticlePage />}
               />
+              <Route path="/insights/ai-cybersecurity-guardrails" element={<AiCybersecurityArticlePage />} />
               <Route path="/insights/:slug" element={<InsightArticlePage />} />
               <Route path="/iot" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot/deepsconnect" element={<Navigate to="/connected-solutions/wasman" replace />} />

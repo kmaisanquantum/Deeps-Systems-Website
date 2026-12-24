@@ -62,6 +62,7 @@ const INDEXABLE_PATHS = new Set([
   '/insights/public-private-partnerships-digital-justice',
   '/insights/digitally-inclusive-justice-system-png',
   '/insights/modernising-port-moresby-bus-stops-and-public-amenities',
+  '/insights/ai-cybersecurity-guardrails',
   '/articles/introducing-unified-security-surveillance-platform',
   '/articles/the-problem-of-fragmented-security-systems',
   '/articles/unified-security-operations',
@@ -295,6 +296,11 @@ const PAGE_SEO = {
   '/insights/modernising-port-moresby-bus-stops-and-public-amenities': {
     title: 'Modernising Port Moresby’s Bus Stops and Public Amenities | Insights & Perspectives | Deeps Systems',
     description: 'How safer bus stops, better public amenities and CCTV-supported transport management could improve daily life in Port Moresby.',
+    type: 'article',
+  },
+  '/insights/ai-cybersecurity-guardrails': {
+    title: 'Don’t Blame AI for Cybersecurity Weaknesses | Build Your Guardrails',
+    description: 'AI is changing cybersecurity. Discover why corporations, governments and IT service providers must strengthen AI governance, security guardrails and cyber resilience.',
     type: 'article',
   },
 };

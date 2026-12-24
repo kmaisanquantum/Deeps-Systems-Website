@@ -11,7 +11,8 @@ import {
   Moon,
   ArrowRight,
   BookOpen,
-  Building2
+  Building2,
+  ShieldCheck
 } from 'lucide-react';
 import { servicesItems, advantageItems, insightsItems } from './navbarData';
 import { SERIES_TITLE } from '../data/insights';
@@ -27,6 +28,7 @@ import {
   URBAN_SERIES_URL,
   urbanDevelopmentArticles,
 } from '../data/insights/urbanDevelopment';
+import { AI_CYBERSECURITY_TITLE, AI_CYBERSECURITY_URL } from '../data/insights/aiCybersecurity';
 
 export const NAVBAR_HEIGHT_MOBILE_CLASS = 'pt-[64px]';
 
@@ -603,6 +605,25 @@ const Navbar: React.FC = () => {
                       </div>
                     )}
                   </div>
+                  <Link
+                    to={AI_CYBERSECURITY_URL}
+                    aria-current={location.pathname === AI_CYBERSECURITY_URL ? 'page' : undefined}
+                    onClick={(e) => handleLinkClick(e, AI_CYBERSECURITY_URL)}
+                    className="mt-2 flex items-center gap-3 rounded-xl border border-cyan-200 bg-cyan-50/70 p-3 transition-colors hover:bg-cyan-100/70 dark:border-cyan-400/20 dark:bg-cyan-400/[0.06] dark:hover:bg-cyan-400/10"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">
+                      <ShieldCheck className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-bold leading-snug text-gray-900 dark:text-white">
+                        {AI_CYBERSECURITY_TITLE}
+                      </span>
+                      <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-700/80 dark:text-cyan-300/80">
+                        AI &amp; Cybersecurity · Commentary
+                      </span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-cyan-700 dark:text-cyan-300" />
+                  </Link>
                 </div>
               </div>
             )}
@@ -983,6 +1004,27 @@ const Navbar: React.FC = () => {
                       ))}
                     </div>
                   )}
+                  <Link
+                    to={AI_CYBERSECURITY_URL}
+                    aria-current={location.pathname === AI_CYBERSECURITY_URL ? 'page' : undefined}
+                    onClick={(e) => handleLinkClick(e, AI_CYBERSECURITY_URL)}
+                    className={`flex items-start gap-3 rounded-xl border p-3.5 transition-colors ${
+                      location.pathname === AI_CYBERSECURITY_URL
+                        ? 'border-cyan-200 bg-cyan-50 text-cyan-800 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-200'
+                        : 'border-gray-100 bg-white text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white'
+                    }`}
+                  >
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold leading-snug">{AI_CYBERSECURITY_TITLE}</span>
+                      <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-700/80 dark:text-cyan-300/80">
+                        AI &amp; Cybersecurity · Commentary
+                      </span>
+                    </span>
+                    <ArrowRight className="mt-0.5 h-4 w-4 shrink-0" />
+                  </Link>
                 </div>
               )}
             </div>

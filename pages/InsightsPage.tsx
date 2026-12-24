@@ -42,6 +42,13 @@ import {
   URBAN_SERIES_URL,
   urbanDevelopmentArticles,
 } from '../data/insights/urbanDevelopment';
+import {
+  AI_CYBERSECURITY_CATEGORY,
+  AI_CYBERSECURITY_DESCRIPTION,
+  AI_CYBERSECURITY_TITLE,
+  AI_CYBERSECURITY_URL,
+  aiCybersecurityArticle,
+} from '../data/insights/aiCybersecurity';
 
 const SITE_URL = 'https://dspng.tech';
 
@@ -101,6 +108,20 @@ const InsightsPage: React.FC = () => {
           url: `${SITE_URL}${article.href}`,
         })),
       },
+      {
+        '@type': 'CreativeWorkSeries',
+        name: AI_CYBERSECURITY_TITLE,
+        description: AI_CYBERSECURITY_DESCRIPTION,
+        numberOfItems: 1,
+        hasPart: [
+          {
+            '@type': 'Article',
+            name: aiCybersecurityArticle.title,
+            url: `${SITE_URL}${aiCybersecurityArticle.href}`,
+            datePublished: aiCybersecurityArticle.publishedAt,
+          },
+        ],
+      },
     ],
   };
 
@@ -148,13 +169,13 @@ const InsightsPage: React.FC = () => {
               </div>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold text-gray-500 dark:text-slate-400">
                 <span className="inline-flex items-center gap-2">
-                  <BookOpen className="h-4 w-4 text-emerald-600" /> 3 publication series
+                  <BookOpen className="h-4 w-4 text-emerald-600" /> 4 publication series
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <Clock className="h-4 w-4 text-emerald-600" /> In-depth reading
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <Scale className="h-4 w-4 text-emerald-600" /> Law, justice &amp; security
+                  <Scale className="h-4 w-4 text-emerald-600" /> Justice, security &amp; technology
                 </span>
               </div>
             </div>
@@ -345,6 +366,74 @@ const InsightsPage: React.FC = () => {
         </div>
       </section>
 
+      <section
+        id="ai-cybersecurity-guardrails"
+        className="scroll-mt-24 border-y border-slate-800 bg-[#050b16] px-5 py-14 text-white md:px-6 md:py-20"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+            <div>
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">
+                New publication topic
+              </p>
+              <h2 className="font-montserrat text-3xl font-bold text-white md:text-4xl">
+                {AI_CYBERSECURITY_TITLE}
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
+                {AI_CYBERSECURITY_DESCRIPTION}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:justify-end">
+              <Link
+                to={AI_CYBERSECURITY_URL}
+                className="inline-flex items-center gap-2 rounded-full bg-cyan-500 px-5 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-cyan-400"
+              >
+                Read the article <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          <article className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04]">
+            <div className="grid gap-6 p-6 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center md:p-8">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300">
+                <ShieldCheck className="h-7 w-7" />
+              </span>
+              <div>
+                <div className="mb-4 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-cyan-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-200">
+                    <ShieldCheck className="h-3.5 w-3.5" /> {AI_CYBERSECURITY_CATEGORY}
+                  </span>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-300">
+                    Commentary
+                  </span>
+                </div>
+                <h3 className="font-montserrat text-xl font-bold leading-snug text-white md:text-2xl">
+                  {aiCybersecurityArticle.title}
+                </h3>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300">
+                  {aiCybersecurityArticle.summary}
+                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-semibold text-slate-400">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CalendarDays className="h-3.5 w-3.5" /> {formatInsightDate(aiCybersecurityArticle.publishedAt)}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5" /> {aiCybersecurityArticle.readingTime}
+                  </span>
+                  <span>{aiCybersecurityArticle.author}</span>
+                </div>
+              </div>
+              <Link
+                to={AI_CYBERSECURITY_URL}
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cyan-300 transition hover:text-cyan-100"
+              >
+                Read more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section className="border-y border-gray-200 bg-gray-50 px-5 py-14 dark:border-white/10 dark:bg-white/[0.02] md:px-6 md:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
@@ -423,9 +512,9 @@ const InsightsPage: React.FC = () => {
             </h2>
             <p className="mb-8 max-w-2xl text-sm leading-relaxed text-emerald-100 md:text-base">
               Insights &amp; Perspectives is designed to grow. The section now brings together the ten-part justice
-              series, the WasMan Platform Articles and Urban Development &amp; Public Services, and will continue to host
-              future publications, research notes and perspectives on technology, institutional development and public
-              innovation in Papua New Guinea.
+              series, the WasMan Platform Articles, Urban Development &amp; Public Services and AI &amp; Cybersecurity
+              Guardrails, and will continue to host future publications, research notes and perspectives on technology,
+              institutional development and public innovation in Papua New Guinea.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
