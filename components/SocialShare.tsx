@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Facebook, Linkedin, Link2, Mail, Share2 } from 'lucide-react';
+import { linkedInWebShareUrl, openLinkedInShare } from '../utils/linkedinShare';
 
 type ShareAccent = 'blue' | 'emerald';
 
@@ -44,7 +45,7 @@ const SocialShare = ({ url, title, accent = 'blue', className = '' }: SocialShar
   const shareLinks = [
     {
       label: 'LinkedIn',
-      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+      href: linkedInWebShareUrl(url),
       icon: <Linkedin className="h-4 w-4" />,
     },
     {
@@ -120,6 +121,11 @@ const SocialShare = ({ url, title, accent = 'blue', className = '' }: SocialShar
           href={link.href}
           target="_blank"
           rel="noreferrer noopener"
+          onClick={(event) => {
+            if (link.label === 'LinkedIn' && openLinkedInShare(url, title)) {
+              event.preventDefault();
+            }
+          }}
           aria-label={`Share on ${link.label}`}
           title={`Share on ${link.label}`}
           className={buttonClass}

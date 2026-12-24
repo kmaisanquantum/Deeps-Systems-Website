@@ -4,6 +4,7 @@ import {
   ArrowRight, Binary,
   Mail, Twitter, Linkedin, X
 } from 'lucide-react';
+import { linkedInWebShareUrl } from '../utils/linkedinShare';
 
 const Hero: React.FC = () => {
   const [showGlow, setShowGlow] = useState(false);
@@ -82,7 +83,7 @@ const Hero: React.FC = () => {
     {
       name: 'LinkedIn',
       icon: <Linkedin className="w-5 h-5" />,
-      url: `https://www.linkedin.com/sharing/share-offsite/?url=https://dspng.tech`,
+      url: linkedInWebShareUrl('https://dspng.tech'),
       color: 'hover:text-blue-700'
     }
   ];
