@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
+  Building2,
   CalendarDays,
   Clock,
   Compass,
   Handshake,
   Lightbulb,
+  MapPin,
   Network,
   Scale,
   Shield,
@@ -34,6 +36,12 @@ import {
   wasmanPart1Articles,
   wasmanPart2Articles,
 } from '../data/wasmanArticles';
+import {
+  URBAN_SERIES_DESCRIPTION,
+  URBAN_SERIES_TITLE,
+  URBAN_SERIES_URL,
+  urbanDevelopmentArticles,
+} from '../data/insights/urbanDevelopment';
 
 const SITE_URL = 'https://dspng.tech';
 
@@ -78,6 +86,17 @@ const InsightsPage: React.FC = () => {
         hasPart: wasmanArticles.map((article) => ({
           '@type': 'Article',
           position: (article.part - 1) * 10 + article.number,
+          name: article.title,
+          url: `${SITE_URL}${article.href}`,
+        })),
+      },
+      {
+        '@type': 'CreativeWorkSeries',
+        name: URBAN_SERIES_TITLE,
+        description: URBAN_SERIES_DESCRIPTION,
+        numberOfItems: urbanDevelopmentArticles.length,
+        hasPart: urbanDevelopmentArticles.map((article) => ({
+          '@type': 'Article',
           name: article.title,
           url: `${SITE_URL}${article.href}`,
         })),
@@ -129,7 +148,7 @@ const InsightsPage: React.FC = () => {
               </div>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold text-gray-500 dark:text-slate-400">
                 <span className="inline-flex items-center gap-2">
-                  <BookOpen className="h-4 w-4 text-emerald-600" /> 2 publication series
+                  <BookOpen className="h-4 w-4 text-emerald-600" /> 3 publication series
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <Clock className="h-4 w-4 text-emerald-600" /> In-depth reading
@@ -261,6 +280,71 @@ const InsightsPage: React.FC = () => {
         </div>
       </section>
 
+      <section
+        id="urban-development-public-services"
+        className="scroll-mt-24 border-y border-amber-100 bg-amber-50/60 px-5 py-14 dark:border-amber-400/10 dark:bg-amber-400/[0.04] md:px-6 md:py-20"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+            <div>
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-amber-700 dark:text-amber-300">
+                New publication topic
+              </p>
+              <h2 className="font-montserrat text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
+                {URBAN_SERIES_TITLE}
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+                {URBAN_SERIES_DESCRIPTION}
+              </p>
+            </div>
+            {urbanDevelopmentArticles[0] && (
+              <div className="flex flex-wrap gap-3 lg:justify-end">
+                <Link
+                  to={urbanDevelopmentArticles[0].href}
+                  className="inline-flex items-center gap-2 rounded-full bg-amber-600 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-amber-500"
+                >
+                  Read the article <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            )}
+          </div>
+
+          <div className="grid gap-5">
+            {urbanDevelopmentArticles.map((article) => (
+              <article
+                key={article.id}
+                className="group overflow-hidden rounded-2xl border border-amber-200 bg-white transition hover:border-amber-400 hover:shadow-xl dark:border-white/10 dark:bg-white/[0.03]"
+              >
+                <div className="grid gap-6 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-8">
+                  <div>
+                    <div className="mb-4 flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-amber-800 dark:text-amber-300">
+                        <Building2 className="h-3.5 w-3.5" /> {article.label}
+                      </span>
+                      <span className="inline-flex items-center gap-2 rounded-full bg-gray-100 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-600 dark:bg-white/5 dark:text-slate-300">
+                        <MapPin className="h-3.5 w-3.5" /> Port Moresby
+                      </span>
+                    </div>
+                    <h3 className="font-montserrat text-xl font-bold leading-snug text-gray-900 transition group-hover:text-amber-800 dark:text-white dark:group-hover:text-amber-200 md:text-2xl">
+                      {article.title}
+                    </h3>
+                    <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-slate-400">
+                      {article.summary}
+                    </p>
+                  </div>
+                  <Link
+                    to={article.href}
+                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-700 transition hover:text-amber-900 dark:text-amber-300 dark:hover:text-amber-100"
+                  >
+                    Read more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="border-y border-gray-200 bg-gray-50 px-5 py-14 dark:border-white/10 dark:bg-white/[0.02] md:px-6 md:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
@@ -339,8 +423,9 @@ const InsightsPage: React.FC = () => {
             </h2>
             <p className="mb-8 max-w-2xl text-sm leading-relaxed text-emerald-100 md:text-base">
               Insights &amp; Perspectives is designed to grow. The section now brings together the ten-part justice
-              series and the WasMan Platform Articles, and will continue to host future publications, research notes and
-              perspectives on technology, institutional development and public innovation in Papua New Guinea.
+              series, the WasMan Platform Articles and Urban Development &amp; Public Services, and will continue to host
+              future publications, research notes and perspectives on technology, institutional development and public
+              innovation in Papua New Guinea.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link

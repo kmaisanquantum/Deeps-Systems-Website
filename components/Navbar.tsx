@@ -10,7 +10,8 @@ import {
   Sun,
   Moon,
   ArrowRight,
-  BookOpen
+  BookOpen,
+  Building2
 } from 'lucide-react';
 import { servicesItems, advantageItems, insightsItems } from './navbarData';
 import { SERIES_TITLE } from '../data/insights';
@@ -21,6 +22,11 @@ import {
   wasmanPart1Articles,
   wasmanPart2Articles,
 } from '../data/wasmanArticles';
+import {
+  URBAN_SERIES_TITLE,
+  URBAN_SERIES_URL,
+  urbanDevelopmentArticles,
+} from '../data/insights/urbanDevelopment';
 
 export const NAVBAR_HEIGHT_MOBILE_CLASS = 'pt-[64px]';
 
@@ -31,8 +37,10 @@ const Navbar: React.FC = () => {
   const [mobileActiveSubmenu, setMobileActiveSubmenu] = useState<string | null>(null);
   const [insightsSeriesOpen, setInsightsSeriesOpen] = useState(false);
   const [wasmanSeriesOpen, setWasmanSeriesOpen] = useState(false);
+  const [urbanSeriesOpen, setUrbanSeriesOpen] = useState(false);
   const [mobileSeriesOpen, setMobileSeriesOpen] = useState(false);
   const [mobileWasmanSeriesOpen, setMobileWasmanSeriesOpen] = useState(false);
+  const [mobileUrbanSeriesOpen, setMobileUrbanSeriesOpen] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const location = useLocation();
   const isWasManSection =
@@ -59,14 +67,17 @@ const Navbar: React.FC = () => {
     setActiveDropdown(null);
     setInsightsSeriesOpen(false);
     setWasmanSeriesOpen(false);
+    setUrbanSeriesOpen(false);
     setMobileSeriesOpen(false);
     setMobileWasmanSeriesOpen(false);
+    setMobileUrbanSeriesOpen(false);
   }, [location]);
 
   useEffect(() => {
     if (activeDropdown !== 'insights') {
       setInsightsSeriesOpen(false);
       setWasmanSeriesOpen(false);
+      setUrbanSeriesOpen(false);
     }
   }, [activeDropdown]);
 
@@ -74,6 +85,7 @@ const Navbar: React.FC = () => {
     if (mobileActiveSubmenu !== 'insights') {
       setMobileSeriesOpen(false);
       setMobileWasmanSeriesOpen(false);
+      setMobileUrbanSeriesOpen(false);
     }
   }, [mobileActiveSubmenu]);
 
@@ -382,6 +394,7 @@ const Navbar: React.FC = () => {
                       onClick={() => {
                         setInsightsSeriesOpen((open) => !open);
                         setWasmanSeriesOpen(false);
+                        setUrbanSeriesOpen(false);
                       }}
                       onKeyDown={(e) => {
                         if (e.key === 'Escape') {
@@ -440,6 +453,7 @@ const Navbar: React.FC = () => {
                       onClick={() => {
                         setWasmanSeriesOpen((open) => !open);
                         setInsightsSeriesOpen(false);
+                        setUrbanSeriesOpen(false);
                       }}
                       onKeyDown={(e) => {
                         if (e.key === 'Escape') {
@@ -517,6 +531,73 @@ const Navbar: React.FC = () => {
                           className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-bold text-sky-700 transition hover:bg-sky-100 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200 dark:hover:bg-sky-500/15"
                         >
                           Series overview
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                  <div className="mt-2 rounded-xl border border-gray-100 bg-gray-50/70 dark:border-white/10 dark:bg-white/[0.02]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUrbanSeriesOpen((open) => !open);
+                        setInsightsSeriesOpen(false);
+                        setWasmanSeriesOpen(false);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                          setActiveDropdown(null);
+                          setUrbanSeriesOpen(false);
+                          insightsToggleRef.current?.focus();
+                        }
+                      }}
+                      aria-expanded={urbanSeriesOpen}
+                      aria-controls="desktop-urban-series"
+                      className="flex w-full items-center gap-3 rounded-xl p-3 text-left transition-colors hover:bg-amber-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40 dark:hover:bg-white/5"
+                    >
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300">
+                        <Building2 className="h-4 w-4" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-bold leading-snug text-gray-900 dark:text-white">
+                          {URBAN_SERIES_TITLE}
+                        </span>
+                        <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500 dark:text-slate-400">
+                          {urbanDevelopmentArticles.length} article · Commentary
+                        </span>
+                      </span>
+                      <ChevronDown className={`h-4 w-4 shrink-0 text-gray-500 transition-transform dark:text-slate-400 ${urbanSeriesOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    {urbanSeriesOpen && (
+                      <div id="desktop-urban-series" className="border-t border-gray-100 p-2 dark:border-white/10">
+                        <div className="grid gap-1">
+                          {urbanDevelopmentArticles.map((article) => (
+                            <Link
+                              key={article.id}
+                              to={article.href}
+                              aria-current={location.pathname === article.href ? 'page' : undefined}
+                              onClick={(e) => handleLinkClick(e, article.href)}
+                              className={`flex items-start gap-2.5 rounded-lg p-2 transition-colors ${
+                                location.pathname === article.href
+                                  ? 'bg-amber-50 dark:bg-amber-500/10'
+                                  : 'hover:bg-amber-50 dark:hover:bg-white/5'
+                              }`}
+                            >
+                              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300">
+                                <Building2 className="h-3 w-3" />
+                              </span>
+                              <span className="text-xs font-semibold leading-snug text-gray-800 dark:text-slate-200">
+                                {article.shortTitle}
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                        <Link
+                          to={URBAN_SERIES_URL}
+                          onClick={(e) => handleLinkClick(e, URBAN_SERIES_URL)}
+                          className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-800 transition hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200 dark:hover:bg-amber-500/15"
+                        >
+                          Topic overview
                           <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                       </div>
@@ -725,6 +806,7 @@ const Navbar: React.FC = () => {
                     onClick={() => {
                       setMobileSeriesOpen((open) => !open);
                       setMobileWasmanSeriesOpen(false);
+                      setMobileUrbanSeriesOpen(false);
                     }}
                     onKeyDown={(e) => {
                       if (e.key === 'Escape') setMobileSeriesOpen(false);
@@ -780,6 +862,7 @@ const Navbar: React.FC = () => {
                     onClick={() => {
                       setMobileWasmanSeriesOpen((open) => !open);
                       setMobileSeriesOpen(false);
+                      setMobileUrbanSeriesOpen(false);
                     }}
                     onKeyDown={(e) => {
                       if (e.key === 'Escape') setMobileWasmanSeriesOpen(false);
@@ -837,6 +920,66 @@ const Navbar: React.FC = () => {
                             </Link>
                           ))}
                         </div>
+                      ))}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileUrbanSeriesOpen((open) => !open);
+                      setMobileSeriesOpen(false);
+                      setMobileWasmanSeriesOpen(false);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Escape') setMobileUrbanSeriesOpen(false);
+                    }}
+                    aria-expanded={mobileUrbanSeriesOpen}
+                    aria-controls="mobile-urban-series"
+                    className="flex w-full items-start gap-3 rounded-xl border border-gray-100 bg-white p-3.5 text-left transition-colors hover:border-amber-200 hover:bg-amber-50/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40 dark:border-white/10 dark:bg-white/5 dark:hover:border-amber-500/30 dark:hover:bg-amber-500/5"
+                  >
+                    <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold leading-snug text-gray-900 dark:text-white">
+                        {URBAN_SERIES_TITLE}
+                      </span>
+                      <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.16em] text-gray-500 dark:text-slate-400">
+                        {urbanDevelopmentArticles.length} article · Commentary
+                      </span>
+                    </span>
+                    <ChevronDown className={`mt-0.5 h-4 w-4 shrink-0 text-gray-500 transition-transform dark:text-slate-400 ${mobileUrbanSeriesOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                  {mobileUrbanSeriesOpen && (
+                    <div id="mobile-urban-series" className="grid grid-cols-1 gap-2">
+                      <Link
+                        to={URBAN_SERIES_URL}
+                        aria-current={
+                          location.pathname === '/insights' && location.hash === '#urban-development-public-services'
+                            ? 'page'
+                            : undefined
+                        }
+                        onClick={(e) => handleLinkClick(e, URBAN_SERIES_URL)}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm font-bold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"
+                      >
+                        Topic overview
+                        <ArrowRight className="h-4 w-4 shrink-0" />
+                      </Link>
+                      {urbanDevelopmentArticles.map((article) => (
+                        <Link
+                          key={article.id}
+                          to={article.href}
+                          aria-current={location.pathname === article.href ? 'page' : undefined}
+                          onClick={(e) => handleLinkClick(e, article.href)}
+                          className={`flex items-start gap-3 rounded-xl border p-3.5 transition-colors ${
+                            location.pathname === article.href
+                              ? 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200'
+                              : 'border-gray-100 bg-white text-gray-900 dark:border-white/10 dark:bg-white/5 dark:text-white'
+                          }`}
+                        >
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300">
+                            <Building2 className="h-3.5 w-3.5" />
+                          </span>
+                          <span className="text-sm font-semibold leading-snug">{article.shortTitle}</span>
+                        </Link>
                       ))}
                     </div>
                   )}

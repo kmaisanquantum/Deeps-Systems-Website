@@ -24,6 +24,7 @@ import { part2Articles } from './data/part2';
 import InsightsPage from './pages/InsightsPage';
 import InsightArticlePage from './pages/insights/InsightArticlePage';
 import WasManArticlesPage from './pages/insights/WasManArticlesPage';
+import UrbanDevelopmentArticlePage from './pages/insights/UrbanDevelopmentArticlePage';
 import SolutionSectorPage from './pages/SolutionSectorPage';
 import { sectorBySlug } from './components/solutions/sectorData';
 import AdvantagePage from './pages/AdvantagePage';
@@ -74,6 +75,10 @@ const AppShell: React.FC = () => {
               <Route path="/articles" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/insights" element={<InsightsPage />} />
               <Route path="/insights/wasman-platform-articles" element={<WasManArticlesPage />} />
+              <Route
+                path="/insights/modernising-port-moresby-bus-stops-and-public-amenities"
+                element={<UrbanDevelopmentArticlePage />}
+              />
               <Route path="/insights/:slug" element={<InsightArticlePage />} />
               <Route path="/iot" element={<Navigate to="/connected-solutions/wasman" replace />} />
               <Route path="/iot/deepsconnect" element={<Navigate to="/connected-solutions/wasman" replace />} />
